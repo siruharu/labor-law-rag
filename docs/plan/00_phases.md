@@ -1,6 +1,6 @@
 # Labor AI — 단계별 구현 계획 (MVP)
 
-> 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과, Phase 1 리뷰 통과, Phase 2 통과, **Phase 3 사용자 승인 (2026-12-12)**.
+> 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과, Phase 1 리뷰 통과, Phase 2·3 통과, **Phase 4 사용자 승인 (2026-12-12)**.
 > 전체 Phase 계획은 아래 개별 파일에 YAML frontmatter + 내용을 가진다 (AGENTS.md §4.1).
 > `status: ready_for_implementation` 은 **사용자 승인 후에만** 전환.
 

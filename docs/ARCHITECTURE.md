@@ -562,7 +562,7 @@ DEFAULT_TOP_K: int = 5
 1. **클라이언트 선측정**: 청크 토큰 수를 BGE-M3 tokenizer 로 **특수 토큰 포함** (`add_special_tokens=True`) 계산. `EMBEDDING_CALL_MAX_TOKENS` 초과 시 **호출 전에 에러**.
 2. **서버 거부 강제**: 요청에 항상 `"truncate": false`.
 3. **상한을 우리 Config 로 고정**: 요청에 항상 `"options": {"num_ctx": EMBEDDING_CALL_MAX_TOKENS, "num_batch": EMBEDDING_CALL_MAX_TOKENS}`. 실측상 입력당 실효 상한 = `min(num_ctx, num_batch)` 이고 `num_batch` 기본 2048 이라, 명시하지 않으면 상한이 Ollama 기본값에 묶인다 (공식 문서로는 확인 못 함, 실측 근거).
-4. 응답 `prompt_eval_count` 가 클라이언트 측정값과 다르면 경고 로그 + 샘플을 `docs/evaluation/` 에 기록 (tokenizer 불일치 감지).
+4. 응답 `prompt_eval_count` 가 클라이언트 측정값과 다르면 **해당 호출 실패** (tokenizer 불일치 = 상한 검사가 무의미해짐). 2026-12-12 실측 277 청크 불일치 0 (`docs/evaluation/bge_m3_ollama_2026-12-12.md §6`). Phase 3 리뷰 S3 로 '경고' 에서 변경.
 긴 조문은 반드시 Chunker 분할 후 임베더 호출. 테스트로 보장.
 
 **튜닝 자유도**: 측정 결과 VRAM 여유가 확인되면 `LLM_NUM_CTX` 를 8192 로 올리고 `k` / `CHUNK_INPUT_MAX_TOKENS` 를 재조정한다. 변경 PR 은 측정 근거를 `docs/evaluation/` 에 커밋한다.

@@ -66,3 +66,30 @@ curl -s http://127.0.0.1:11434/api/embed -d '{"model":"bge-m3","input":["..."],"
 curl -s http://127.0.0.1:11434/api/embed -d '{"model":"bge-m3","input":"<긴 입력>","truncate":false,"options":{"num_ctx":8192,"num_batch":8192}}'
 ollama ps; nvidia-smi --query-gpu=memory.used,memory.total --format=csv
 ```
+
+## 6. Phase 3 1차 구현 실측 (2026-12-12, Claude)
+
+대상: 근로기준법 version 140 (`[2026-12-10, 2027-06-10)`, provision 277). 환경은 위와 동일, `Settings` 기본값 (split 400 / chunk 512 / call 2048).
+
+| 항목 | 결과 |
+|---|---|
+| 청크 토큰 (특수 토큰 포함) | min 11 / median 64 / max 387 — 근로기준법 두 버전 모두 split 임계치(400) 초과 조문 **0개** |
+| HF tokenizer (`BAAI/bge-m3`) vs Ollama `prompt_eval_count` | 277 청크 전부 **일치** (불일치 0) |
+| HF tokenizer 로드 시간 | 7.4 s (1회, 캐시 있는 상태) |
+| 277 청크를 **1 요청**으로 `/api/embed` | 60 s httpx timeout 으로 **실패** |
+| 16개씩 18 요청 (DB 쓰기 없음) | 총 78.4 s, 요청당 1.6–6.1 s |
+| `IndexBuildService.build(140)` (timeout 900 s 로 올림) | done, 80.1 s, chunk 277 / embedding 277 / 활성 link 277 |
+
+1회 측정이며 지연은 GPU 상태·다른 프로세스에 따라 달라진다. 설계 판단(배치 분할 필요)의 근거로만 쓴다.
+
+## 7. Phase 3 재작업 후 실측 (2026-12-12, Claude)
+
+`EMBEDDING_BATCH_SIZE=16`, `EMBEDDING_TIMEOUT_SECONDS=60`, model_version `ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181`.
+
+| 작업 | 결과 |
+|---|---|
+| `build(140)` (277 chunk 신규 임베딩) | done, 64.2 s |
+| `build(141)` (286 chunk) | done, 60.6 s |
+| `build(140)` 재실행 | done, 1.8 s, 신규 임베딩 0 |
+
+1회 측정. 같은 날 §6 의 1차 구현 측정(80.1 s)과 조건이 달라 비교 지표로 쓰지 않는다.

@@ -1,7 +1,7 @@
 ---
 phase: 3
 owner: codex
-status: ready_for_implementation        # 2026-12-12 사용자 승인 (Phase 2 리뷰 통과)
+status: completed        # 2026-12-12 리뷰 통과 (docs/review/2026-12-12_phase3_review.md §7). 이월 T1·T2·R7b → Phase 4
 estimated: 1~1.5d
 entry_criteria:
   - Phase 2 exit_criteria 전부 충족

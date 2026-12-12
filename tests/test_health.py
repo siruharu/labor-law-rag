@@ -11,7 +11,8 @@ def test_health_contract(monkeypatch: object) -> None:
     assert body["db"] == "ok"
     assert body["ollama"] == "unreachable"
     assert body["embedder"] == "cold"
-    assert body["active_model_version"] is None
+    assert body["active_model_version"].startswith("ollama:bge-m3@")
+    assert body["model_version_match"] is False
     assert body["version"] == "0.1.0"
 
 

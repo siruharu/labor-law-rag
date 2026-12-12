@@ -1,7 +1,7 @@
 ---
 phase: 4
 owner: codex
-status: pending_approval
+status: ready_for_implementation        # 2026-12-12 사용자 승인 (Phase 3 리뷰 통과)
 estimated: 0.5~1d
 entry_criteria:
   - Phase 3 exit_criteria 전부 충족
@@ -33,3 +33,10 @@ learning_notes:
 
 ## 관련 요구사항
 FR-SRC-01 ~ FR-SRC-05, FR-STATE-01.
+
+## Phase 3 이월 항목 (같은 PR 에 포함)
+출처: `docs/review/2026-12-12_phase3_review.md` §7.
+- T1. 재청킹 재빌드 회귀 테스트 (활성 chunk 수 = 이번 결과, 활성 model_version 1종).
+- T2. Ollama digest 변경 시 `/health` `model_version_match=false` 테스트.
+- R7b. CI `services.postgres.image` 를 compose 와 같은 digest 로 고정.
+- 참고: 검색 대상 데이터는 현재 근로기준법 2개 버전 (v140 `[2026-12-10, 2027-06-10)`, v141 `[2027-06-10, ∞)`) 만 `ready`. 나머지 3개 MVP 법령은 아직 미수집.

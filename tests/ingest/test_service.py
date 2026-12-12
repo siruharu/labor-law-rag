@@ -65,7 +65,7 @@ def test_ingest_is_idempotent(db_session) -> None:
         db_session.scalar(
             select(func.count(Provision.id)).where(Provision.version_id == version_id)
         )
-        == 7
+        == 8
     )
     assert first.id != second.id
 

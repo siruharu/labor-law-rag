@@ -23,14 +23,22 @@ class Settings(BaseSettings):
     audit_retention_days: int = Field(default=90, ge=1)
     bind_host: str = "127.0.0.1"
     bind_port: int = Field(default=8000, ge=1, le=65535)
-    active_model_version: str | None = None
+    active_model_version: str | None = (
+        "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@main"
+    )
     embedder_status: str = "cold"
     log_level: str = "INFO"
 
     embedding_max_tokens: int = Field(default=8192, ge=1)
-    embedding_call_max_tokens: int = Field(default=4096, ge=1)
-    chunk_split_threshold: int = Field(default=1024, ge=1)
-    chunk_input_max_tokens: int = Field(default=2048, ge=1)
+    embedding_call_max_tokens: int = Field(default=2048, ge=1)
+    embedding_batch_size: int = Field(default=16, ge=1)
+    embedding_timeout_seconds: float = Field(default=60.0, gt=0)
+    ollama_model: str = "bge-m3"
+    ollama_model_digest: str = "790764642607"
+    tokenizer_model: str = "BAAI/bge-m3"
+    tokenizer_revision: str = "5617a9f61b028005a4858fdac845db406aefb181"
+    chunk_split_threshold: int = Field(default=400, ge=1)
+    chunk_input_max_tokens: int = Field(default=512, ge=1)
     llm_num_ctx: int = Field(default=8192, ge=1)
     llm_max_output_tokens: int = Field(default=1024, ge=1)
     llm_system_prompt_reserve: int = Field(default=512, ge=0)
