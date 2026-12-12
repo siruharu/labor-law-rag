@@ -1,0 +1,63 @@
+from functools import lru_cache
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "labor-ai"
+    app_version: str = "0.1.0"
+    database_url: str = "postgresql+psycopg://labor_ai:change-me@127.0.0.1:5432/labor_ai"
+    oc: SecretStr = SecretStr("test")
+    ollama_url: str = "http://127.0.0.1:11434"
+    llm_provider: str = "ollama"
+    anthropic_api_key: SecretStr | None = None
+    allow_external_llm: bool = False
+    similarity_threshold: float | None = Field(default=None, ge=0, le=1)
+    audit_retention_days: int = Field(default=90, ge=1)
+    bind_host: str = "127.0.0.1"
+    bind_port: int = Field(default=8000, ge=1, le=65535)
+    active_model_version: str | None = None
+    embedder_status: str = "cold"
+    log_level: str = "INFO"
+
+    embedding_max_tokens: int = Field(default=8192, ge=1)
+    embedding_call_max_tokens: int = Field(default=4096, ge=1)
+    chunk_split_threshold: int = Field(default=1024, ge=1)
+    chunk_input_max_tokens: int = Field(default=2048, ge=1)
+    llm_num_ctx: int = Field(default=8192, ge=1)
+    llm_max_output_tokens: int = Field(default=1024, ge=1)
+    llm_system_prompt_reserve: int = Field(default=512, ge=0)
+    context_max_chunks: int = Field(default=3, ge=1)
+
+    def model_post_init(self, __context: object) -> None:
+        if not self.chunk_split_threshold < self.chunk_input_max_tokens:
+            raise ValueError("chunk_split_threshold must be below chunk_input_max_tokens")
+        if not self.chunk_input_max_tokens <= self.embedding_call_max_tokens:
+            raise ValueError("chunk_input_max_tokens must not exceed embedding_call_max_tokens")
+        if not self.embedding_call_max_tokens <= self.embedding_max_tokens:
+            raise ValueError("embedding_call_max_tokens must not exceed embedding_max_tokens")
+        context_tokens = (
+            self.context_max_chunks * self.chunk_input_max_tokens
+            + self.llm_system_prompt_reserve
+            + self.llm_max_output_tokens
+        )
+        if context_tokens > self.llm_num_ctx:
+            raise ValueError("context token budget exceeds llm_num_ctx")
+        if self.llm_provider not in {"ollama", "claude"}:
+            raise ValueError("llm_provider must be ollama or claude")
+        if self.llm_provider == "claude" and not self.allow_external_llm:
+            raise ValueError("claude provider requires allow_external_llm=true")
+        if self.embedder_status not in {"cold", "loaded"}:
+            raise ValueError("embedder_status must be cold or loaded")
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()

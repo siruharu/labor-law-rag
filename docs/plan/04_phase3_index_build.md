@@ -1,0 +1,50 @@
+---
+phase: 3
+owner: codex
+status: pending_approval
+estimated: 1~1.5d
+entry_criteria:
+  - Phase 2 exit_criteria 전부 충족
+exit_criteria:
+  - `POST /index/build {"version_id":N}` 로 `chunk` + `embedding` + `chunk_embedding(active=true)` 생성
+  - 완료 후 `document_version.index_state = 'ready'`
+  - 질의 임베더 model_version 과 활성 색인 model_version 이 `/health` 에서 일치 확인
+  - `CHUNK_INPUT_MAX_TOKENS` 초과 조문이 서브청크로 분할됐는지 샘플 검증
+  - 임베더 호출 시 **입력 토큰 수 상한 초과 시 명시 실패** (Codex §3.3, NFR-CONF-02)
+  - GPU 사용 시 `gpu_lock` 이 테스트에서 두 번째 호출을 블록함
+touches:
+  - src/labor_ai/ingest/chunker.py
+  - src/labor_ai/embedding/**
+  - src/labor_ai/api/routes.py (append /index/build)
+  - tests/ingest/test_chunker.py
+  - tests/embedding/test_bge_m3.py
+learning_notes:
+  - docs/learning/bge_m3_embedding.md
+  - docs/learning/article_chunking.md
+  - docs/learning/atomic_model_swap.md
+---
+
+# Phase 3 — Index Build (Chunking + 임베딩 + 활성화)
+
+## 목적
+Phase 2 가 저장한 조문을 검색 가능한 청크로 만들고, **활성 임베딩 모델** 로 임베딩을 저장한다. 모델 교체 시 원자적 swap 이 가능한 구조 (MF-03).
+
+## 산출물
+- `Chunker` — 조문 단위 + 긴 조문 서브 분할 + 부모 헤더 재삽입. 토큰 수는 **Python-side BGE-M3 tokenizer** (transformers) 로 선 측정.
+- `Embedder` — **Ollama `POST /api/embeddings` HTTP 클라이언트** (model=`bge-m3`). 응답 벡터 norm 측정 → 비정규화시 클라이언트 정규화. GPU 자체 fallback 은 Ollama 에 위임, 호출 레벨에서는 네트워크·토큰 초과·500 을 서로 다른 오류로 분리.
+- 배치 임베딩 + `embedding` + `chunk_embedding(active=false)` upsert.
+- `activate` 단계: 단일 트랜잭션으로 `active` flip + `index_state='ready'`.
+- Config 불변식 테스트 (`CHUNK_SPLIT_THRESHOLD < CHUNK_INPUT_MAX_TOKENS <= EMBEDDING_CALL_MAX_TOKENS`).
+- GPU 동시성 lock 테스트: Embedder 호출 중에 LLMProvider 호출이 `gpu_lock` 에 블록됨 (측정 근거: 생성 단독 4.1 GB / 6 GB VRAM).
+
+## 추가 측정 (`docs/evaluation/` 에 커밋)
+- `bge-m3` 응답 차원 수 (1024 가정 검증), norm 평균·분산.
+- 임베딩 배치 1·8·32 각각의 지연·VRAM 피크.
+- 임베딩 → 생성 전환 시 Ollama 모델 교체 비용 (`OLLAMA_KEEP_ALIVE` 조정 전/후).
+
+## 관련 요구사항
+FR-CHK-01/02/03, FR-EMB-01/02/03/04/05, FR-CONF-01, FR-STATE-01, NFR-GPU-01, NFR-CONF-01/02.
+
+## 리스크
+- GTX 1660 SUPER (6GB) 에서 BGE-M3 를 Ollama 가 적재할 때의 VRAM 피크는 미측정. 생성과 동시 적재가 OOM 을 유발하면 `gpu_lock` + Ollama `OLLAMA_KEEP_ALIVE` 튜닝으로 대응. 실측 시간은 `docs/evaluation/` 에 기록.
+- `FlagEmbedding` vs `sentence-transformers` 중 하나로 통일. 설치 실패 시 상대방으로 전환하고 결정 이유를 학습 노트에 남긴다.

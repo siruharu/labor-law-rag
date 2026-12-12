@@ -1,0 +1,45 @@
+# Labor AI — 단계별 구현 계획 (MVP)
+
+> 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과 (2026-12-12), Phase 2 는 승인 대기.
+> 전체 Phase 계획은 아래 개별 파일에 YAML frontmatter + 내용을 가진다 (AGENTS.md §4.1).
+> `status: ready_for_implementation` 은 **사용자 승인 후에만** 전환.
+
+## Phase 인덱스
+
+| Phase | 파일 | 요약 | 승인 블로커 |
+|---|---|---|---|
+| 0 | [`01_phase0_env_contract.md`](01_phase0_env_contract.md) | 환경·계약 고정 (FastAPI 스켈레톤, DB compose, CI) | — |
+| 1 | [`02_phase1_db_schema.md`](02_phase1_db_schema.md) | DB 스키마 + Alembic (버전형, `chunk_embedding` 포함) | Phase 0 통과 |
+| 2 | [`03_phase2_raw_ingest.md`](03_phase2_raw_ingest.md) | 공식 API 수집 (raw_ingest) — 원문·조문 저장 | ~~MF-02 PoC~~ ✅ 통과 (2026-12-12) · Phase 1 통과 + 사용자 승인 |
+| 3 | [`04_phase3_index_build.md`](04_phase3_index_build.md) | Chunking + 임베딩 + 활성화 (index_build) | Phase 2 통과 |
+| 4 | [`05_phase4_retrieve.md`](05_phase4_retrieve.md) | 기준일 필터 + top-k 검색 + distance/similarity 계약 | Phase 3 통과 |
+| 5 | [`06_phase5_generate.md`](06_phase5_generate.md) | 생성 + 3계층 citation 검증 + 거절·오류 상태 | Phase 4 통과 |
+| 6 | [`07_phase6_eval.md`](07_phase6_eval.md) | 골든셋 평가 (retrieval@k, citation p·r, refusal) | Phase 5 통과 |
+| 7 | [`08_phase7_provider_ops.md`](08_phase7_provider_ops.md) | Provider 추상화 완성 + 운영 정리 | Phase 6 통과 |
+
+## 전체 흐름
+
+```
+Phase 0 ─▶ Phase 1 ─▶ Phase 2 ─▶ Phase 3 ─▶ Phase 4 ─▶ Phase 5 ─▶ Phase 6 ─▶ Phase 7
+   │           │           ▲                                                    │
+   │           │           │                                                    │
+   │           │       MF-02 PoC                                        MVP Done 판정
+```
+
+각 Phase 는 **Claude 리뷰 → Codex Must-fix 처리 → 사용자 승인 → 다음 Phase 시작** 흐름.
+
+## 승인 요청 (사용자에게)
+
+본 계획 v1 과 선행 문서(REQUIREMENTS v1, ARCHITECTURE v1, analysis/, AGENTS.md, CLAUDE.md, review/2026-12-12_codex_mf_response.md)를 검토 후 다음 중 하나로 응답:
+
+1. **승인** — Codex 가 Phase 0 부터 구현 시작 (단, Phase 2 는 MF-02 PoC 통과 후에만).
+2. **수정 요청** — 바꿀 항목 지정.
+3. **재리서치** — 추가 확인 대상 지정.
+
+승인 전까지 Codex 는 어떤 코드도 작성하지 않는다 (CLAUDE.md §3-7, AGENTS.md §5).
+
+---
+
+**참고 문서**
+- [Codex 리뷰 (MF-01 ~ MF-09)](../analysis/CODEX_REVIEW.md)
+- [Must-fix 대응 추적표](../review/2026-12-12_codex_mf_response.md)
