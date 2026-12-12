@@ -1,7 +1,7 @@
 ---
 phase: 2
 owner: codex
-status: ready_for_implementation        # 2026-12-12 사용자 승인 (MF-02 PoC 통과, Phase 1 리뷰 통과)
+status: completed        # 2026-12-12 리뷰 통과 (docs/review/2026-12-12_phase2_review.md §8). 이월 F1·F2·R6·R7 → Phase 3
 estimated: 1.5~2d
 entry_criteria:
   - Phase 1 exit_criteria 전부 충족
@@ -41,7 +41,7 @@ learning_notes:
 ## 산출물
 - `LawGoKrAdapter` — `lawSearch.do?target=eflaw` (연혁 목록) + `lawService.do?target=eflaw&MST&efYd` (본문). as_of → 시행일자 해석은 로컬. 오류는 HTTP 200 + HTML/`{}` 로 오므로 본문 형태로 판정 (`analysis/01 §1.4.3`).
 - `LawParser` — JSON → `provision` 트리 (조문·항·호·목). `조문여부='전문'`(장·절 제목) 은 조문 아님, `항` dict|list 정규화, `조문가지번호` → `"43-2"` (`analysis/01 §1.4.4`).
-- `Normalizer` — 공백·전각/반각 정규화, raw hash 와 normalized hash 를 각각 계산.
+- `Normalizer` — 원문 문자 보존 + 공백만 정규화 (`\s+`→한 칸, strip). **NFKC 등 호환 정규화 금지** — `①`→`1`, `ㆍ`→`ᆞ`, `㎡`→`m2` 로 법령 문자가 바뀌어 인용 검증(발췌 ⊂ chunk.text)과 법령명 일치가 깨진다 (Phase 2 리뷰 M3). 해시 계산 (raw hash 와 normalized hash 를 각각 계산).
 - `IngestService` — job lifecycle (fetch → parse → upsert) 단계별 커밋, lease/heartbeat.
 - `POST /ingest` + `GET /ingest/{job_id}`.
 - 샘플 응답 기반 contract test + idempotency test + concurrent-job 차단 test + orphan recovery test.
@@ -66,4 +66,4 @@ FR-ING-01 ~ FR-ING-08, FR-API-03, FR-API-04, NFR-REL-03, NFR-SRC-01.
 ## 구현 시 필수 참조
 - `docs/analysis/01_lawgokr_api.md §1.4.2~1.4.4` — `target=eflaw` 목록/본문, efYd 정확 일치, 오류 판정, JSON 트리, OC 노출.
 - `docs/ARCHITECTURE.md §3.1, §4.2` — `mst` 컬럼, 종료일 = 다음 시행일 (직전 종료일 갱신 → 새 버전 insert 순서).
-- OC 는 Settings 의 `OC` 로 읽는다. 사용자 `.env` 의 키 이름 정리 필요 여부는 사용자에게 확인.
+- OC 는 Settings 의 `OC` 로 읽는다. 사용자 `.env` 도 `OC=` 로 정리됨 (2026-12-12).

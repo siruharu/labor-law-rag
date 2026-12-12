@@ -1,7 +1,7 @@
 ---
 phase: 3
 owner: codex
-status: pending_approval
+status: ready_for_implementation        # 2026-12-12 사용자 승인 (Phase 2 리뷰 통과)
 estimated: 1~1.5d
 entry_criteria:
   - Phase 2 exit_criteria 전부 충족
@@ -48,3 +48,10 @@ FR-CHK-01/02/03, FR-EMB-01/02/03/04/05, FR-CONF-01, FR-STATE-01, NFR-GPU-01, NFR
 ## 리스크
 - GTX 1660 SUPER (6GB) 에서 BGE-M3 를 Ollama 가 적재할 때의 VRAM 피크는 미측정. 생성과 동시 적재가 OOM 을 유발하면 `gpu_lock` + Ollama `OLLAMA_KEEP_ALIVE` 튜닝으로 대응. 실측 시간은 `docs/evaluation/` 에 기록.
 - `FlagEmbedding` vs `sentence-transformers` 중 하나로 통일. 설치 실패 시 상대방으로 전환하고 결정 이유를 학습 노트에 남긴다.
+
+## Phase 2 이월 항목 (같은 PR 에 포함)
+출처: `docs/review/2026-12-12_phase2_review.md` §8.
+- F1. `tests/fixtures/lawgokr/retirement_body.json` 을 실제 응답 제21조의2 원소 그대로 교체.
+- F2. `body.json` 에 항 없는 조문 원문 1개 추가 (예: 근로기준법 제1조).
+- R6. 미사용 `Repository` 추상화 정리. R7. compose·CI pgvector 이미지 버전 고정.
+- 주의: Phase 2 파서 수정으로 같은 원문이라도 norm hash 가 달라지면 재수집이 `reparse required` 로 실패한다 (의도된 동작). 색인 전 버전 데이터는 현재 파서로 수집된 것이어야 한다.

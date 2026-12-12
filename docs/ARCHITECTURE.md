@@ -44,7 +44,7 @@
 | **IngestService** | `src/labor_ai/ingest/service.py` | 수집 작업 오케스트레이션, 상태 기록 |
 | **LawGoKrAdapter** | `src/labor_ai/ingest/adapters/lawgokr.py` | DRF API 호출, 원문·메타 수신 |
 | **LawParser** | `src/labor_ai/ingest/parser.py` | XML/JSON → 조문 트리 파싱 |
-| **Normalizer** | `src/labor_ai/ingest/normalizer.py` | 공백·중괄호·전각/반각 정규화, 해시 계산 |
+| **Normalizer** | `src/labor_ai/ingest/normalizer.py` | 원문 문자 보존 + 공백만 정규화 (`\s+`→한 칸, strip). **NFKC 등 호환 정규화 금지** — `①`→`1`, `ㆍ`→`ᆞ`, `㎡`→`m2` 로 법령 문자가 바뀌어 인용 검증(발췌 ⊂ chunk.text)과 법령명 일치가 깨진다 (Phase 2 리뷰 M3). 해시 계산 |
 | **Chunker** | `src/labor_ai/ingest/chunker.py` | 조문 단위 (+ 긴 조문 서브분할) |
 | **Embedder** | `src/labor_ai/embedding/ollama_bge_m3.py` | **Ollama `/api/embeddings` HTTP 클라이언트** (model=`bge-m3`). 응답 벡터 norm 측정 → 비정규화시 클라이언트 정규화 |
 | **Repository** | `src/labor_ai/db/repo.py` | SQLAlchemy 접근 레이어 |

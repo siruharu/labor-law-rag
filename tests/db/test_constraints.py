@@ -1,13 +1,14 @@
 from datetime import UTC, date, datetime
 
 import pytest
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, ProgrammingError
 
 from labor_ai.db.models import (
     Chunk,
     ChunkEmbedding,
     DocumentVersion,
     Embedding,
+    IngestionJob,
     LegalDocument,
     Provision,
     Source,
@@ -153,4 +154,70 @@ def test_only_one_active_embedding_per_chunk(db_session) -> None:
     )
     with pytest.raises(IntegrityError):
         db_session.flush()
+
+
+def test_embedding_model_version_must_match_link(db_session) -> None:
+    document = create_document(db_session)
+    version = create_version(db_session, document, effective_date=date(2020, 1, 1))
+    provision = Provision(version_id=version.id, article_no="1", text="조문")
+    db_session.add(provision)
+    db_session.flush()
+    chunk = Chunk(provision_id=provision.id, version_id=version.id, text="청크", token_count=1)
+    embedding = Embedding(
+        model_version="model-a",
+        dim=1024,
+        vector=[0.0] * 1024,
+        created_at=datetime.now(UTC),
+    )
+    db_session.add_all([chunk, embedding])
+    db_session.flush()
+    db_session.add(
+        ChunkEmbedding(
+            chunk_id=chunk.id,
+            embedding_id=embedding.id,
+            model_version="model-b",
+            active=False,
+            created_at=datetime.now(UTC),
+        )
+    )
+    with pytest.raises(ProgrammingError):
+        db_session.flush()
+
+
+def test_active_ingestion_job_key_is_unique_but_done_can_restart(db_session) -> None:
+    first = IngestionJob(
+        kind="raw_ingest",
+        target={"law_name": "테스트"},
+        status="pending",
+        step="fetch",
+        idempotency_key="same-key",
+        updated_at=datetime.now(UTC),
+    )
+    db_session.add(first)
+    db_session.flush()
+    db_session.add(
+        IngestionJob(
+            kind="raw_ingest",
+            target={"law_name": "테스트"},
+            status="running",
+            step="fetch",
+            idempotency_key="same-key",
+            updated_at=datetime.now(UTC),
+        )
+    )
+    with pytest.raises(IntegrityError):
+        db_session.flush()
+
+    db_session.rollback()
+    db_session.add(
+        IngestionJob(
+            kind="raw_ingest",
+            target={"law_name": "테스트"},
+            status="done",
+            step="fetch",
+            idempotency_key="same-key",
+            updated_at=datetime.now(UTC),
+        )
+    )
+    db_session.flush()
 

@@ -71,7 +71,7 @@ class DocumentVersion(Base):
             name="ck_version_effective_after_promulgated",
         ),
         CheckConstraint(
-            "end_date IS NULL OR end_date >= effective_date",
+            "end_date IS NULL OR end_date > effective_date",
             name="ck_version_end_after_effective",
         ),
         CheckConstraint(
@@ -104,7 +104,13 @@ class Provision(Base):
     __tablename__ = "provision"
     __table_args__ = (
         UniqueConstraint("id", "version_id", name="uq_provision_id_version"),
-        UniqueConstraint("version_id", "article_no", "paragraph_no", name="uq_provision_location"),
+        UniqueConstraint(
+            "version_id",
+            "article_no",
+            "paragraph_no",
+            name="uq_provision_location",
+            postgresql_nulls_not_distinct=True,
+        ),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)

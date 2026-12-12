@@ -35,6 +35,7 @@ addopts = "--strict-markers"
 testpaths = ["tests"]
 markers = [
   "db: requires a running PostgreSQL database",
+  "integration: requires external service credentials and network access",
 ]
 
 [tool.ruff]
