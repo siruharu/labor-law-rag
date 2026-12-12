@@ -13,6 +13,8 @@ from labor_ai.db.models import (
     Source,
 )
 
+pytestmark = pytest.mark.db
+
 
 def create_document(session) -> LegalDocument:
     source = Source(name="test", base_url="https://example.test", created_at=datetime.now(UTC))
@@ -65,6 +67,17 @@ def test_overlapping_document_versions_are_rejected(db_session) -> None:
             effective_date=date(2021, 1, 1),
             end_date=date(2023, 1, 1),
         )
+
+
+def test_null_paragraph_location_is_unique(db_session) -> None:
+    document = create_document(db_session)
+    version = create_version(db_session, document, effective_date=date(2020, 1, 1))
+    db_session.add(Provision(version_id=version.id, article_no="1", text="조문"))
+    db_session.flush()
+    db_session.add(Provision(version_id=version.id, article_no="1", text="중복 조문"))
+
+    with pytest.raises(IntegrityError):
+        db_session.flush()
 
 
 def test_chunk_version_mismatch_is_rejected_by_composite_fk(db_session) -> None:

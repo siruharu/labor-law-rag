@@ -5,7 +5,7 @@ date: 2026-12-12
 author: Claude (Architect)
 reviewee: Codex (Implementer)
 target: docs/05_implementation/01_phase1.md, migrations/versions/0001_initial.py, src/labor_ai/db/**, tests/db/**
-verdict: 조건부 통과 — Must-fix 3건을 Phase 2 착수 전에 처리
+verdict: 통과 (2026-12-12 후속 검증 §7) — 초기 판정은 조건부 통과
 ---
 
 # Phase 1 리뷰 — DB 스키마·마이그레이션
@@ -65,3 +65,23 @@ ARCHITECTURE §3.1 과의 일치도 높음 (`mst` 컬럼, 반개구간 exclusion
 ## 6. 판정
 
 **조건부 통과.** 스키마 핵심 불변식은 DB 레벨에서 강제되고 재현 가능하다. R1~R3 를 `0002` 마이그레이션 + 테스트 인프라 수정으로 처리하면 Phase 2 승인 요청 가능. R4~R7 은 같은 PR 에 포함 권장.
+
+---
+
+## 7. 후속 검증 — Must-fix R1~R3 (2026-12-12, Claude 재현)
+
+| ID | Codex 조치 | Claude 재현 | 판정 |
+|---|---|---|---|
+| R1 | `0002_nulls_not_distinct` — `uq_provision_location` 을 `UNIQUE NULLS NOT DISTINCT` 로 교체 + `test_null_paragraph_location_is_unique` | `pg_get_constraintdef` = `UNIQUE NULLS NOT DISTINCT (version_id, article_no, paragraph_no)`. `downgrade -1 → upgrade head` 왕복 성공, head=`0002_nulls_not_distinct` | ✅ |
+| R2 | fixture 를 외부 트랜잭션 + `join_transaction_mode="create_savepoint"` 로 변경 | `make check` + `pytest tests/db` 연속 실행 전후 `source` 4 → 4 (누적 없음) | ✅ |
+| R3 | CI 에 `services: postgres` (pgvector 이미지) + `alembic upgrade head` 단계, `db` 마커 등록, 연결 불가 시 사유 포함 skip | 연결 불가 DB URL 로 실행 → `6 skipped` + 사유 출력. CI 는 pytest 앞 `alembic upgrade` 단계가 DB 부재 시 먼저 실패하므로 "skip 으로 초록불" 경로 없음. **실제 GitHub Actions 실행은 확인 못 함** (push 전) | ✅ (CI 실측은 첫 push 때) |
+
+`make check`: ruff 통과, mypy 통과(9 files), pytest 8 passed.
+
+### 남은 Nit (Phase 2 PR 에 포함 권장)
+- N1. **ORM 메타데이터와 마이그레이션 불일치** — `models.py` 의 `UniqueConstraint("version_id","article_no","paragraph_no")` 에 `postgresql_nulls_not_distinct=True` 가 없다. 설치된 SQLAlchemy 2.1.10 에서 이 kwarg 가 `UNIQUE NULLS NOT DISTINCT` DDL 을 생성함을 확인했다. 향후 `alembic revision --autogenerate` 나 `metadata.create_all` 기반 테스트 DB 에서 R1 이 되살아나지 않도록 맞춘다.
+- N2. 개발 DB 에 수정 전 테스트가 남긴 `source`/`legal_document`/`document_version` 잔여 행(각 4)이 있다. Phase 2 실데이터 수집 전에 정리 (`TRUNCATE ... CASCADE` 또는 볼륨 재생성).
+- Should R4~R7 은 미처리 상태로 유지 (Phase 2 PR 권장).
+
+### 최종 판정
+**Phase 1 통과.** Phase 2 승인 요청 가능.

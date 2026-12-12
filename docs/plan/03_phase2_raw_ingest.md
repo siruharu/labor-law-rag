@@ -1,7 +1,7 @@
 ---
 phase: 2
 owner: codex
-status: pending_approval        # MF-02 PoC 통과 (2026-12-12). 사용자 승인 시 ready_for_implementation
+status: ready_for_implementation        # 2026-12-12 사용자 승인 (MF-02 PoC 통과, Phase 1 리뷰 통과)
 estimated: 1.5~2d
 entry_criteria:
   - Phase 1 exit_criteria 전부 충족
@@ -11,7 +11,7 @@ entry_criteria:
       c. ✅ 본문 API 파라미터 확정 — `MST + efYd` (시행일 지정) 응답에 자동 노출됨 (§1.4.2)
       d. ✅ 본문 JSON 응답 트리 스키마 확인 (조문·항·호 확정, 목은 근로기준법에 없어 미확인) — `§1.4.4` (2026-12-12)
       e. ✅ 과거 버전 실반환 확인 — 단 `target=eflaw` 에서만. `target=law` 는 efYd 무시 — `§1.4.2~1.4.3` (2026-12-12)
-      f. d·e 모두 확인되고 결과가 `docs/analysis/01_lawgokr_api.md` 에 재커밋되면 승인 가능
+      f. ✅ d·e 결과 `docs/analysis/01_lawgokr_api.md` 반영 완료 → 2026-12-12 사용자 승인
 exit_criteria:
   - `POST /ingest {"law_name":"근로기준법","as_of":"YYYY-MM-DD"?}` 로 DB 에 `legal_document`, `document_version`, `provision` 생성
   - 동일 요청 재실행 시 raw_source_hash 로 중복 없음 (idempotent)
@@ -53,3 +53,17 @@ FR-ING-01 ~ FR-ING-08, FR-API-03, FR-API-04, NFR-REL-03, NFR-SRC-01.
 - ~~MF-02 PoC 미통과 시 축소 모드~~ → 2026-12-12 통과, 해당 없음.
 - `목` 필드명 미확인 — 다른 법령 fixture 수집 시 확정, 그 전까지 파서는 알 수 없는 하위 키를 **조용히 버리지 말고 실패**시킨다.
 - 응답 스키마가 fixture 가정과 다를 수 있음 → parser contract test 를 **실제 응답 1 건** 수집 즉시 fixture 로 커밋.
+
+## Phase 1 이월 항목 (같은 PR 에 포함)
+출처: `docs/review/2026-12-12_phase1_review.md` §3, §7.
+- N1. `models.py` provision `UniqueConstraint` 에 `postgresql_nulls_not_distinct=True` — 마이그레이션 0002 와 일치시킴.
+- N2. 개발 DB 의 Phase 1 테스트 잔여 행 정리 (실데이터 수집 전).
+- R4. `ck_version_end_after_effective` → `end_date > effective_date` (새 마이그레이션). Phase 2 의 종료일 산출 로직과 직결.
+- R5. 음성 테스트: model_version 불일치 trigger, 활성 job idempotency 중복 차단, `done` 이후 재생성 허용.
+- R6. 미사용 `Repository` 추상화 — Phase 2 에서 실제로 쓰면 유지, 아니면 제거.
+- R7. compose·CI 의 `pgvector/pgvector:pg16` 이미지를 버전 고정 태그 또는 digest 로.
+
+## 구현 시 필수 참조
+- `docs/analysis/01_lawgokr_api.md §1.4.2~1.4.4` — `target=eflaw` 목록/본문, efYd 정확 일치, 오류 판정, JSON 트리, OC 노출.
+- `docs/ARCHITECTURE.md §3.1, §4.2` — `mst` 컬럼, 종료일 = 다음 시행일 (직전 종료일 갱신 → 새 버전 insert 순서).
+- OC 는 Settings 의 `OC` 로 읽는다. 사용자 `.env` 의 키 이름 정리 필요 여부는 사용자에게 확인.

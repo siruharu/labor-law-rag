@@ -1,7 +1,7 @@
 ---
 phase: 1
 owner: codex
-status: completed        # 2026-12-12 구현 완료, Claude 리뷰 조건부 통과 — Must-fix R1~R3 는 Phase 2 착수 전 처리 (docs/review/2026-12-12_phase1_review.md)
+status: completed        # 2026-12-12 구현 완료, Must-fix R1~R3 처리·재현 확인 → 리뷰 통과 (docs/review/2026-12-12_phase1_review.md §7)
 estimated: 1~1.5d
 entry_criteria:
   - Phase 0 exit_criteria 전부 충족

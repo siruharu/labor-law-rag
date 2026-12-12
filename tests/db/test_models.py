@@ -1,6 +1,9 @@
+import pytest
 from sqlalchemy import inspect, text
 
 from labor_ai.db.models import Base
+
+pytestmark = pytest.mark.db
 
 
 def test_all_phase1_tables_exist(db_engine) -> None:
