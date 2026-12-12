@@ -172,7 +172,7 @@ CREATE INDEX chunk_embedding_cos_idx
 ```sql
 SELECT c.id AS chunk_id, v.id AS version_id,
        d.law_name_kr, p.article_no, p.paragraph_no,
-       v.시행일, v.source_url,
+       v.effective_date, v.end_date, v.source_url,
        (e.vector <=> :query_vec) AS distance
 FROM chunk c
 JOIN provision p          ON p.id = c.provision_id
@@ -180,12 +180,16 @@ JOIN document_version v   ON v.id = c.version_id
 JOIN legal_document d     ON d.id = v.document_id
 JOIN chunk_embedding ce   ON ce.chunk_id = c.id AND ce.active
 JOIN embedding e          ON e.id = ce.embedding_id
-WHERE v.시행일 <= :as_of
-  AND (v.종료일 IS NULL OR v.종료일 > :as_of)
+WHERE v.effective_date <= :as_of
+  AND (v.end_date IS NULL OR v.end_date > :as_of)
   AND v.index_state = 'ready'
   AND ce.model_version = :active_model_version
 ORDER BY e.vector <=> :query_vec
 LIMIT :k;
+
+> 컬럼명은 실제 스키마(migrations 0001) 기준 `effective_date`/`end_date` (2026-12-12 정정 — 문서의 한글 컬럼명은 개념 표기).
+>
+> **HNSW + 필터 실측 (2026-12-12, pgvector 1.0.0)**: 세션 기본값 `hnsw.ef_search=40`, `hnsw.iterative_scan=strict_order`, `hnsw.max_scan_tuples=20000` (`SHOW` 결과). 현재 데이터(활성 563)에서 플래너는 HNSW 대신 순차 스캔(정확 검색)을 택했고, `enable_seqscan=off` 로 HNSW 를 강제해도 as_of 별 10건이 동일하게 반환됐다. 데이터가 늘면 플래너가 HNSW 를 택하므로 "적격 청크 ≥ k 이면 정확히 k 건" 을 **HNSW 강제 상태에서** 테스트로 고정한다. iterative scan 의 정확한 의미는 pgvector 문서로 재확인 필요 (확인 못 함).
 ```
 
 #### `ingestion_job` (MF-05 재정의)

@@ -12,6 +12,11 @@ exit_criteria:
   - 응답 `similarity` = `1 - distance` 로 통일되고, 내부 audit 는 distance 보존
   - `SIMILARITY_THRESHOLD` 미설정 시 거절 없음, 설정 시 임계치 아래 결과 제외
   - top-k context packing 이 토큰 예산을 넘지 않음 (`k * CHUNK_INPUT_MAX_TOKENS ≤ LLM_NUM_CTX - reserve - output_max`)
+  - **HNSW 강제(`SET enable_seqscan=off`) 상태에서** 적격 청크 ≥ k 이면 정확히 k 건 반환하는 통합 테스트 (필터 후 결과 부족 방지, ARCHITECTURE §3.1 실측 노트)
+  - 검색 SQL 은 실제 컬럼명(`effective_date`/`end_date`) 사용 — ARCHITECTURE 검색 SQL 정정됨
+  - as_of 에 해당하는 `ready` 버전이 하나도 없을 때(예: 현재 DB 에서 as_of=2020-01-01 → 0건) 와 버전은 있으나 임계치 미달을 **구분 가능한 결과**로 반환 (`eligible_versions=0` vs `below_threshold`). Phase 5 가 각각 다른 안내로 매핑
+  - 질의 임베더 model_version ≠ 활성 색인 model_version 이면 검색하지 않고 명시 오류 (FR-EMB-05, Phase 3 `/health` 와 같은 계산 함수 재사용)
+  - `config.py` 의 `llm_num_ctx`(현재 8192)·`context_max_chunks`(현재 3) 를 ARCHITECTURE §11 (4096 / `DEFAULT_TOP_K`=5) 과 일치시키거나, 다르게 할 근거를 `docs/evaluation/` 에 측정으로 남김. 현재 8192 를 뒷받침하는 측정 없음
 touches:
   - src/labor_ai/retrieve/**
   - tests/retrieve/**
