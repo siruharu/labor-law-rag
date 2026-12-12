@@ -76,6 +76,37 @@ def test_index_build_activates_embeddings_and_marks_version_ready(db_session) ->
         ]
     )
     db_session.flush()
+    stale = Chunk(
+        provision_id=db_session.scalar(
+            select(Provision.id).where(
+                Provision.version_id == version.id,
+                Provision.article_no == "1",
+            )
+        ),
+        version_id=version.id,
+        text="old header chunk",
+        token_count=3,
+    )
+    db_session.add(stale)
+    db_session.flush()
+    stale_embedding = Embedding(
+        model_version="fake-bge-m3@fixture",
+        dim=1024,
+        vector=[1.0] + [0.0] * 1023,
+        created_at=datetime.now(UTC),
+    )
+    db_session.add(stale_embedding)
+    db_session.flush()
+    db_session.add(
+        ChunkEmbedding(
+            chunk_id=stale.id,
+            embedding_id=stale_embedding.id,
+            model_version="fake-bge-m3@fixture",
+            active=True,
+            created_at=datetime.now(UTC),
+        )
+    )
+    db_session.flush()
     settings = Settings(embedding_batch_size=1)
     tokenizer = WordTokenizer()
     embedder = FakeEmbedder()
@@ -99,6 +130,7 @@ def test_index_build_activates_embeddings_and_marks_version_ready(db_session) ->
     assert len(active) > 0
     assert all(item.model_version == "fake-bge-m3@fixture" for item in active)
     assert len(embedder.calls) == 2
+    assert db_session.get(Chunk, stale.id) is None
 
     embedding_count = db_session.scalar(select(func.count(Embedding.id)))
     second = service.build(version.id)

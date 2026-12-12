@@ -1,7 +1,7 @@
 ---
 phase: 4
 owner: codex
-status: ready_for_implementation        # 2026-12-12 사용자 승인 (Phase 3 리뷰 통과)
+status: completed        # 2026-12-12 리뷰 통과 (docs/review/2026-12-12_phase4_review.md §6). 이월 N1·N2 → Phase 5
 estimated: 0.5~1d
 entry_criteria:
   - Phase 3 exit_criteria 전부 충족
@@ -23,7 +23,7 @@ touches:
 learning_notes:
   - docs/learning/hnsw_vs_ivfflat.md
   - docs/learning/cosine_vs_l2.md
-  - docs/learning/distance_vs_similarity.md
+  - docs/learning/distance_vs_similarity.md   # cosine_vs_l2.md §4 로 통합
 ---
 
 # Phase 4 — 검색

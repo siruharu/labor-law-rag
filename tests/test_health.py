@@ -27,3 +27,16 @@ def test_settings_reject_invalid_context_budget() -> None:
         assert "context token budget" in str(error)
     else:
         raise AssertionError("invalid context budget was accepted")
+
+
+def test_health_detects_digest_change() -> None:
+    settings = Settings(ollama_model_digest="changed-digest")
+
+    body = routes.health_payload(
+        settings,
+        lambda _: "ok",
+        lambda _: "ok",
+        ["ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"],
+    )
+
+    assert body["model_version_match"] is False

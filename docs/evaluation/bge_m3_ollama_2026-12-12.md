@@ -93,3 +93,13 @@ ollama ps; nvidia-smi --query-gpu=memory.used,memory.total --format=csv
 | `build(140)` 재실행 | done, 1.8 s, 신규 임베딩 0 |
 
 1회 측정. 같은 날 §6 의 1차 구현 측정(80.1 s)과 조건이 달라 비교 지표로 쓰지 않는다.
+
+## 8. LLM(Qwen) 토큰 수 vs BGE 토큰 수 (2026-12-12, Claude)
+
+목적: context packing 예산이 어느 tokenizer 기준이어야 하는지 판단.
+
+- 방법: 근로기준법 v140 청크 40개 (토큰 상위 10, 중간 20, 하위 10) 를 `qwen3:4b-instruct` `/api/generate` (`raw:true`, `num_predict:1`, `num_ctx:4096`) 로 보내 `prompt_eval_count` 를 읽고, 저장된 `chunk.token_count` (BGE-M3, 특수 토큰 포함) 와 비교.
+- 결과: **qwen/bge 비율 min 1.06 / median 1.29 / max 1.47** (최악: bge 17 → qwen 25). 40개 소요 56 s.
+- 관찰: 같은 날 첫 qwen 요청(bge-m3 적재 직후)은 300 s timeout, 이후 단건 요청은 적재 포함 3.6 s. 모델 전환 첫 요청이 길어질 수 있다 — Phase 5 timeout·gpu_lock 설계에 반영 필요. `ollama ps`: qwen3:4b-instruct SIZE 3.2 GB, CONTEXT 4096, 100% GPU.
+
+해석: BGE 토큰으로 LLM 예산을 잡으면 이 샘플 기준 최대 약 1.47배를 과소평가한다. LLM 컨텍스트 예산은 **LLM tokenizer 기준**으로 계산해야 한다. 표본 40개·1회 측정이므로 비율을 상수로 쓰지 말 것.

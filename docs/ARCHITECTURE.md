@@ -537,7 +537,7 @@ compose.yml:
 
 ## 11. 길이·토큰 Config 계약 (MF-08, 2026-12-12 측정 반영)
 
-**모든 토큰 수 계산은 BGE-M3 tokenizer 기준.** "한국어 토큰" 같은 모호한 표현을 쓰지 않는다. Config 는 `src/labor_ai/core/config.py` 에 중앙 정의.
+**토큰 수는 그 토큰을 소비하는 모델의 tokenizer 기준.** 청크·임베딩 상한(`CHUNK_*`, `EMBEDDING_*`)은 BGE-M3 tokenizer, LLM 컨텍스트 예산(`LLM_*`, context packing)은 **LLM tokenizer** 기준. 같은 청크를 qwen3:4b-instruct 는 BGE 대비 1.06–1.47배 토큰으로 센다 (`docs/evaluation/bge_m3_ollama_2026-12-12.md §8`, 2026-12-12 정정 — 이전 "모든 토큰 수는 BGE 기준" 은 LLM 예산에 틀린 규칙이었다). "한국어 토큰" 같은 모호한 표현을 쓰지 않는다. Config 는 `src/labor_ai/core/config.py` 에 중앙 정의.
 
 > 측정 기준: `docs/evaluation/env_baseline_2026-12-12.md` — 사용자 환경에서 `num_ctx=4096`, 생성 단독 GPU 4.1 GB 점유.
 
@@ -559,6 +559,8 @@ DEFAULT_TOP_K: int = 5
 # 다음 불변식을 Settings 생성 시 assert:
 #   CHUNK_SPLIT_THRESHOLD < CHUNK_INPUT_MAX_TOKENS <= EMBEDDING_CALL_MAX_TOKENS <= EMBEDDING_MAX_TOKENS
 #   DEFAULT_TOP_K * CHUNK_INPUT_MAX_TOKENS + LLM_SYSTEM_PROMPT_RESERVE + LLM_MAX_OUTPUT_TOKENS <= LLM_NUM_CTX
+#   ↑ 이 식은 단위가 섞여 있다 (좌변 첫 항 BGE, 나머지 LLM). 정적 검사로는 참고용이며, 실제 packing 은 요청마다
+#     sum(LLM_tokens(chunk)) + LLM_tokens(system+question) + LLM_MAX_OUTPUT_TOKENS <= LLM_NUM_CTX 로 검사한다.
 #   → 5 * 512 + 512 + 1024 = 4096 ≤ 4096  (경계 포함)
 ```
 

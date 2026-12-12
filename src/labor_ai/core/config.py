@@ -39,10 +39,10 @@ class Settings(BaseSettings):
     tokenizer_revision: str = "5617a9f61b028005a4858fdac845db406aefb181"
     chunk_split_threshold: int = Field(default=400, ge=1)
     chunk_input_max_tokens: int = Field(default=512, ge=1)
-    llm_num_ctx: int = Field(default=8192, ge=1)
+    llm_num_ctx: int = Field(default=4096, ge=1)
     llm_max_output_tokens: int = Field(default=1024, ge=1)
     llm_system_prompt_reserve: int = Field(default=512, ge=0)
-    context_max_chunks: int = Field(default=3, ge=1)
+    context_max_chunks: int = Field(default=5, ge=1)
 
     def model_post_init(self, __context: object) -> None:
         if not self.chunk_split_threshold < self.chunk_input_max_tokens:

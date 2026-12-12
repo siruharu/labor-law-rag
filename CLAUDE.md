@@ -65,7 +65,7 @@ GPU 가 없는 개발 환경에서도 수집·DB·단위 테스트는 동작해�
 | ORM / 마이그레이션 | SQLAlchemy 2.x / Alembic | 표준 |
 | DB | PostgreSQL 16 + pgvector v1.0.0 | 분석 02 |
 | 임베딩 | BGE-M3 (dense only, 1024-dim) | 분석 02 |
-| 로컬 LLM | Ollama + `qwen3:4b` | 분석 03 |
+| 로컬 LLM | Ollama + `qwen3:4b-instruct` | 분석 03 (instruct 변형으로 확정, reasoning 기본 off) |
 | 선택적 LLM | Claude API (Provider 추상화) | 요구사항 §7 |
 | 테스트 | pytest, httpx 테스트 클라이언트 | 표준 |
 | 린트·타입 | ruff, mypy(strict) | 템플릿 기본 |

@@ -1,7 +1,7 @@
 ---
 phase: 5
 owner: codex
-status: pending_approval
+status: ready_for_implementation        # 2026-12-12 사용자 승인 (Phase 4 리뷰 통과)
 estimated: 1~1.5d
 entry_criteria:
   - Phase 4 exit_criteria 전부 충족
@@ -43,3 +43,11 @@ FR-GEN-01 ~ FR-GEN-05, FR-VER-01/02/03, FR-API-02, FR-API-05, NFR-OBS-02, NFR-SE
 
 ## 리스크
 - Qwen3 4B 가 인용 포맷을 안정적으로 지키지 않을 수 있음 → prompt 교체, few-shot 예시 추가, 서버 라벨 `[[N]]` 우선 유도.
+
+## Phase 4 이월 항목 (같은 PR 에 포함)
+출처: `docs/review/2026-12-12_phase4_review.md` §3·§5.
+- N1 (보안, Must). `Settings.model_config` 에 `hide_input_in_errors=True` — 검증 실패 메시지에 OC 원문 노출 방지. 회귀 테스트.
+- N2. 최상위 근거가 예산 초과로 빠지면 응답 상태·로그로 드러냄.
+- 프롬프트의 청크 라벨·메타데이터 토큰을 packing 예산에 포함. LLM 토큰 카운터는 실제 Qwen tokenizer 기준 (ARCHITECTURE §11 정정, `docs/evaluation/bge_m3_ollama_2026-12-12.md §8`).
+- S1 활성 임베딩 없는 ready 버전 = 색인 불일치 상태로 구분, S2 법령별 적격 버전 안내, S3 모델 전환 첫 요청 지연(300 s timeout 관측) 을 timeout·gpu_lock 설계에 반영하고 측정.
+- 생성 모델 태그: `qwen3:4b-instruct` (analysis/03 확정, env_baseline 측정 태그).
