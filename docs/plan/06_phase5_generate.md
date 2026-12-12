@@ -51,3 +51,12 @@ FR-GEN-01 ~ FR-GEN-05, FR-VER-01/02/03, FR-API-02, FR-API-05, NFR-OBS-02, NFR-SE
 - 프롬프트의 청크 라벨·메타데이터 토큰을 packing 예산에 포함. LLM 토큰 카운터는 실제 Qwen tokenizer 기준 (ARCHITECTURE §11 정정, `docs/evaluation/bge_m3_ollama_2026-12-12.md §8`).
 - S1 활성 임베딩 없는 ready 버전 = 색인 불일치 상태로 구분, S2 법령별 적격 버전 안내, S3 모델 전환 첫 요청 지연(300 s timeout 관측) 을 timeout·gpu_lock 설계에 반영하고 측정.
 - 생성 모델 태그: `qwen3:4b-instruct` (analysis/03 확정, env_baseline 측정 태그).
+
+## 착수 전 실측 반영 (2026-12-12, Claude — `docs/evaluation/qwen3_ollama_2026-12-12.md`)
+exit_criteria 에 추가:
+- **LLM 토큰 카운터 = HF `Qwen/Qwen3-4B-Instruct-2507` tokenizer, revision `cdbee75f17c01a7cc42f958dc650907174af0554` 고정** (Ollama `prompt_eval_count` 와 청크 40/40 일치, §3). BGE tokenizer 와 같은 방식(이름+revision 을 config 로). Ollama 에 tokenize API 없음.
+- 프롬프트 토큰 = Σ(메시지 content HF 토큰) + 5 × 메시지 수 + 3 (§4 실측). 이 식으로 packing 예산을 검사하고, **integration 마커 테스트** 하나가 실제 Ollama `prompt_eval_count` 와 일치를 확인한다 (모델 태그·템플릿이 바뀌면 깨지도록).
+- 요청마다 `options.num_ctx = LLM_NUM_CTX`, `options.num_predict = LLM_MAX_OUTPUT_TOKENS` 를 **명시**. 서버 기본값에 의존하지 않는다.
+- Ollama HTTP 400 `exceeds the available context size` 는 `llm_unavailable` 이 아니다. packing 버그이므로 별도 사유(예: `context_overflow`) 로 500 + audit 기록. 연결 실패·타임아웃만 `llm_unavailable`(503). fake provider 로 두 분기 테스트.
+- `think: false` 명시 (현재 태그는 thinking 미출력 확인 §1, 태그가 바뀌어도 reasoning 텍스트가 답변·인용 추출에 섞이지 않게). 응답에 `message.thinking` 이 있으면 무시하고 경고 로그.
+- 생성 파라미터(temperature 등)는 config 로 명시. 모델 기본값은 temperature 0.7 (§환경). temperature 0 의 결정성은 확인 못 함 — 테스트는 fake provider 로 결정성 확보.

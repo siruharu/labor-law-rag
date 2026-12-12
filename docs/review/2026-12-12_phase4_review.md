@@ -41,7 +41,7 @@ verdict: 통과 (§6, 2026-12-12) — 재작업 2회. 이월 N1·N2·S1~S3 → P
 
 ### M3. Packing 예산 단위가 틀렸다 — 설계 결함 (Claude 책임)
 - `ContextPacker` 는 `chunk.token_count` (BGE 토큰) 로 `llm_num_ctx - reserve - output` 예산을 채운다. 그런데 LLM 은 자기 tokenizer 로 센다.
-- 실측: 같은 청크를 qwen3:4b-instruct 는 BGE 대비 **1.06–1.47배** 토큰으로 센다 (`docs/evaluation/bge_m3_ollama_2026-12-12.md §8`). BGE 기준 2560 토큰을 꽉 채우면 LLM 기준으로는 넘칠 수 있고, Ollama 는 넘친 프롬프트를 잘라서 처리할 수 있다.
+- 실측: 같은 청크를 qwen3:4b-instruct 는 BGE 대비 **1.06–1.47배** 토큰으로 센다 (`docs/evaluation/bge_m3_ollama_2026-12-12.md §8`). BGE 기준 2560 토큰을 꽉 채우면 LLM 기준으로는 넘칠 수 있다. (정정 2026-12-12: 처음엔 "Ollama 가 잘라서 처리할 수 있다" 고 썼으나 측정 없는 추정이었다. Ollama 0.40.22 는 초과 시 HTTP 400 으로 거부한다 — `docs/evaluation/qwen3_ollama_2026-12-12.md §2`.)
 - 원인: ARCHITECTURE §11 의 "모든 토큰 수는 BGE 기준" 규칙. **수정 완료**: LLM 예산은 LLM tokenizer 기준.
 - 조치 (Phase 4 범위): `ContextPacker` 가 **LLM 토큰 카운터를 주입**받도록 (`TokenCounter` 프로토콜 재사용). 질문·시스템 프롬프트 토큰도 예산에 포함할 수 있게 인자로 받는다. Phase 4 테스트는 가짜 카운터로, 실제 Qwen tokenizer 연결은 Phase 5 (그때 HF tokenizer revision 고정 또는 다른 방법을 Phase 5 계획에서 결정).
 
