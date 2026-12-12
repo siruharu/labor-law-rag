@@ -11,7 +11,9 @@ exit_criteria:
   - 질의 임베더 model_version 과 활성 색인 model_version 이 `/health` 에서 일치 확인
   - `CHUNK_INPUT_MAX_TOKENS` 초과 조문이 서브청크로 분할됐는지 샘플 검증
   - 임베더 호출 시 **입력 토큰 수 상한 초과 시 명시 실패** (Codex §3.3, NFR-CONF-02)
-  - Embedder 요청 본문에 `truncate: false` 가 항상 포함됨을 MockTransport 테스트로 고정 (Ollama 기본값 true = 조용한 잘림)
+  - Embedder 요청 본문에 `truncate: false` 와 `options.num_ctx`·`options.num_batch` (= `EMBEDDING_CALL_MAX_TOKENS`) 가 항상 포함됨을 MockTransport 테스트로 고정 (`docs/evaluation/bge_m3_ollama_2026-12-12.md`)
+  - 청크 토큰 수는 특수 토큰 포함으로 계산 — 경계 테스트: 본문 토큰 `EMBEDDING_CALL_MAX_TOKENS - 2` 는 통과, `-1` 은 호출 전 실패
+  - `config.py` 토큰 기본값을 ARCHITECTURE §11 과 일치 (현재 코드: split 1024 / chunk 2048 / call 4096, 문서: 400 / 512 / 2048)
   - GPU 사용 시 `gpu_lock` 이 테스트에서 두 번째 호출을 블록함
 touches:
   - src/labor_ai/ingest/chunker.py

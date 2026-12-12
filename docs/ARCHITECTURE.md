@@ -539,8 +539,8 @@ compose.yml:
 
 ```python
 # Embedding — Ollama bge-m3 호출 시 토큰 상한
-EMBEDDING_MAX_TOKENS: int = 8192        # BGE-M3 모델 카드 하드 상한
-EMBEDDING_CALL_MAX_TOKENS: int = 2048   # 안전 호출 상한 (측정 전 보수적)
+EMBEDDING_MAX_TOKENS: int = 8192        # bge-m3 context length (`ollama show`, 2026-12-12)
+EMBEDDING_CALL_MAX_TOKENS: int = 2048   # 호출당 상한, **특수 토큰 포함**. Ollama 기본 설정의 실효 상한과 같음 (docs/evaluation/bge_m3_ollama_2026-12-12.md §2)
 
 # Chunking — 조문·항 단위 분할 임계치
 CHUNK_SPLIT_THRESHOLD: int = 400        # 이 값 초과 시 항 단위 서브청크
@@ -558,13 +558,19 @@ DEFAULT_TOP_K: int = 5
 #   → 5 * 512 + 512 + 1024 = 4096 ≤ 4096  (경계 포함)
 ```
 
-**Truncation 정책 (MF-08)**: Ollama `bge-m3` 가 서버측에서 조용한 truncation 을 할 수 있으므로, **클라이언트 측에서 토큰 수를 선 측정** 후 `EMBEDDING_CALL_MAX_TOKENS` 초과 시 **호출 전에 에러**. 긴 조문은 반드시 Chunker 분할 후 임베더 호출. 테스트로 보장.
+**Truncation 정책 (MF-08, 2026-12-12 실측으로 확정)**: Ollama `/api/embed` 는 `truncate` 기본값 true 이고, 실측에서 약 3000 토큰 입력이 **오류 없이 2048 토큰으로 잘렸다** (`docs/evaluation/bge_m3_ollama_2026-12-12.md`). 따라서 세 겹으로 막는다.
+1. **클라이언트 선측정**: 청크 토큰 수를 BGE-M3 tokenizer 로 **특수 토큰 포함** (`add_special_tokens=True`) 계산. `EMBEDDING_CALL_MAX_TOKENS` 초과 시 **호출 전에 에러**.
+2. **서버 거부 강제**: 요청에 항상 `"truncate": false`.
+3. **상한을 우리 Config 로 고정**: 요청에 항상 `"options": {"num_ctx": EMBEDDING_CALL_MAX_TOKENS, "num_batch": EMBEDDING_CALL_MAX_TOKENS}`. 실측상 입력당 실효 상한 = `min(num_ctx, num_batch)` 이고 `num_batch` 기본 2048 이라, 명시하지 않으면 상한이 Ollama 기본값에 묶인다 (공식 문서로는 확인 못 함, 실측 근거).
+4. 응답 `prompt_eval_count` 가 클라이언트 측정값과 다르면 경고 로그 + 샘플을 `docs/evaluation/` 에 기록 (tokenizer 불일치 감지).
+긴 조문은 반드시 Chunker 분할 후 임베더 호출. 테스트로 보장.
 
 **튜닝 자유도**: 측정 결과 VRAM 여유가 확인되면 `LLM_NUM_CTX` 를 8192 로 올리고 `k` / `CHUNK_INPUT_MAX_TOKENS` 를 재조정한다. 변경 PR 은 측정 근거를 `docs/evaluation/` 에 커밋한다.
 
 ## 12. GPU 동시성 — 순차 처리 강제 (측정 근거)
 
 **측정 결과**: 생성 단독으로 GPU **4130 / 6144 MiB** 점유 (`docs/evaluation/env_baseline_2026-12-12.md`). BGE-M3 임베딩을 **동시 적재하면 OOM 위험** → MVP 는 **임베딩 ↔ 생성 순차** 가 강제 사항.
+> 주의 (2026-12-12): 위 값과 `bge_m3_ollama_2026-12-12.md §3` 의 값은 `nvidia-smi` **GPU 전체** 사용량이다. Ollama 미실행 상태에서도 약 3.3 GB 가 사용 중이었으므로 모델별 점유로 읽지 말 것. 모델별 값은 `ollama ps` SIZE 로 다시 측정한다.
 
 ### 구현
 - Embedder 와 LLMProvider 모두 공유하는 **프로세스 내부 `asyncio.Lock gpu_lock`** 을 거친다.
