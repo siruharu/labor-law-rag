@@ -18,7 +18,7 @@ from labor_ai.embedding.ollama_bge_m3 import (
     model_version_from_settings,
 )
 from labor_ai.generate.ollama import OllamaProvider
-from labor_ai.generate.prompt import Prompter, QwenTokenCounter
+from labor_ai.generate.prompt import Prompter, get_llm_token_counter
 from labor_ai.ingest.service import IngestTarget, build_service
 from labor_ai.query.service import QueryService, QueryState
 from labor_ai.retrieve.pgvector import ModelVersionMismatchError, Retriever
@@ -39,7 +39,7 @@ class QueryRequest(BaseModel):
     q: str = Field(min_length=1, max_length=2000)
     as_of: date | None = None
     k: int = Field(default=5, ge=1, le=50)
-    provider: Literal["ollama", "claude"] = "ollama"
+    provider: Literal["ollama", "claude"] | None = None
 
 
 def check_database(settings: Settings) -> str:
@@ -153,7 +153,10 @@ def index_build(payload: IndexBuildRequest, request: Request) -> dict[str, Any]:
 @router.post("/query")
 def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
     settings: Settings = getattr(request.app.state, "settings", get_settings())
-    if payload.provider != settings.llm_provider or payload.provider != "ollama":
+    # An omitted provider falls back to LLM_PROVIDER (ARCHITECTURE 7.1). Only the local Ollama
+    # provider exists until the provider abstraction phase, so anything else is refused.
+    provider = payload.provider or settings.llm_provider
+    if provider != "ollama":
         raise HTTPException(status_code=403, detail={"state": QueryState.PROVIDER_NOT_ALLOWED})
     as_of = payload.as_of or datetime.now(ZoneInfo("Asia/Seoul")).date()
     if as_of > datetime.now(ZoneInfo("Asia/Seoul")).date() + timedelta(days=365):
@@ -167,7 +170,7 @@ def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
         embedder = OllamaBgeM3Embedder(settings, tokenizer, model_version=model_version)
         try:
             vector = embedder.embed([payload.q]).vectors[0]
-            qwen_counter = QwenTokenCounter(
+            qwen_counter = get_llm_token_counter(
                 settings.llm_tokenizer_model,
                 settings.llm_tokenizer_revision,
             )

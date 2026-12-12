@@ -1,3 +1,4 @@
+import dataclasses
 import json
 from datetime import date
 
@@ -7,7 +8,7 @@ from labor_ai.core.config import Settings
 from labor_ai.embedding.ollama_bge_m3 import OllamaBgeM3Embedder
 from labor_ai.generate.citation import CitationExtractor, CitationVerifier
 from labor_ai.generate.ollama import OllamaProvider
-from labor_ai.generate.prompt import Prompter
+from labor_ai.generate.prompt import REFUSAL_TOKEN, Prompter, is_refusal
 from labor_ai.retrieve.pgvector import RetrievedChunk
 
 
@@ -88,3 +89,56 @@ def test_embedding_and_generation_share_gpu_lock() -> None:
     provider = OllamaProvider(settings)
 
     assert provider.gpu_lock is embedder.gpu_lock
+
+
+def test_text_matches_is_unchecked_and_excluded_from_grounding() -> None:
+    report = CitationVerifier().verify("30일 전에 예고해야 한다 [[1]]", [chunk()], date(2026, 2, 1))
+
+    assert report.text_matches is None
+    assert report.chunk_in_set is True and report.version_asof_ok is True
+    assert report.grounding_ok is True
+
+
+def test_unknown_label_fails_grounding() -> None:
+    report = CitationVerifier().verify("30일 전에 예고해야 한다 [[7]]", [chunk()], date(2026, 2, 1))
+
+    assert report.chunk_in_set is False
+    assert report.grounding_ok is False
+
+
+def test_prompt_token_count_includes_chat_template_overhead() -> None:
+    prompter = Prompter(Settings(), Counter())
+
+    messages = prompter.build("해고 예고는 며칠 전에 해야 하나요?", [chunk()])
+
+    body = sum(Counter().count(item["content"]) for item in messages)
+    assert len(messages) == 2
+    assert prompter.last_prompt_token_count == body + 5 * 2 + 3
+    assert prompter.count_messages(messages) == prompter.last_prompt_token_count
+
+
+def test_prompt_budget_reserves_output_tokens() -> None:
+    # With the word counter the prompt is 75 tokens with one chunk and 86 with two.
+    # num_ctx alone (90) would admit both; the budget after the output reservation (80) must not.
+    settings = Settings(
+        llm_num_ctx=90,
+        llm_max_output_tokens=10,
+        llm_system_prompt_reserve=0,
+        chunk_input_max_tokens=2,
+        chunk_split_threshold=1,
+        context_max_chunks=5,
+    )
+    prompter = Prompter(settings, Counter())
+
+    prompter.build("질문", [chunk(), dataclasses.replace(chunk(), chunk_id=11)])
+
+    assert prompter.prompt_budget == 80
+    assert [item.chunk_id for item in prompter.last_packed] == [10]
+    assert prompter.last_prompt_token_count == 75
+
+
+def test_refusal_sentinel_is_detected() -> None:
+    assert REFUSAL_TOKEN in Prompter.system_prompt
+    assert is_refusal("NO_ANSWER")
+    assert is_refusal(" NO_ANSWER\n")
+    assert not is_refusal("30일 전에 예고해야 한다 [[1]]")

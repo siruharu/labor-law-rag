@@ -12,8 +12,13 @@ from sqlalchemy.orm import Session
 from labor_ai.core.config import Settings
 from labor_ai.db.models import AnswerAudit
 from labor_ai.generate.citation import CitationVerifier
-from labor_ai.generate.prompt import Prompter
-from labor_ai.generate.provider import ContextOverflowError, LLMProvider, LLMUnavailableError
+from labor_ai.generate.prompt import REFUSAL_ANSWER, Prompter, is_refusal
+from labor_ai.generate.provider import (
+    ContextOverflowError,
+    LLMProvider,
+    LLMUnavailableError,
+    Reply,
+)
 from labor_ai.retrieve.pgvector import RetrievalOutcome, Retriever
 
 logger = logging.getLogger(__name__)
@@ -103,19 +108,16 @@ class QueryService:
         context_results = self.prompter.last_packed
         try:
             reply = self.provider.generate(messages)
+            if is_refusal(reply.text):
+                return self._refused(request_id, question, as_of, retrieval, reply, k, messages)
             report = self.verifier.verify(reply.text, context_results, as_of)
             if not report.grounding_ok:
-                retry_messages = messages + [
-                    {
-                        "role": "user",
-                        "content": (
-                            "이전 답변은 인용 검증에 실패했다. "
-                            "참고 자료 라벨을 정확히 사용해 다시 답하라."
-                        ),
-                    }
-                ]
-                messages = retry_messages
-                reply = self.provider.generate(retry_messages)
+                messages = self._retry_messages(messages, reply.text)
+                reply = self.provider.generate(messages)
+                if is_refusal(reply.text):
+                    return self._refused(
+                        request_id, question, as_of, retrieval, reply, k, messages
+                    )
                 report = self.verifier.verify(reply.text, context_results, as_of)
             state = QueryState.OK if report.grounding_ok else QueryState.GROUNDING_FAILED
             answer = (
@@ -160,6 +162,50 @@ class QueryService:
                 k=k,
                 prompt_messages=messages,
             )
+
+    def _refused(
+        self,
+        request_id: str,
+        question: str,
+        as_of: date,
+        retrieval: RetrievalOutcome,
+        reply: Reply,
+        k: int,
+        messages: list[dict[str, str]],
+    ) -> QueryResponse:
+        # The model said the context does not answer the question: report no_match with the
+        # fixed sentence and no citations, never an "ok" answer decorated with labels.
+        return self._finish(
+            request_id,
+            question,
+            as_of,
+            QueryState.NO_MATCH,
+            REFUSAL_ANSWER,
+            retrieval,
+            [],
+            reply.model_version,
+            False,
+            k,
+            messages,
+        )
+
+    def _retry_messages(
+        self,
+        messages: list[dict[str, str]],
+        failed_answer: str,
+    ) -> list[dict[str, str]]:
+        instruction = {
+            "role": "user",
+            "content": (
+                "이전 답변은 인용 검증에 실패했다. "
+                "참고 자료에 있는 라벨([[N]])만 정확히 사용해 다시 답하라."
+            ),
+        }
+        with_answer = [*messages, {"role": "assistant", "content": failed_answer}, instruction]
+        if self.prompter.count_messages(with_answer) <= self.prompter.prompt_budget:
+            return with_answer
+        # The failed answer does not fit next to the context; retry without quoting it.
+        return [*messages, instruction]
 
     def _finish(
         self,

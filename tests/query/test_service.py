@@ -5,7 +5,7 @@ from sqlalchemy import select
 
 from labor_ai.core.config import Settings
 from labor_ai.db.models import AnswerAudit
-from labor_ai.generate.prompt import Prompter
+from labor_ai.generate.prompt import REFUSAL_ANSWER, Prompter
 from labor_ai.generate.provider import (
     ContextOverflowError,
     LLMUnavailableError,
@@ -132,3 +132,79 @@ def test_provider_failure_states_are_distinct(db_session, provider_type, expecte
     ).run("질문", date(2026, 2, 1), [1.0] * 1024)
 
     assert result.state == expected
+
+
+class RefusingProvider(RetryProvider):
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        self.calls += 1
+        return Reply("NO_ANSWER", self.model_version, self.provider)
+
+
+class RecordingProvider(RetryProvider):
+    def __init__(self) -> None:
+        super().__init__()
+        self.seen: list[list[dict[str, str]]] = []
+
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        self.seen.append(messages)
+        return super().generate(messages)
+
+
+@pytest.mark.db
+def test_model_refusal_is_no_match_without_citations_or_retry(db_session) -> None:
+    provider = RefusingProvider()
+    result = QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).run("최저임금은 얼마인가요?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert result.state == QueryState.NO_MATCH
+    assert result.answer == REFUSAL_ANSWER
+    assert result.citations == []
+    assert result.grounding_ok is False
+    assert provider.calls == 1
+    assert len(result.retrieved) == 1
+    audit = db_session.scalar(select(AnswerAudit).order_by(AnswerAudit.id.desc()))
+    assert audit is not None and audit.retrieval_params["state"] == QueryState.NO_MATCH
+
+
+@pytest.mark.db
+def test_retry_shows_the_failed_answer_to_the_model(db_session) -> None:
+    provider = RecordingProvider()
+    QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).run("해고 예고?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert len(provider.seen) == 2
+    retry = provider.seen[1]
+    assert retry[: len(provider.seen[0])] == provider.seen[0]
+    assert retry[-2] == {"role": "assistant", "content": "검증 전 답변"}
+    assert retry[-1]["role"] == "user"
+
+
+@pytest.mark.db
+def test_retry_drops_failed_answer_when_it_does_not_fit(db_session) -> None:
+    class LongAnswerProvider(RecordingProvider):
+        def generate(self, messages: list[dict[str, str]]) -> Reply:
+            self.seen.append(messages)
+            self.calls += 1
+            text = "근거 없는 답변 " * 5000 if self.calls == 1 else "30일 예고 [[1]]"
+            return Reply(text, self.model_version, self.provider)
+
+    provider = LongAnswerProvider()
+    prompter = Prompter(Settings(), Counter())
+    result = QueryService(db_session, Settings(), FakeRetriever(), prompter, provider).run(
+        "해고 예고?", date(2026, 2, 1), [1.0] * 1024
+    )
+
+    assert result.state == QueryState.OK
+    retry = provider.seen[1]
+    assert all(item["role"] != "assistant" for item in retry)
+    assert prompter.count_messages(retry) <= prompter.prompt_budget

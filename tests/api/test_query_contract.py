@@ -1,0 +1,230 @@
+from collections.abc import Generator
+from datetime import date
+from types import SimpleNamespace
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, func, select
+from sqlalchemy.engine import Connection
+from sqlalchemy.exc import OperationalError
+
+from labor_ai.api import routes
+from labor_ai.core.config import Settings
+from labor_ai.db.models import AnswerAudit
+from labor_ai.generate.provider import Reply
+from labor_ai.main import app
+from labor_ai.retrieve.pgvector import (
+    ModelVersionMismatchError,
+    RetrievalOutcome,
+    RetrievedChunk,
+)
+
+CHUNK = RetrievedChunk(
+    chunk_id=11,
+    version_id=22,
+    law_name="근로기준법",
+    article_no="26",
+    paragraph_no="①",
+    effective_date=date(2026, 1, 1),
+    end_date=None,
+    source_url="https://example.test/law",
+    text="사용자는 근로자를 해고하려면 적어도 30일 전에 예고를 하여야 한다.",
+    token_count=20,
+    distance=0.25,
+    similarity=0.75,
+)
+
+
+class WordCounter:
+    def count(self, value: str) -> int:
+        return len(value.split())
+
+
+class FakeEmbedder:
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        pass
+
+    def embed(self, texts: list[str]) -> SimpleNamespace:
+        return SimpleNamespace(vectors=[[1.0] + [0.0] * 1023 for _ in texts])
+
+
+class FakeProvider:
+    provider = "ollama"
+    model_version = "qwen-fake"
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        pass
+
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        return Reply("30일 전에 예고해야 한다. [[1]]", self.model_version, self.provider)
+
+
+class FakeRetriever:
+    def __init__(self, session: object, settings: Settings, active_model_version: str) -> None:
+        self.active_model_version = active_model_version
+
+    def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+        return RetrievalOutcome([CHUNK], "ok", 1)
+
+
+class MismatchRetriever(FakeRetriever):
+    def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+        raise ModelVersionMismatchError(
+            "active model versions ['indexed-v1'] do not match query model query-v2"
+        )
+
+
+@pytest.fixture
+def connection() -> Generator[Connection, None, None]:
+    engine = create_engine(Settings().database_url, connect_args={"connect_timeout": 3})
+    try:
+        conn = engine.connect()
+    except OperationalError as error:
+        engine.dispose()
+        pytest.skip(f"PostgreSQL unavailable for db test: {error}")
+    transaction = conn.begin()
+    try:
+        yield conn
+    finally:
+        transaction.rollback()
+        conn.close()
+        engine.dispose()
+
+
+@pytest.fixture
+def query_client(
+    client: TestClient,
+    connection: Connection,
+    monkeypatch: pytest.MonkeyPatch,
+) -> TestClient:
+    # The route opens Session(app.state.engine); binding it to a connection that already has
+    # an outer transaction keeps the audit insert inside that transaction, which is rolled back.
+    monkeypatch.setattr(app.state, "engine", connection)
+    monkeypatch.setattr(routes, "get_token_counter", lambda *args: WordCounter())
+    monkeypatch.setattr(routes, "get_llm_token_counter", lambda *args: WordCounter())
+    monkeypatch.setattr(routes, "OllamaBgeM3Embedder", FakeEmbedder)
+    monkeypatch.setattr(routes, "OllamaProvider", FakeProvider)
+    monkeypatch.setattr(routes, "Retriever", FakeRetriever)
+    return client
+
+
+@pytest.mark.db
+def test_query_response_contract(query_client: TestClient, connection: Connection) -> None:
+    response = query_client.post("/query", json={"q": "해고 예고는 며칠 전에 해야 하나요?"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert set(body) >= {
+        "answer",
+        "citations",
+        "retrieved",
+        "grounding_ok",
+        "llm_model_version",
+        "embedder_model_version",
+        "provider",
+        "notice",
+        "state",
+        "request_id",
+    }
+    assert body["state"] == "ok"
+    assert body["grounding_ok"] is True
+    assert body["provider"] == "ollama"
+    assert body["llm_model_version"] == "qwen-fake"
+    assert body["notice"]
+    assert body["citations"] == [
+        {
+            "chunk_id": 11,
+            "version_id": 22,
+            "label": 1,
+            "law_name": "근로기준법",
+            "article_no": "26",
+            "paragraph_no": "①",
+            "source_url": "https://example.test/law",
+            "effective_date": "2026-01-01",
+            "시행일": "2026-01-01",
+        }
+    ]
+    assert body["retrieved"] == [
+        {
+            "chunk_id": 11,
+            "version_id": 22,
+            "law_name": "근로기준법",
+            "article_no": "26",
+            "paragraph_no": "①",
+            "effective_date": "2026-01-01",
+            "시행일": "2026-01-01",
+            "similarity": 0.75,
+            "source_url": "https://example.test/law",
+        }
+    ]
+    audits = connection.scalar(
+        select(func.count()).select_from(AnswerAudit).where(
+            AnswerAudit.request_id == body["request_id"]
+        )
+    )
+    assert audits == 1
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"q": "질문", "k": 0},
+        {"q": "질문", "k": 51},
+        {"q": "x" * 2001},
+        {"q": ""},
+        {"question": "옛 필드명"},
+        {"q": "질문", "as_of": "2099-01-01"},
+    ],
+)
+def test_query_rejects_invalid_input(query_client: TestClient, payload: dict[str, object]) -> None:
+    assert query_client.post("/query", json=payload).status_code == 422
+
+
+@pytest.mark.db
+def test_query_model_mismatch_is_503_with_reason(
+    query_client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(routes, "Retriever", MismatchRetriever)
+
+    response = query_client.post("/query", json={"q": "질문", "as_of": "2026-12-12"})
+
+    assert response.status_code == 503
+    detail = response.json()["detail"]
+    assert detail["state"] == "index_model_mismatch"
+    assert "indexed-v1" in detail["reason"] and "query-v2" in detail["reason"]
+
+
+CLAUDE_DEFAULT = {"llm_provider": "claude", "allow_external_llm": True}
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    ("settings_update", "payload", "expected_status"),
+    [
+        ({}, {"q": "질문"}, 200),
+        ({}, {"q": "질문", "provider": "ollama"}, 200),
+        ({}, {"q": "질문", "provider": "claude"}, 403),
+        (CLAUDE_DEFAULT, {"q": "질문"}, 403),
+        (CLAUDE_DEFAULT, {"q": "질문", "provider": "ollama"}, 200),
+    ],
+)
+def test_query_provider_defaults_to_settings(
+    query_client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    settings_update: dict[str, object],
+    payload: dict[str, object],
+    expected_status: int,
+) -> None:
+    monkeypatch.setattr(
+        app.state,
+        "settings",
+        app.state.settings.model_copy(update=settings_update),
+    )
+
+    response = query_client.post("/query", json=payload)
+
+    assert response.status_code == expected_status
+    if expected_status == 403:
+        assert response.json()["detail"] == {"state": "provider_not_allowed"}
