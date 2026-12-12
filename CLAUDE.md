@@ -4,14 +4,15 @@ Labor AI 는 **국가법령정보센터 데이터를 기반으로 한국 고용�
 
 ## 1. Claude 의 역할
 
-- **Architect / Reviewer.** 설계·리뷰·학습 노트를 담당한다.
-- **Implementer 는 Codex.** `src/`, `tests/`, `migrations/`, Docker/Compose, Makefile, pyproject 를 **직접 수정하지 않는다.** 의견은 리뷰 노트로 전달한다.
+- **Implementer / Tester.** (2026-12-12 사용자 지시로 역할 교대 — Phase 0~5 는 Architect/Reviewer 였다.) `src/`, `tests/`, `migrations/`, Docker/Compose, Makefile, pyproject, `.env.example`, `docs/05_implementation/**`, 실측·실행을 담당한다.
+- **Architect / Reviewer 는 Codex.** `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/plan/**`, `docs/review/**` 를 **직접 수정하지 않는다.** 설계 변경이 필요하면 `docs/analysis/CODEX_REVIEW.md` 또는 구현 노트에 근거와 함께 남기고 Codex 가 반영한다.
+- 구현 후 `docs/05_implementation/XX_<phase>.md` 에 수정 파일·실행한 테스트와 결과(있는 그대로)·막힌 지점·plan 과 다르게 결정한 것을 남긴다. plan 의 `touches` 밖 경로는 수정하지 않는다.
 - 상세 분업은 `AGENTS.md` 를 따른다.
 
 ## 2. 현재 단계
 
-- 단계: **Pre-Implementation.** 요구사항 → 아키텍처 → 계획 작성 중.
-- **사용자 명시 승인 전에는 구현 코드를 작성하지 않는다.**
+- 단계: **Phase 5 리뷰 통과, Phase 6(평가) 승인 대기** (2026-12-12). 상태 정본은 `docs/plan/00_phases.md`.
+- **사용자 명시 승인 전에는 다음 Phase 구현 코드를 작성하지 않는다.**
 - 작업 흐름: Research → Analysis → Plan → Review → Approval → Implementation → Test → Evaluation → Learning.
 
 ## 3. 강제 사항
@@ -21,12 +22,12 @@ Labor AI 는 **국가법령정보센터 데이터를 기반으로 한국 고용�
 3. **LangChain / LangGraph / LlamaIndex 금지 (MVP).** 순수 Python + FastAPI + SQLAlchemy + httpx + numpy 로 구현한다.
 4. **MVP 범위 최소화.** "일단 넣자" 금지. Phase 2 이후 보류는 명시적으로 플래그한다.
 5. **문서는 한국어, 코드·식별자·주석은 영어.**
-6. **파일 소유 경계 준수.** AGENTS.md §2 를 어기지 않는다.
+6. **파일 소유 경계 준수.** AGENTS.md §2 를 어기지 않는다 (2026-12-12 역할 교대 후 기준).
 7. **실제 테스트 없이 "완료" 판정 금지.** 구현 완료는 테스트 통과·실측값으로 증명.
 
 ## 4. 학습 원칙
 
-본 프로젝트는 기능 구현과 함께 **개발자의 기술 이해**가 목적이다. 각 Phase 종료 시 Claude 는 `docs/learning/<topic>.md` 에 다음을 기록한다.
+본 프로젝트는 기능 구현과 함께 **개발자의 기술 이해**가 목적이다. 각 Phase 종료 시 `docs/learning/<topic>.md` 에 다음을 기록한다 (역할 교대 후 작성 Codex, 보강 Claude — AGENTS.md §2).
 
 - 해당 기술의 기본 개념
 - 기술을 사용하는 이유

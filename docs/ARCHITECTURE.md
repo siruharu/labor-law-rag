@@ -355,6 +355,8 @@ Return {answer, citations[], retrieved[], grounding_ok, model_version, provider,
 | 상태 | 조건 | HTTP | 응답 |
 |---|---|---|---|
 | `no_match` | `k` 건 모두 similarity < 임계치 | 200 | `answer="제공된 자료에서 확인되지 않습니다."`, `citations=[]` |
+| `out_of_coverage` (2026-12-12 추가) | `as_of` 에 `ready` 인 수집 버전이 하나도 없음 (`no_eligible_versions`) | 200 | `answer="해당 기준일에 시행 중인 수집 법령 버전이 없습니다."` + 수집 범위 안내, `citations=[]`. `no_match` 와 합치지 않는다 — "규정 없음" 으로 오해됨 |
+| `index_model_mismatch` (2026-12-12 추가) | 질의 임베더 model_version ≠ 활성 색인 model_version (FR-EMB-05) | 503 | 명시 사유 (두 model_version) |
 | `grounding_failed` | 재시도 후에도 citation 검증 실패 | 200 | 경고 포함, `grounding_ok=false` |
 | `llm_unavailable` | Ollama 503 / timeout | 503 | 명시적 사유 |
 | `provider_not_allowed` | `provider=claude` 인데 `ALLOW_EXTERNAL_LLM=false` | 403 | 에러 메시지 |

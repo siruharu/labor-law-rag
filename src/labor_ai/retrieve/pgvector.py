@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from typing import Protocol
@@ -50,9 +51,15 @@ class LlmTokenCounter(Protocol):
 
 
 class ContextPacker:
-    def __init__(self, settings: Settings, token_counter: LlmTokenCounter) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        token_counter: LlmTokenCounter,
+        formatter: Callable[[RetrievedChunk], str] | None = None,
+    ) -> None:
         self.settings = settings
         self.token_counter = token_counter
+        self.formatter = formatter or (lambda item: item.text)
 
     def pack(
         self,
@@ -75,7 +82,7 @@ class ContextPacker:
         used = 0
         seen: set[int] = set()
         for result in results:
-            token_count = self.token_counter.count(result.text)
+            token_count = self.token_counter.count(self.formatter(result))
             if result.chunk_id in seen or used + token_count > budget:
                 continue
             packed.append(result)

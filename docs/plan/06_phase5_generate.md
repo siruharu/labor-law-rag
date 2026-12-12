@@ -1,7 +1,7 @@
 ---
 phase: 5
 owner: codex
-status: ready_for_implementation        # 2026-12-12 사용자 승인 (Phase 4 리뷰 통과)
+status: completed        # 2026-12-12 리뷰 통과 (docs/review/2026-12-12_phase5_review.md §5). 이월 T5-1·S1 → Phase 6
 estimated: 1~1.5d
 entry_criteria:
   - Phase 4 exit_criteria 전부 충족
@@ -23,7 +23,7 @@ touches:
 learning_notes:
   - docs/learning/rag_prompting.md
   - docs/learning/citation_grounding.md
-  - docs/learning/prompt_injection_defense.md
+  - docs/learning/prompt_injection_defense.md   # rag_prompting.md §5 로 통합
 ---
 
 # Phase 5 — 생성 + 인용 + 거절

@@ -9,6 +9,7 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
     app_name: str = "labor-ai"
@@ -33,7 +34,12 @@ class Settings(BaseSettings):
     embedding_call_max_tokens: int = Field(default=2048, ge=1)
     embedding_batch_size: int = Field(default=16, ge=1)
     embedding_timeout_seconds: float = Field(default=60.0, gt=0)
+    llm_timeout_seconds: float = Field(default=300.0, gt=0)
     ollama_model: str = "bge-m3"
+    llm_model: str = "qwen3:4b-instruct"
+    llm_tokenizer_model: str = "Qwen/Qwen3-4B-Instruct-2507"
+    llm_tokenizer_revision: str = "cdbee75f17c01a7cc42f958dc650907174af0554"
+    llm_temperature: float = Field(default=0.7, ge=0, le=2)
     ollama_model_digest: str = "790764642607"
     tokenizer_model: str = "BAAI/bge-m3"
     tokenizer_revision: str = "5617a9f61b028005a4858fdac845db406aefb181"

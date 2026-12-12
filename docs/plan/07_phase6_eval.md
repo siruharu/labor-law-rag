@@ -1,11 +1,11 @@
 ---
 phase: 6
-owner: codex
+owner: claude        # 2026-12-12 역할 교대 (AGENTS.md §1)
 status: pending_approval
 estimated: 1d
 entry_criteria:
   - Phase 5 exit_criteria 전부 충족
-  - `eval/dataset.jsonl` 30 문항 이상 (Claude 작성, Codex 리뷰 완료)
+  - `eval/dataset.jsonl` 30 문항 이상 (Codex 작성, Claude 리뷰 완료 — 2026-12-12 역할 교대)
 exit_criteria:
   - `python eval/run.py --dataset eval/dataset.jsonl` 실행 성공
   - 결과 JSON 이 `eval/runs/<ts>.json` 에 저장
@@ -37,3 +37,10 @@ FR-EVAL-01/02, FR-SRC-04 (threshold 측정 기반 확정).
 
 ## 비주장
 - MVP Done 정의는 "재현 가능한 측정" 이지 "특정 수치 달성" 이 아님 (REQUIREMENTS.md §6).
+
+## Phase 5 이월 항목 (Phase 6 착수 첫 작업, Must)
+출처: `docs/review/2026-12-12_phase5_review.md` §5.
+- T5-1 회귀 테스트: (a) `/query` 응답 계약 키·citation 필드 (b) 모델 불일치 503 `index_model_mismatch` (c) `text_matches=None` 과 grounding_ok 계산 (d) integration 마커 — 서버 계산 prompt 토큰 == Ollama `prompt_eval_count`.
+- S1 "근거 없음" 답변이 `state=ok` + 무관 인용으로 나가는 문제: 시스템 프롬프트에 고정 거절 문구 지정, 서버가 감지해 `no_match` (citations 비움). 골든셋의 답할 수 없는 질문 평가 전 필수.
+- Nit: Prompter 최종 토큰 검사에 `llm_max_output_tokens` 차감.
+- Should: Qwen tokenizer 캐시, 재생성 시 직전 답변 포함, 인젝션 integration 테스트.

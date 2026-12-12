@@ -1,0 +1,242 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from uuid import uuid4
+
+from sqlalchemy.orm import Session
+
+from labor_ai.core.config import Settings
+from labor_ai.db.models import AnswerAudit
+from labor_ai.generate.citation import CitationVerifier
+from labor_ai.generate.prompt import Prompter
+from labor_ai.generate.provider import ContextOverflowError, LLMProvider, LLMUnavailableError
+from labor_ai.retrieve.pgvector import RetrievalOutcome, Retriever
+
+logger = logging.getLogger(__name__)
+
+
+class QueryState:
+    NO_MATCH = "no_match"
+    OUT_OF_COVERAGE = "out_of_coverage"
+    INDEX_MODEL_MISMATCH = "index_model_mismatch"
+    GROUNDING_FAILED = "grounding_failed"
+    LLM_UNAVAILABLE = "llm_unavailable"
+    PROVIDER_NOT_ALLOWED = "provider_not_allowed"
+    CONTEXT_OVERFLOW = "context_overflow"
+    OK = "ok"
+
+
+@dataclass(frozen=True)
+class QueryResponse:
+    state: str
+    answer: str
+    citations: list[dict[str, object]]
+    retrieved: list[dict[str, object]]
+    grounding_ok: bool
+    llm_model_version: str
+    embedder_model_version: str
+    provider: str
+    notice: str
+    request_id: str
+
+
+class QueryService:
+    def __init__(
+        self,
+        session: Session,
+        settings: Settings,
+        retriever: Retriever,
+        prompter: Prompter,
+        provider: LLMProvider,
+        verifier: CitationVerifier | None = None,
+    ) -> None:
+        self.session = session
+        self.settings = settings
+        self.retriever = retriever
+        self.prompter = prompter
+        self.provider = provider
+        self.verifier = verifier or CitationVerifier()
+
+    def run(
+        self,
+        question: str,
+        as_of: date,
+        vector: list[float],
+        k: int = 5,
+        request_id: str | None = None,
+    ) -> QueryResponse:
+        request_id = request_id or str(uuid4())
+        retrieval = self.retriever.search(vector, as_of, k)
+        if retrieval.status == "no_eligible_versions":
+            return self._finish(
+                request_id,
+                question,
+                as_of,
+                QueryState.OUT_OF_COVERAGE,
+                "해당 기준일에 시행 중인 수집 법령 버전이 없습니다.",
+                retrieval,
+                [],
+            )
+        if not retrieval.results:
+            return self._finish(
+                request_id,
+                question,
+                as_of,
+                QueryState.NO_MATCH,
+                "제공된 자료에서 확인되지 않습니다.",
+                retrieval,
+                [],
+            )
+        messages = self.prompter.build(question, retrieval.results)
+        if (
+            self.prompter.last_packed
+            and self.prompter.last_packed[0].chunk_id != retrieval.results[0].chunk_id
+        ):
+            logger.warning(
+                "top retrieval chunk was excluded from context: chunk_id=%s",
+                retrieval.results[0].chunk_id,
+            )
+        context_results = self.prompter.last_packed
+        try:
+            reply = self.provider.generate(messages)
+            report = self.verifier.verify(reply.text, context_results, as_of)
+            if not report.grounding_ok:
+                retry_messages = messages + [
+                    {
+                        "role": "user",
+                        "content": (
+                            "이전 답변은 인용 검증에 실패했다. "
+                            "참고 자료 라벨을 정확히 사용해 다시 답하라."
+                        ),
+                    }
+                ]
+                messages = retry_messages
+                reply = self.provider.generate(retry_messages)
+                report = self.verifier.verify(reply.text, context_results, as_of)
+            state = QueryState.OK if report.grounding_ok else QueryState.GROUNDING_FAILED
+            answer = (
+                reply.text
+                if report.grounding_ok
+                else "근거를 확인할 수 없어 답변을 제공하지 않습니다."
+            )
+            return self._finish(
+                request_id,
+                question,
+                as_of,
+                state,
+                answer,
+                retrieval,
+                report.citations_resolved,
+                reply.model_version,
+                report.grounding_ok,
+                k,
+                messages,
+            )
+        except ContextOverflowError:
+            return self._finish(
+                request_id,
+                question,
+                as_of,
+                QueryState.CONTEXT_OVERFLOW,
+                "질문과 근거가 너무 깁니다.",
+                retrieval,
+                [],
+                k=k,
+                prompt_messages=messages,
+            )
+        except LLMUnavailableError:
+            return self._finish(
+                request_id,
+                question,
+                as_of,
+                QueryState.LLM_UNAVAILABLE,
+                "생성 모델을 사용할 수 없습니다.",
+                retrieval,
+                [],
+                k=k,
+                prompt_messages=messages,
+            )
+
+    def _finish(
+        self,
+        request_id: str,
+        question: str,
+        as_of: date,
+        state: str,
+        answer: str,
+        retrieval: RetrievalOutcome,
+        citations: list[dict[str, object]],
+        llm_model_version: str = "unavailable",
+        grounding_ok: bool = False,
+        k: int | None = None,
+        prompt_messages: list[dict[str, str]] | None = None,
+    ) -> QueryResponse:
+        refs = [
+            {
+                "chunk_id": item.chunk_id,
+                "version_id": item.version_id,
+                "article_no": item.article_no,
+                "distance": item.distance,
+                "source_url": item.source_url,
+            }
+            for item in retrieval.results
+        ]
+        audit = AnswerAudit(
+            request_id=request_id,
+            question=question,
+            as_of=as_of,
+            provider=getattr(self.provider, "provider", "unknown"),
+            llm_model_version=llm_model_version,
+            embedder_model_version=self.retriever.active_model_version,
+            prompt_hash=hashlib.sha256(
+                json.dumps(
+                    prompt_messages or [{"role": "user", "content": question}],
+                    ensure_ascii=False,
+                    sort_keys=True,
+                ).encode()
+            ).hexdigest(),
+            citation_verifier_version=self.verifier.version,
+            retrieval_params={
+                "k": k if k is not None else len(retrieval.results),
+                "similarity_threshold": self.settings.similarity_threshold,
+                "state": state,
+            },
+            retrieved_refs=refs,
+            citations_resolved=citations,
+            answer=answer,
+            grounding_ok=grounding_ok,
+            external_llm_used=False,
+            created_at=datetime.now(UTC),
+        )
+        self.session.add(audit)
+        self.session.commit()
+        retrieved: list[dict[str, object]] = [
+            {
+                "chunk_id": item.chunk_id,
+                "version_id": item.version_id,
+                "law_name": item.law_name,
+                "article_no": item.article_no,
+                "paragraph_no": item.paragraph_no,
+                "effective_date": item.effective_date.isoformat(),
+                "시행일": item.effective_date.isoformat(),
+                "similarity": item.similarity,
+                "source_url": item.source_url,
+            }
+            for item in retrieval.results
+        ]
+        return QueryResponse(
+            state,
+            answer,
+            citations,
+            retrieved,
+            grounding_ok,
+            llm_model_version,
+            self.retriever.active_model_version,
+            getattr(self.provider, "provider", "unknown"),
+            "본 답변은 법률 자문이 아니며 공식 원문을 확인해야 합니다.",
+            request_id,
+        )

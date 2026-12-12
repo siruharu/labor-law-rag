@@ -1,18 +1,27 @@
 from collections.abc import Callable
-from datetime import UTC, date, datetime
-from typing import Any
+from datetime import UTC, date, datetime, timedelta
+from typing import Any, Literal
+from zoneinfo import ZoneInfo
 
 import httpx
-from fastapi import APIRouter, Request
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel, Field
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session
 
 from labor_ai.core.config import Settings, get_settings
 from labor_ai.db.models import ChunkEmbedding, IngestionJob
-from labor_ai.embedding.index_service import IndexBuildService
-from labor_ai.embedding.ollama_bge_m3 import model_version_from_settings
+from labor_ai.embedding.index_service import IndexBuildService, get_token_counter
+from labor_ai.embedding.ollama_bge_m3 import (
+    EmbeddingNetworkError,
+    OllamaBgeM3Embedder,
+    model_version_from_settings,
+)
+from labor_ai.generate.ollama import OllamaProvider
+from labor_ai.generate.prompt import Prompter, QwenTokenCounter
 from labor_ai.ingest.service import IngestTarget, build_service
+from labor_ai.query.service import QueryService, QueryState
+from labor_ai.retrieve.pgvector import ModelVersionMismatchError, Retriever
 
 router = APIRouter()
 
@@ -24,6 +33,13 @@ class IngestRequest(BaseModel):
 
 class IndexBuildRequest(BaseModel):
     version_id: int
+
+
+class QueryRequest(BaseModel):
+    q: str = Field(min_length=1, max_length=2000)
+    as_of: date | None = None
+    k: int = Field(default=5, ge=1, le=50)
+    provider: Literal["ollama", "claude"] = "ollama"
 
 
 def check_database(settings: Settings) -> str:
@@ -132,3 +148,65 @@ def index_build(payload: IndexBuildRequest, request: Request) -> dict[str, Any]:
     with Session(engine) as session:
         job = IndexBuildService.from_settings(session, settings).build(payload.version_id)
         return {"job_id": job.id, "status": job.status, "kind": job.kind}
+
+
+@router.post("/query")
+def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
+    settings: Settings = getattr(request.app.state, "settings", get_settings())
+    if payload.provider != settings.llm_provider or payload.provider != "ollama":
+        raise HTTPException(status_code=403, detail={"state": QueryState.PROVIDER_NOT_ALLOWED})
+    as_of = payload.as_of or datetime.now(ZoneInfo("Asia/Seoul")).date()
+    if as_of > datetime.now(ZoneInfo("Asia/Seoul")).date() + timedelta(days=365):
+        raise HTTPException(status_code=422, detail="as_of is too far in the future")
+    engine = getattr(request.app.state, "engine", None)
+    if engine is None:
+        engine = create_engine(settings.database_url, pool_pre_ping=True)
+    with Session(engine) as session:
+        tokenizer = get_token_counter(settings.tokenizer_model, settings.tokenizer_revision)
+        model_version = model_version_from_settings(settings, settings.tokenizer_revision)
+        embedder = OllamaBgeM3Embedder(settings, tokenizer, model_version=model_version)
+        try:
+            vector = embedder.embed([payload.q]).vectors[0]
+            qwen_counter = QwenTokenCounter(
+                settings.llm_tokenizer_model,
+                settings.llm_tokenizer_revision,
+            )
+            service = QueryService(
+                session,
+                settings,
+                Retriever(session, settings, model_version),
+                Prompter(settings, qwen_counter),
+                OllamaProvider(settings),
+            )
+            result = service.run(payload.q, as_of, vector, payload.k)
+        except EmbeddingNetworkError as error:
+            raise HTTPException(
+                status_code=503,
+                detail={"state": QueryState.LLM_UNAVAILABLE},
+            ) from error
+        except ValueError as error:
+            raise HTTPException(status_code=400, detail=str(error)) from error
+        except ModelVersionMismatchError as error:
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "state": QueryState.INDEX_MODEL_MISMATCH,
+                    "reason": str(error),
+                },
+            ) from error
+        if result.state == QueryState.LLM_UNAVAILABLE:
+            raise HTTPException(status_code=503, detail={"state": result.state})
+        if result.state == QueryState.CONTEXT_OVERFLOW:
+            raise HTTPException(status_code=500, detail={"state": result.state})
+        return {
+            "request_id": result.request_id,
+            "state": result.state,
+            "answer": result.answer,
+            "citations": result.citations,
+            "retrieved": result.retrieved,
+            "grounding_ok": result.grounding_ok,
+            "llm_model_version": result.llm_model_version,
+            "embedder_model_version": result.embedder_model_version,
+            "provider": result.provider,
+            "notice": result.notice,
+        }

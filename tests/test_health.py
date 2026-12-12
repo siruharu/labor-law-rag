@@ -1,3 +1,5 @@
+import pytest
+
 from labor_ai.api import routes
 from labor_ai.core.config import Settings
 
@@ -40,3 +42,24 @@ def test_health_detects_digest_change() -> None:
     )
 
     assert body["model_version_match"] is False
+
+
+def test_settings_error_does_not_expose_oc() -> None:
+    try:
+        Settings(
+            oc="TOP-SECRET-OC",
+            chunk_split_threshold=10,
+            chunk_input_max_tokens=10,
+        )
+    except ValueError as error:
+        assert "TOP-SECRET-OC" not in str(error)
+    else:
+        raise AssertionError("invalid settings were accepted")
+
+
+def test_query_request_contract() -> None:
+    assert routes.QueryRequest(q="질문").as_of is None
+    with pytest.raises(ValueError):
+        routes.QueryRequest(q="x", k=51)
+    with pytest.raises(ValueError):
+        routes.QueryRequest(q="x" * 2001)

@@ -1,6 +1,6 @@
 ---
 phase: 7
-owner: codex
+owner: claude        # 2026-12-12 역할 교대 (AGENTS.md §1)
 status: pending_approval
 estimated: 0.5~1d
 entry_criteria:
