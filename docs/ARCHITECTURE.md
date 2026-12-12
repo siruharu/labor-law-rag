@@ -46,7 +46,7 @@
 | **LawParser** | `src/labor_ai/ingest/parser.py` | XML/JSON → 조문 트리 파싱 |
 | **Normalizer** | `src/labor_ai/ingest/normalizer.py` | 원문 문자 보존 + 공백만 정규화 (`\s+`→한 칸, strip). **NFKC 등 호환 정규화 금지** — `①`→`1`, `ㆍ`→`ᆞ`, `㎡`→`m2` 로 법령 문자가 바뀌어 인용 검증(발췌 ⊂ chunk.text)과 법령명 일치가 깨진다 (Phase 2 리뷰 M3). 해시 계산 |
 | **Chunker** | `src/labor_ai/ingest/chunker.py` | 조문 단위 (+ 긴 조문 서브분할) |
-| **Embedder** | `src/labor_ai/embedding/ollama_bge_m3.py` | **Ollama `/api/embeddings` HTTP 클라이언트** (model=`bge-m3`). 응답 벡터 norm 측정 → 비정규화시 클라이언트 정규화 |
+| **Embedder** | `src/labor_ai/embedding/ollama_bge_m3.py` | **Ollama `POST /api/embed` HTTP 클라이언트** (model=`bge-m3`, `input` 은 배열 배치 가능). **반드시 `truncate=false`** — 기본값 `true` 는 컨텍스트 초과 입력을 오류 없이 자른다 ([Ollama API: embed](https://docs.ollama.com/api/embed), 2026-12-12 확인). `/api/embeddings` 는 구 엔드포인트라 쓰지 않는다. 응답 `prompt_eval_count` 를 로컬 tokenizer 토큰 수와 대조. 정규화 여부·차원은 문서에 없음 → 응답 벡터 norm·차원 측정 후 비정규화시 클라이언트 정규화 |
 | **Repository** | `src/labor_ai/db/repo.py` | SQLAlchemy 접근 레이어 |
 | **Retriever** | `src/labor_ai/retrieve/pgvector.py` | 메타 필터 + top-k 벡터 검색 |
 | **Prompter** | `src/labor_ai/generate/prompter.py` | context 패킹 + system/user 메시지 구성 |
