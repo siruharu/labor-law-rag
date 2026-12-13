@@ -515,3 +515,31 @@ def test_ordinary_refusal_has_no_refusal_reason(db_session) -> None:
     ).run("최저임금은 얼마인가요?", date(2026, 2, 1), [1.0] * 1024)
 
     assert "refusal_reason" not in _last_audit(db_session).retrieval_params
+
+
+@pytest.mark.db
+def test_unindexed_statute_is_refused_without_retrieval_or_generation(db_session) -> None:
+    provider = RefusingProvider()
+    result = QueryService(
+        db_session,
+        Settings(),
+        ExplodingRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).refuse_unindexed_laws(
+        "산업재해보상보험법상 업무상 재해 인정 기준은 무엇인가요?",
+        date(2026, 2, 1),
+        ["산업재해보상보험법"],
+    )
+
+    assert result.state == QueryState.LAW_NOT_INDEXED
+    assert "산업재해보상보험법" in result.answer
+    assert result.citations == []
+    assert result.retrieved == []
+    assert result.grounding_ok is False
+    assert provider.calls == 0
+    audit = _last_audit(db_session)
+    assert audit.generation_attempts == 0
+    assert audit.retrieval_params["state"] == QueryState.LAW_NOT_INDEXED
+    assert audit.retrieval_params["refusal_reason"] == "law_not_indexed"
+    assert audit.retrieval_params["unindexed_laws"] == ["산업재해보상보험법"]

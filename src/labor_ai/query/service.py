@@ -31,6 +31,7 @@ FAILED_ANSWER_MAX_CHARS = 8000
 class QueryState:
     NO_MATCH = "no_match"
     OUT_OF_COVERAGE = "out_of_coverage"
+    LAW_NOT_INDEXED = "law_not_indexed"
     INDEX_MODEL_MISMATCH = "index_model_mismatch"
     GROUNDING_FAILED = "grounding_failed"
     LLM_UNAVAILABLE = "llm_unavailable"
@@ -80,19 +81,58 @@ class QueryService:
         request_id: str | None = None,
     ) -> QueryResponse:
         """Answer a pre-classified legal-advice request without retrieval or generation."""
+        return self._refuse_before_retrieval(
+            request_id,
+            question,
+            as_of,
+            QueryState.NO_MATCH,
+            LEGAL_ADVICE_ANSWER,
+            k,
+            {"refusal_reason": "legal_advice_request"},
+        )
+
+    def refuse_unindexed_laws(
+        self,
+        question: str,
+        as_of: date,
+        laws: list[str],
+        k: int = 10,
+        request_id: str | None = None,
+    ) -> QueryResponse:
+        """Refuse a question whose named statutes are not indexed, without any model call."""
+        return self._refuse_before_retrieval(
+            request_id,
+            question,
+            as_of,
+            QueryState.LAW_NOT_INDEXED,
+            f"질문에 명시된 법령({', '.join(laws)})은 수집·색인되지 않아 답변할 수 없습니다.",
+            k,
+            {"refusal_reason": "law_not_indexed", "unindexed_laws": laws},
+        )
+
+    def _refuse_before_retrieval(
+        self,
+        request_id: str | None,
+        question: str,
+        as_of: date,
+        state: str,
+        answer: str,
+        k: int,
+        audit_params: dict[str, object],
+    ) -> QueryResponse:
         self._attempts = 0
         self._failed_generations = []
         return self._finish(
             request_id or str(uuid4()),
             question,
             as_of,
-            QueryState.NO_MATCH,
-            LEGAL_ADVICE_ANSWER,
+            state,
+            answer,
             RetrievalOutcome([], "not_run", 0),
             [],
             llm_model_version="not_called",
             k=k,
-            refusal_reason="legal_advice_request",
+            audit_params=audit_params,
         )
 
     def run(
@@ -283,7 +323,7 @@ class QueryService:
         k: int | None = None,
         prompt_messages: list[dict[str, str]] | None = None,
         audit_citations: list[dict[str, object]] | None = None,
-        refusal_reason: str | None = None,
+        audit_params: dict[str, object] | None = None,
     ) -> QueryResponse:
         refs = [
             {
@@ -314,7 +354,7 @@ class QueryService:
                 "k": k if k is not None else len(retrieval.results),
                 "similarity_threshold": self.settings.similarity_threshold,
                 "state": state,
-                **({"refusal_reason": refusal_reason} if refusal_reason else {}),
+                **(audit_params or {}),
             },
             retrieved_refs=refs,
             citations_resolved=citations if audit_citations is None else audit_citations,

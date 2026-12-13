@@ -20,6 +20,7 @@ from labor_ai.embedding.ollama_bge_m3 import (
 from labor_ai.generate.ollama import OllamaProvider
 from labor_ai.generate.prompt import Prompter, get_llm_token_counter
 from labor_ai.ingest.service import IngestTarget, build_service
+from labor_ai.query.coverage import unindexed_named_laws
 from labor_ai.query.intent import is_legal_advice_request
 from labor_ai.query.service import QueryService, QueryState
 from labor_ai.retrieve.pgvector import ModelVersionMismatchError, Retriever
@@ -189,6 +190,9 @@ def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
             if is_legal_advice_request(payload.q):
                 # Decided before any model call: no embedding, no retrieval, no generation.
                 result = service.refuse_legal_advice(payload.q, as_of, payload.k)
+            elif unindexed := unindexed_named_laws(session, payload.q, as_of):
+                # The question names statutes and none of them is indexed on as_of.
+                result = service.refuse_unindexed_laws(payload.q, as_of, unindexed, payload.k)
             else:
                 vector = embedder.embed([payload.q]).vectors[0]
                 result = service.run(payload.q, as_of, vector, payload.k)

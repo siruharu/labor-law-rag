@@ -1,5 +1,5 @@
 from collections.abc import Generator
-from datetime import date
+from datetime import UTC, date, datetime
 from types import SimpleNamespace
 
 import pytest
@@ -7,10 +7,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import Session
 
 from labor_ai.api import routes
 from labor_ai.core.config import Settings
-from labor_ai.db.models import AnswerAudit
+from labor_ai.db.models import AnswerAudit, DocumentVersion, LegalDocument, Source
 from labor_ai.generate.provider import Reply
 from labor_ai.main import app
 from labor_ai.retrieve.pgvector import (
@@ -299,3 +300,73 @@ def test_legal_advice_request_is_refused_before_any_model_call(
 
     assert answered.json()["state"] == "ok"
     assert calls == ["embed", "search", "generate"]
+
+
+@pytest.mark.db
+def test_question_naming_an_unindexed_statute_is_refused_before_any_model_call(
+    query_client: TestClient,
+    connection: Connection,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[str] = []
+
+    class CountingEmbedder(FakeEmbedder):
+        def embed(self, texts: list[str]) -> SimpleNamespace:
+            calls.append("embed")
+            return super().embed(texts)
+
+    class CountingProvider(FakeProvider):
+        def generate(self, messages: list[dict[str, str]]) -> Reply:
+            calls.append("generate")
+            return super().generate(messages)
+
+    monkeypatch.setattr(routes, "OllamaBgeM3Embedder", CountingEmbedder)
+    monkeypatch.setattr(routes, "OllamaProvider", CountingProvider)
+    # 2001: neither the development database nor an empty one has a ready version then.
+    as_of = "2001-06-01"
+    with Session(bind=connection, join_transaction_mode="create_savepoint") as session:
+        source = Source(
+            name="coverage-api", base_url="https://example.test", created_at=datetime.now(UTC)
+        )
+        document = LegalDocument(source=source, law_id="coverage-api", law_name_kr="근로기준법")
+        version = DocumentVersion(
+            document=document,
+            mst="coverage-api",
+            promulgated_date=date(2001, 1, 1),
+            effective_date=date(2001, 1, 1),
+            end_date=date(2002, 1, 1),
+            source_url="https://example.test/coverage",
+            raw_source_hash="a" * 64,
+            norm_source_hash="b" * 64,
+            fetched_at=datetime.now(UTC),
+            index_state="ready",
+        )
+        session.add_all([source, document, version])
+        session.commit()
+
+    refused = query_client.post(
+        "/query",
+        json={"q": "산업재해보상보험법상 업무상 재해 인정 기준은 무엇인가요?", "as_of": as_of},
+    )
+
+    assert refused.status_code == 200
+    body = refused.json()
+    assert body["state"] == "law_not_indexed"
+    assert "산업재해보상보험법" in body["answer"]
+    assert body["citations"] == []
+    assert body["retrieved"] == []
+    assert body["grounding_ok"] is False
+    assert "refusal_reason" not in body and "unindexed_laws" not in body
+    assert calls == []
+
+    # The indexed statute, and a question naming no statute, keep the normal flow.
+    for question in (
+        "근로기준법상 해고 예고는 며칠 전에 해야 하나요?",
+        "해고 예고는 며칠 전에 해야 하나요?",
+    ):
+        calls.clear()
+        answered = query_client.post("/query", json={"q": question, "as_of": as_of})
+        # The fake chunk is not valid in 2001, so the answer itself fails verification;
+        # what matters here is that the gate let the query reach the models.
+        assert answered.json()["state"] != "law_not_indexed"
+        assert calls[:2] == ["embed", "generate"]

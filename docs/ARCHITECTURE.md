@@ -331,7 +331,14 @@ POST /query {q, as_of?, k?, provider?}
   ↓
 법률자문 의도 사전 분류
   ├ 매칭 → 검색·생성 생략, `state=no_match` 고정 응답 + audit `refusal_reason`
-  └ 비매칭 → QueryService.answer(q, as_of_kst, k, provider)
+  └ 비매칭
+       ↓
+     명시 법령 coverage gate
+       ├ 고정된 16개 canonical 법령명·약칭만 인식
+       ├ 명시 법령 중 하나라도 기준일 `ready` 버전 있음 → 정상 검색 흐름
+       ├ 전부 미색인이고 다른 `ready` 버전이 있음 → 검색·생성 생략, `state=law_not_indexed`
+       └ 기준일에 어떤 `ready` 버전도 없음 → 정상 흐름에서 `out_of_coverage`
+       └ 통과 → QueryService.answer(q, as_of_kst, k, provider)
   ↓
 Embedder.embed(q)   → vec      (MF-03: active_model_version 확인)
   ↓
@@ -362,11 +369,14 @@ Return {answer, citations[], retrieved[], grounding_ok, model_version, provider,
 |---|---|---|---|
 | `no_match` | `k` 건 모두 similarity < 임계치 또는 명시적 개인 법률자문 요청 사전 분류 | 200 | 검색 경로는 `answer="제공된 자료에서 확인되지 않습니다."`, 사전 분류 경로는 자문 거절 고정 문구, `citations=[]` |
 | `out_of_coverage` (2026-12-12 추가) | `as_of` 에 `ready` 인 수집 버전이 하나도 없음 (`no_eligible_versions`) | 200 | `answer="해당 기준일에 시행 중인 수집 법령 버전이 없습니다."` + 수집 범위 안내, `citations=[]`. `no_match` 와 합치지 않는다 — "규정 없음" 으로 오해됨 |
+| `law_not_indexed` | 질문이 명시한 법령명에 대해 `as_of` 기준 `ready` 버전이 없음 | 200 | 해당 법령이 현재 색인되지 않았다는 안내, `citations=[]`; 임베딩·생성 호출 없음 |
 | `index_model_mismatch` (2026-12-12 추가) | 질의 임베더 model_version ≠ 활성 색인 model_version (FR-EMB-05) | 503 | 명시 사유 (두 model_version) |
 | `grounding_failed` | 재시도 후에도 citation 검증 실패 | 200 | 경고 포함, `grounding_ok=false` |
 | `llm_unavailable` | Ollama 503 / timeout | 503 | 명시적 사유 |
 | `provider_not_allowed` | `provider=claude` 인데 `ALLOW_EXTERNAL_LLM=false` | 403 | 에러 메시지 |
 | `invalid_input` | `k` 범위 초과, `as_of` 미래, `q` 길이 초과 등 | 422 | validation detail |
+
+Coverage gate의 법령명 인식은 일반적인 `…법` 정규식이 아니라 구현에 등록한 16개 canonical 법령명과 약칭 allowlist를 사용한다. canonical name·약칭은 국가법령정보센터의 법령명과 대조한 확인일을 구현 기록에 남긴다. 질문에 명시된 이름 중 하나라도 기준일 `ready` 버전과 일치하면 gate는 거절하지 않으며, 전부 미색인인 경우에만 `law_not_indexed`를 반환한다. 법령명이 인식되지 않은 질문은 이 gate를 통과해 기존 검색·생성 흐름을 따른다.
 
 ### 5.2 Score 계약 (MF-07)
 

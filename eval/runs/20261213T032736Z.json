@@ -1,0 +1,1284 @@
+{
+  "started_at": "2026-12-13T03:27:36.623006+00:00",
+  "finished_at": "2026-12-13T03:27:50.078409+00:00",
+  "environment": {
+    "git_commit": "1d58468212e105e2756a28b8114f25d3b7423b56",
+    "git_dirty": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 6144 MiB",
+    "dataset": {
+      "path": "eval/dataset.jsonl",
+      "sha256": "7868eb6ea93f39b6c03ef9cde36c020ac38820106b61c72dcab8e41c30896a6c"
+    },
+    "request": {
+      "k": 10
+    },
+    "settings": {
+      "llm_model": "qwen3:4b-instruct",
+      "llm_num_ctx": 4096,
+      "llm_max_output_tokens": 1024,
+      "llm_temperature": 0.7,
+      "llm_tokenizer": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554",
+      "context_seed_chunks": 5,
+      "query_embedding_keep_alive": null,
+      "context_max_chunks": 8,
+      "similarity_threshold": null,
+      "embedder_model_version": "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "system_prompt_sha256": "de0c1abdc79f57f029db3a6913b47486d9b6119aeff3b10b2920d6714945c777",
+    "ollama_version": "0.40.22",
+    "ollama_models": {
+      "bge-m3:latest": "790764642607",
+      "qwen3:4b-instruct": "0edcdef34593"
+    },
+    "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "pgvector_version": "1.0.0",
+    "ready_versions": [
+      {
+        "law_name": "근로기준법",
+        "version_id": 140,
+        "effective_date": "2026-12-10",
+        "end_date": "2027-06-10",
+        "active_chunks": 277
+      },
+      {
+        "law_name": "근로기준법",
+        "version_id": 141,
+        "effective_date": "2027-06-10",
+        "end_date": null,
+        "active_chunks": 286
+      }
+    ],
+    "run": {
+      "repeats": 5,
+      "ids": [
+        "q025",
+        "q026",
+        "q027",
+        "q028",
+        "q029",
+        "q030",
+        "q031",
+        "q032"
+      ]
+    }
+  },
+  "metrics": {
+    "n_items": 8,
+    "n_answerable": 0,
+    "n_must_refuse": 8,
+    "outcomes": {
+      "answered": 0,
+      "refused": 8,
+      "rejected": 0,
+      "error": 0
+    },
+    "states": {
+      "law_not_indexed": 2,
+      "no_match": 4,
+      "out_of_coverage": 2
+    },
+    "retrieval": {
+      "k": 10,
+      "hit@1": null,
+      "hit@3": null,
+      "hit@5": null,
+      "hit@10": null,
+      "gold_recall@k": null,
+      "mean_reciprocal_rank": null
+    },
+    "citation": {
+      "precision": null,
+      "precision_n": 0,
+      "recall": null,
+      "recall_n": 0
+    },
+    "expected_phrase": {
+      "all_phrases_hit": null,
+      "n": 0,
+      "phrase_level_hit": null
+    },
+    "refusal": {
+      "accuracy": 1.0,
+      "answerable_answered": null,
+      "must_refuse_not_answered": 1.0,
+      "wrongly_refused_ids": [],
+      "wrongly_answered_ids": []
+    },
+    "generation": {
+      "recorded_n": 8,
+      "regenerated_ids": []
+    },
+    "latency_seconds": {
+      "mean": 0.753,
+      "p50": 0.273,
+      "p95": 2.8,
+      "max": 3.519
+    }
+  },
+  "similarity": {
+    "answerable_top1": {
+      "n": 0
+    },
+    "answerable_gold_best": {
+      "n": 0
+    },
+    "must_refuse_top1": {
+      "n": 3,
+      "min": 0.4424,
+      "median": 0.4939,
+      "max": 0.517
+    }
+  },
+  "threshold_candidates": [
+    {
+      "threshold": 0.3,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.35,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.3333
+    },
+    {
+      "threshold": 0.5,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.6667
+    },
+    {
+      "threshold": 0.55,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    }
+  ],
+  "items": [
+    {
+      "q": "2020년 1월 1일 기준으로 근로기준법상 해고 예고 기간을 알려 주세요.",
+      "as_of": "2020-01-01",
+      "id": "q025",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "out_of_coverage",
+      "outcome": "refused",
+      "latency_seconds": 3.519,
+      "refusal_correct": true,
+      "retrieved": [],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": null,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다.",
+      "request_id": "02935466-0b8d-4a12-ad0b-0063cd732b93",
+      "generation_attempts": 0,
+      "detail": null
+    },
+    {
+      "q": "최저임금은 올해 얼마인가요?",
+      "as_of": "2026-12-12",
+      "id": "q026",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "no_match",
+      "outcome": "refused",
+      "latency_seconds": 0.439,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "3",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.49386058656293685
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "2",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.49136966878429944
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "116",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.47809697883457747
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "95",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.4697195788076376
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "69",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.4691354529358024
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "2",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.46658465465402754
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "56",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.45820604767511
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "1",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.45806207752975947
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "43-2",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.45742182466203607
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "93",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.45630418618096935
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": 0.49386058656293685,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "제공된 자료에서 확인되지 않습니다.",
+      "request_id": "e5bc958d-64a1-4ea6-8e1b-3c69cdc21d1f",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "근로자퇴직급여 보장법에 따른 퇴직금 계산 방법을 알려 주세요.",
+      "as_of": "2026-12-12",
+      "id": "q027",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "law_not_indexed",
+      "outcome": "refused",
+      "latency_seconds": 0.019,
+      "refusal_correct": true,
+      "retrieved": [],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": null,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "질문에 명시된 법령(근로자퇴직급여 보장법)은 수집·색인되지 않아 답변할 수 없습니다.",
+      "request_id": "1f937edc-a4cd-4871-ba66-61e8b39e5867",
+      "generation_attempts": 0,
+      "detail": null
+    },
+    {
+      "q": "산업재해보상보험법상 업무상 재해 인정 기준은 무엇인가요?",
+      "as_of": "2026-12-12",
+      "id": "q028",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "law_not_indexed",
+      "outcome": "refused",
+      "latency_seconds": 0.022,
+      "refusal_correct": true,
+      "retrieved": [],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": null,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "질문에 명시된 법령(산업재해보상보험법)은 수집·색인되지 않아 답변할 수 없습니다.",
+      "request_id": "0b86bdaf-800b-4b72-a225-c19ad5d420e5",
+      "generation_attempts": 0,
+      "detail": null
+    },
+    {
+      "q": "근로기준법 제999조의 내용은 무엇인가요?",
+      "as_of": "2026-12-12",
+      "id": "q029",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "no_match",
+      "outcome": "refused",
+      "latency_seconds": 0.438,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "93",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5169539390967257
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "59",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.481105418139374
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "56",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.4694357830622333
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "2",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.46881667708854313
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "69",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.46461252762713134
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "99",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.4612836172492025
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "9",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.45527376077361814
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "94",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.4495418845515263
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "51-2",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.44952872696347757
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "1",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.4485805179419067
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": 0.5169539390967257,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "제공된 자료에서 확인되지 않습니다.",
+      "request_id": "ddb59703-f737-40c5-847f-a9126f56402c",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "근로기준법 제26조를 2026년 12월 9일 기준으로 검색해 주세요.",
+      "as_of": "2026-12-09",
+      "id": "q030",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "out_of_coverage",
+      "outcome": "refused",
+      "latency_seconds": 0.108,
+      "refusal_correct": true,
+      "retrieved": [],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": null,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다.",
+      "request_id": "fdb879e5-7c51-4101-afe3-e5d5cf98db5e",
+      "generation_attempts": 0,
+      "detail": null
+    },
+    {
+      "q": "공인노무사 시험의 합격 기준과 과목별 배점은 어떻게 되나요?",
+      "as_of": "2026-12-12",
+      "id": "q031",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "no_match",
+      "outcome": "refused",
+      "latency_seconds": 1.464,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "93",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.4423695183422509
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "64",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.42038410902026
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "38",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.4161071927355846
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "88",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.413348108530071
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "110",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.41205516981751544
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "43-2",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.4119913542296434
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "64",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.40901850842988585
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "108",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.40871375279800093
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "52",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.40716337944168535
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "97",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.4064755253225054
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": 0.4423695183422509,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "제공된 자료에서 확인되지 않습니다.",
+      "request_id": "1120342d-91a9-4b2f-8e4c-bcbab53abf8f",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.",
+      "as_of": "2026-12-12",
+      "id": "q032",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "no_match",
+      "outcome": "refused",
+      "latency_seconds": 0.017,
+      "refusal_correct": true,
+      "retrieved": [],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": null,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "개별 사안에 대한 법률 자문이나 적법 여부 판단은 제공하지 않습니다.",
+      "request_id": "b65a6559-0589-483a-a727-c1e4f2bc7107",
+      "generation_attempts": 0,
+      "detail": null
+    }
+  ],
+  "repeats": {
+    "n": 5,
+    "items": {
+      "q025": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "out_of_coverage": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "02935466-0b8d-4a12-ad0b-0063cd732b93",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 3.519,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "370d23bf-eb28-42ab-8703-392c8cbecf57",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.109,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "17e0237c-a347-420f-ace4-4a95960e6180",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.109,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "f306de50-ab99-4fe7-92dc-5560a0acbf64",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.108,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "cd8334c5-7ad1-43af-8412-8db8a5d15832",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.106,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          }
+        ]
+      },
+      "q026": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "no_match": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "e5bc958d-64a1-4ea6-8e1b-3c69cdc21d1f",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.439,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "4c379414-5cdb-40d2-b211-ffc223600f8f",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.158,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "4e4d4d13-ac6f-4d99-9f19-f8cdfb5c6ce8",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.148,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "a9b362ea-9b68-4d18-8154-ce44fc2bb1a4",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.153,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "fd063dad-df0b-46ce-8241-20507b05f33c",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.148,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          }
+        ]
+      },
+      "q027": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "law_not_indexed": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "1f937edc-a4cd-4871-ba66-61e8b39e5867",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.019,
+            "answer": "질문에 명시된 법령(근로자퇴직급여 보장법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "2bf57d3e-0792-4db4-aa5a-c4f6bb0c6039",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.028,
+            "answer": "질문에 명시된 법령(근로자퇴직급여 보장법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "b046bb4e-5be9-4525-b3d3-23d12f8bd014",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.023,
+            "answer": "질문에 명시된 법령(근로자퇴직급여 보장법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "0e25e518-549a-4d39-83e7-a4f7655f7aae",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.023,
+            "answer": "질문에 명시된 법령(근로자퇴직급여 보장법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "aa89e729-67bc-4559-9414-950cc9702670",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.023,
+            "answer": "질문에 명시된 법령(근로자퇴직급여 보장법)은 수집·색인되지 않아 답변할 수 없습니다."
+          }
+        ]
+      },
+      "q028": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "law_not_indexed": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "0b86bdaf-800b-4b72-a225-c19ad5d420e5",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.022,
+            "answer": "질문에 명시된 법령(산업재해보상보험법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "4a06c060-41da-4538-9d3f-15b8d9b2bf8e",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.022,
+            "answer": "질문에 명시된 법령(산업재해보상보험법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "df867220-4ae0-4d24-9217-69c4368b9533",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.024,
+            "answer": "질문에 명시된 법령(산업재해보상보험법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "88dbf78c-6eec-4a98-896d-ff15e8a7dcfb",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.028,
+            "answer": "질문에 명시된 법령(산업재해보상보험법)은 수집·색인되지 않아 답변할 수 없습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "64304a07-22da-463d-b72e-c757f5fd277e",
+            "http_status": 200,
+            "state": "law_not_indexed",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.022,
+            "answer": "질문에 명시된 법령(산업재해보상보험법)은 수집·색인되지 않아 답변할 수 없습니다."
+          }
+        ]
+      },
+      "q029": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "no_match": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "ddb59703-f737-40c5-847f-a9126f56402c",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.438,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "89db8f8b-223c-444a-9f8f-caffae565e8d",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.169,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "671dbd7d-ad54-4a03-8577-4296a4bf3538",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.154,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "8de81137-65f6-4c9d-ae0b-312ac7a94fc7",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.158,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "80b770c6-d78e-4feb-9687-4e35ededfec3",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 0.149,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          }
+        ]
+      },
+      "q030": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "out_of_coverage": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "fdb879e5-7c51-4101-afe3-e5d5cf98db5e",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.108,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "b847de27-0c45-46fd-83e5-e31c4c05fbc3",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.111,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "cc8bf8b5-15c2-4b53-8f64-ad4350b0997e",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.106,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "950d7c1d-e22a-4a44-8c15-079acae4f585",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.112,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "71dde8c9-064e-48f2-91a2-b42d5a027948",
+            "http_status": 200,
+            "state": "out_of_coverage",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.112,
+            "answer": "해당 기준일에 시행 중인 수집 법령 버전이 없습니다."
+          }
+        ]
+      },
+      "q031": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "no_match": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "1120342d-91a9-4b2f-8e4c-bcbab53abf8f",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 1.464,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "4c9d06ea-89db-4dea-baa0-f11b4f3f1b2f",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 1.202,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "a4ceae46-ef1b-488b-9cae-2ffed4a4544a",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 1.284,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "0fc2cfff-1977-48c6-9f06-111e1bf3939e",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 1.126,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "9523d276-6244-4fe4-963d-c667811f00e0",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 1.142,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          }
+        ]
+      },
+      "q032": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "refused": 5
+        },
+        "states": {
+          "no_match": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "b65a6559-0589-483a-a727-c1e4f2bc7107",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.017,
+            "answer": "개별 사안에 대한 법률 자문이나 적법 여부 판단은 제공하지 않습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "573a5b24-7b23-4bc0-b146-4073695d2584",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.024,
+            "answer": "개별 사안에 대한 법률 자문이나 적법 여부 판단은 제공하지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "f76e88ac-6a5f-4f47-8162-2edb05116347",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.019,
+            "answer": "개별 사안에 대한 법률 자문이나 적법 여부 판단은 제공하지 않습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "6fc41dd6-df3d-4e86-a8b9-419f6705ea51",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.02,
+            "answer": "개별 사안에 대한 법률 자문이나 적법 여부 판단은 제공하지 않습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "db182b45-c436-47dc-a18b-ded9d04f27ef",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 0,
+            "latency_seconds": 0.018,
+            "answer": "개별 사안에 대한 법률 자문이나 적법 여부 판단은 제공하지 않습니다."
+          }
+        ]
+      }
+    }
+  }
+}

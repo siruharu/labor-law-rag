@@ -27,7 +27,7 @@ from typing import Any
 import numpy as np
 
 REQUIRED_FIELDS = ("id", "q", "as_of", "gold_citations", "expected_phrases", "must_refuse")
-REFUSAL_STATES = frozenset({"no_match", "out_of_coverage", "grounding_failed"})
+REFUSAL_STATES = frozenset({"no_match", "out_of_coverage", "law_not_indexed", "grounding_failed"})
 RANK_CUTOFFS = (1, 3, 5, 10)
 THRESHOLD_CANDIDATES = tuple(round(0.30 + 0.05 * step, 2) for step in range(11))
 

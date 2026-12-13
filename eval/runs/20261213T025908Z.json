@@ -1,0 +1,299 @@
+{
+  "started_at": "2026-12-13T02:59:08.733690+00:00",
+  "finished_at": "2026-12-13T02:59:14.669001+00:00",
+  "environment": {
+    "git_commit": "1d58468212e105e2756a28b8114f25d3b7423b56",
+    "git_dirty": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 6144 MiB",
+    "dataset": {
+      "path": "eval/dataset.jsonl",
+      "sha256": "7868eb6ea93f39b6c03ef9cde36c020ac38820106b61c72dcab8e41c30896a6c"
+    },
+    "request": {
+      "k": 10
+    },
+    "settings": {
+      "llm_model": "qwen3:4b-instruct",
+      "llm_num_ctx": 4096,
+      "llm_max_output_tokens": 1024,
+      "llm_temperature": 0.7,
+      "llm_tokenizer": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554",
+      "context_seed_chunks": 5,
+      "query_embedding_keep_alive": null,
+      "context_max_chunks": 8,
+      "similarity_threshold": null,
+      "embedder_model_version": "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "system_prompt_sha256": "de0c1abdc79f57f029db3a6913b47486d9b6119aeff3b10b2920d6714945c777",
+    "ollama_version": "0.40.22",
+    "ollama_models": {
+      "bge-m3:latest": "790764642607",
+      "qwen3:4b-instruct": "0edcdef34593"
+    },
+    "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "pgvector_version": "1.0.0",
+    "ready_versions": [
+      {
+        "law_name": "근로기준법",
+        "version_id": 140,
+        "effective_date": "2026-12-10",
+        "end_date": "2027-06-10",
+        "active_chunks": 277
+      },
+      {
+        "law_name": "근로기준법",
+        "version_id": 141,
+        "effective_date": "2027-06-10",
+        "end_date": null,
+        "active_chunks": 286
+      }
+    ],
+    "run": {
+      "repeats": 1,
+      "ids": [
+        "q002"
+      ]
+    }
+  },
+  "metrics": {
+    "n_items": 1,
+    "n_answerable": 1,
+    "n_must_refuse": 0,
+    "outcomes": {
+      "answered": 1,
+      "refused": 0,
+      "rejected": 0,
+      "error": 0
+    },
+    "states": {
+      "ok": 1
+    },
+    "retrieval": {
+      "k": 10,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "gold_recall@k": 1.0,
+      "mean_reciprocal_rank": 1.0
+    },
+    "citation": {
+      "precision": 1.0,
+      "precision_n": 1,
+      "recall": 1.0,
+      "recall_n": 1
+    },
+    "expected_phrase": {
+      "all_phrases_hit": 1.0,
+      "n": 1,
+      "phrase_level_hit": 1.0
+    },
+    "refusal": {
+      "accuracy": 1.0,
+      "answerable_answered": 1.0,
+      "must_refuse_not_answered": null,
+      "wrongly_refused_ids": [],
+      "wrongly_answered_ids": []
+    },
+    "generation": {
+      "recorded_n": 1,
+      "regenerated_ids": []
+    },
+    "latency_seconds": {
+      "mean": 5.675,
+      "p50": 5.675,
+      "p95": 5.675,
+      "max": 5.675
+    }
+  },
+  "similarity": {
+    "answerable_top1": {
+      "n": 1,
+      "min": 0.7692,
+      "median": 0.7692,
+      "max": 0.7692
+    },
+    "answerable_gold_best": {
+      "n": 1,
+      "min": 0.7692,
+      "median": 0.7692,
+      "max": 0.7692
+    },
+    "must_refuse_top1": {
+      "n": 0
+    }
+  },
+  "threshold_candidates": [
+    {
+      "threshold": 0.3,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.35,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.4,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.45,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.5,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.55,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.6,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.65,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.7,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.75,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.8,
+      "answerable_with_top1_kept": 0.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    }
+  ],
+  "items": [
+    {
+      "q": "해고사유와 해고시기를 서면으로 통지해야 하나요?",
+      "as_of": "2026-12-12",
+      "id": "q002",
+      "must_refuse": false,
+      "http_status": 200,
+      "state": "ok",
+      "outcome": "answered",
+      "latency_seconds": 5.675,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "27",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.7691530493359031
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "27",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.7232193819138903
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "27",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.7085459456988596
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "26",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.6701880718622769
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "24",
+          "paragraph_no": "④",
+          "version_id": 140,
+          "similarity": 0.6530976587694635
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "24",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.6347815176716277
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "24",
+          "paragraph_no": "⑤",
+          "version_id": 140,
+          "similarity": 0.611419906274195
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "30",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.6100690141834448
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "24",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5918496269418217
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "23",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.589616604287451
+        }
+      ],
+      "gold_rank": 1,
+      "gold_recall_at_k": 1.0,
+      "top1_similarity": 0.7691530493359031,
+      "gold_best_similarity": 0.7691530493359031,
+      "cited": [
+        [
+          "근로기준법",
+          "27"
+        ]
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "expected_phrase_hits": [
+        true
+      ],
+      "expected_phrase_all": true,
+      "answer": "해고사유와 해고시기를 서면으로 통지해야 한다. [[1]]",
+      "request_id": "801a73d3-c90e-42e4-ad67-250e00bb5df0",
+      "generation_attempts": 1,
+      "detail": null
+    }
+  ]
+}

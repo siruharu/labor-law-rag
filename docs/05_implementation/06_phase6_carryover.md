@@ -80,6 +80,7 @@
 | 119 passed | 위 + 재리뷰 결정 D1~D4 | + 테스트 12개. `07_phase6.md` 'D1~D4 구현' 절 |
 | 135 passed | 위 + 추가 재리뷰 Q1~Q4 | + 테스트 16개. `07_phase6.md` 'Q1~Q4 구현' 절 |
 | 139 passed | 위 + 추가 재리뷰 Q5~Q7 | + 테스트 4개. `07_phase6.md` 'Q5~Q7 구현' 절 |
-| 162 passed | 위 + 추가 재리뷰 Q8~Q10 | + 테스트 23개. `07_phase6.md` 마지막 절 |
+| 162 passed | 위 + 추가 재리뷰 Q8~Q10 (커밋 `1d58468`) | + 테스트 23개. `07_phase6.md` 'Q8~Q10 구현' 절 |
+| 186 passed | `1d58468` + coverage gate 작업 트리 | + 테스트 24개. `07_phase6.md` 마지막 절 |
 
 Codex 가 재실행해서 얻은 66 passed 는 위 표의 어느 변경 집합과도 맞지 않는다 (`4d615ea` 이후 작업 트리는 71 또는 95 여야 한다). Codex 실행 환경에서 수집된 테스트 목록(`pytest --collect-only -q | tail -1`)을 확인해 달라 — Claude 환경에서는 재현하지 못했다.
