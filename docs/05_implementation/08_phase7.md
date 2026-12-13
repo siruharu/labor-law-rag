@@ -181,3 +181,13 @@ REQUIREMENTS §6 MVP Done 2번 ("4개 법령 수집 완료") 과 §1 의 "본법
 2. **plan `touches` 밖 변경 범위 (Should).** `src/labor_ai/api/routes.py`, `src/labor_ai/query/service.py`, `src/labor_ai/generate/provider.py`, `src/labor_ai/generate/providers/ollama.py` (이동 포함), `pyproject.toml`, `uv.lock`, `.env.example`, `tests/**`, `docs/learning/rag_evaluation.md`.
 
 남은 것은 크레딧 확보 후의 실제 API 검증 (Must 1) 과 Codex 쪽 문서 (plan `touches`, ARCHITECTURE §6, 학습 노트 검토) 다.
+
+## Codex 3차 재리뷰 대응 (2026-12-13)
+
+판정: Phase 7 미합격 유지 (`implementation_verified_only`). 학습 노트 3건은 통과, 외부 전송은 사용자 승인에 따른 수용된 잔여 리스크로 정리됐다. 남은 Must-fix 는 실제 Claude 성공 응답 하나다.
+
+- **실제 API 재시도:** 통합 테스트를 다시 실행했으나 여전히 HTTP 400 "credit balance is too low". 변화 없음.
+- **ARCHITECTURE §6 과 plan `touches` 를 Claude 가 수정했다.** 두 파일은 Codex 소유다 (AGENTS.md §2). Codex 가 두 번의 재리뷰에서 "계획 소유자가 반영" 이라고만 적고 직접 고치지 않아, 사용자가 2026-12-13 "니가 고쳐라" 로 이번 수정을 Claude 에게 지시했다. 이번 한 번에 한정된 예외이며 소유 규칙 자체는 바뀌지 않았다.
+  - `docs/ARCHITECTURE.md`: 컴포넌트 표와 §5 흐름, §6 을 실제 인터페이스 (`generate(messages) -> Reply`, `external: bool`) 로 맞추고, 옵션을 `Settings` 에서 읽는다는 것·`external_llm_used` 의 의미·오류 계약을 적었다. 스키마 표의 `external_llm_used` 설명도 같은 의미로 고쳤다. 코드는 바꾸지 않았다.
+  - `docs/plan/08_phase7_provider_ops.md`: `touches` 에 리뷰가 나열한 실제 변경 경로를, `learning_notes` 에 `rag_evaluation.md` 를 추가했다. `status` 등 다른 항목은 건드리지 않았다.
+

@@ -50,7 +50,7 @@
 | **Repository** | `src/labor_ai/db/repo.py` | SQLAlchemy 접근 레이어 |
 | **Retriever** | `src/labor_ai/retrieve/pgvector.py` | 메타 필터 + top-k 벡터 검색 |
 | **Prompter** | `src/labor_ai/generate/prompter.py` | context 패킹 + system/user 메시지 구성 |
-| **LLMProvider** (interface) | `src/labor_ai/generate/provider.py` | `generate(messages, options) -> Reply` |
+| **LLMProvider** (interface) | `src/labor_ai/generate/provider.py` | `generate(messages) -> Reply`, `external: bool` |
 | **OllamaProvider** | `src/labor_ai/generate/providers/ollama.py` | `/api/chat` 호출 |
 | **ClaudeProvider** | `src/labor_ai/generate/providers/claude.py` | Anthropic SDK 호출 (선택적) |
 | **CitationVerifier** | `src/labor_ai/generate/citation.py` | 정규식 추출 + 교집합 검증 |
@@ -241,7 +241,7 @@ pending → running → done
 | grounding_ok | boolean | |
 | generation_attempts | integer | 실제 LLM 호출 횟수: 생성 없음 0, 최초 생성 1, 재생성 포함 2 |
 | failed_generations | jsonb | 검증 실패 생성 원문·시도 번호·검증 결과. 원문 길이 상한과 audit 보존 정책 적용 |
-| external_llm_used | boolean | `true` 면 사용자 opt-in 통과 (NFR-PRI-01) |
+| external_llm_used | boolean | `true` 면 외부 provider 로 프롬프트가 실제 전송됨 (opt-in 통과 + 생성 호출 1회 이상, §6, NFR-PRI-01) |
 | created_at | timestamptz | |
 
 ### 3.2 불변식 요약
@@ -346,7 +346,7 @@ Retriever.search(vec, as_of, k) → RetrievedRef[]   (SQL §3 참조)
   ↓
 Prompter.pack(retrieved) → <context>[N] 라벨 블록 + <question>
   ↓
-LLMProvider.generate(messages, options) → raw_text
+LLMProvider.generate(messages) → Reply.text
   ↓
 CitationExtractor.extract(raw_text)
   → 두 가지 인용 형식 허용:
@@ -394,18 +394,22 @@ Coverage gate의 법령명 인식은 일반적인 `…법` 정규식이 아니�
 ## 6. LLM Provider 추상화
 
 ```python
-class LLMProvider(ABC):
-    @abstractmethod
-    def generate(self, messages: list[Message], options: GenOptions) -> Reply: ...
+class LLMProvider(Protocol):
+    model_version: str
+    provider: str
+    external: bool   # True when generate() sends the prompt outside this machine
+    def generate(self, messages: list[dict[str, str]]) -> Reply: ...
 ```
 
-- `Message = {role: "system"|"user"|"assistant", content: str}`
-- `GenOptions = {temperature, max_tokens, num_ctx?}`  (num_ctx 는 Ollama 전용, Claude 는 무시)
-- `Reply = {text: str, model_version: str, usage: {...}?}`
+- 메시지 = `{role: "system"|"user"|"assistant", content: str}`
+- `Reply = {text: str, model_version: str, provider: str}`
+- **생성 옵션은 인자로 받지 않는다.** 각 provider 가 `Settings` 에서 직접 읽는다 (Ollama: `LLM_NUM_CTX`·`LLM_MAX_OUTPUT_TOKENS`·`LLM_TEMPERATURE`, Claude: `CLAUDE_MODEL`·`CLAUDE_MAX_TOKENS`·`CLAUDE_EFFORT`). 요청별로 옵션을 바꾸는 호출처가 없어 `options` 인자를 두지 않았다 (2026-12-13, Phase 7 리뷰 결정).
+- **`external` 계약:** provider 가 스스로 선언한다 (`OllamaProvider` = `False`, `ClaudeProvider` = `True`). `answer_audit.external_llm_used` 는 "`external` 인 provider 의 `generate()` 가 한 번 이상 호출됨" 일 때만 `true` 다. provider 가 선택됐어도 생성 전에 끝난 요청 (거절, 검색 0건) 은 `false`.
+- **오류 계약:** 답할 수 없음은 거절 토큰 (`NO_ANSWER`) 을 담은 정상 `Reply`, 장애는 `LLMUnavailableError` (→ 503 `llm_unavailable`).
 
 **구현체**
-- `OllamaProvider` — `httpx.post("/api/chat")`. 스트리밍은 MVP 비활성.
-- `ClaudeProvider` — `anthropic` SDK. 환경변수 `ANTHROPIC_API_KEY`.
+- `OllamaProvider` (`generate/providers/ollama.py`) — `httpx.post("/api/chat")`. 스트리밍은 MVP 비활성.
+- `ClaudeProvider` (`generate/providers/claude.py`) — `anthropic` SDK. 자격 증명은 `ANTHROPIC_API_KEY`, 없으면 SDK 의 자체 탐색. `ALLOW_EXTERNAL_LLM=true` 일 때만 `/query` 가 생성한다 (아니면 403 `provider_not_allowed`).
 
 `.env` 의 `LLM_PROVIDER=ollama|claude` 로 선택. 요청별 override 는 `/query` 바디의 `provider` 필드.
 

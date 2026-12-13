@@ -19,9 +19,23 @@ touches:
   - README.md
   - docs/learning/llm_provider_abstraction.md
   - docs/learning/external_llm_consent.md
+  # 아래는 구현 중 추가된 범위 — 사용자 승인 2026-12-13 (docs/05_implementation/08_phase7.md "사용자 승인 기록")
+  - src/labor_ai/api/routes.py
+  - src/labor_ai/query/service.py
+  - src/labor_ai/generate/provider.py
+  - src/labor_ai/generate/providers/ollama.py (generate/ollama.py 에서 이동)
+  - pyproject.toml
+  - uv.lock
+  - .env.example
+  - tests/api/**
+  - tests/query/**
+  - tests/generate/**
+  - tests/audit/**
+  - docs/learning/rag_evaluation.md
 learning_notes:
   - docs/learning/llm_provider_abstraction.md
   - docs/learning/external_llm_consent.md
+  - docs/learning/rag_evaluation.md
 ---
 
 # Phase 7 — Provider 추상화 + 운영 정리
