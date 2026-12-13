@@ -22,5 +22,7 @@ class Reply:
 class LLMProvider(Protocol):
     model_version: str
     provider: str
+    # True when generate() sends the prompt outside this machine.
+    external: bool
 
     def generate(self, messages: list[dict[str, str]]) -> Reply: ...

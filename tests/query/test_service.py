@@ -543,3 +543,35 @@ def test_unindexed_statute_is_refused_without_retrieval_or_generation(db_session
     assert audit.retrieval_params["state"] == QueryState.LAW_NOT_INDEXED
     assert audit.retrieval_params["refusal_reason"] == "law_not_indexed"
     assert audit.retrieval_params["unindexed_laws"] == ["산업재해보상보험법"]
+
+
+class ExternalProvider(GroundedProvider):
+    provider = "claude"
+    external = True
+
+
+@pytest.mark.db
+def test_audit_marks_external_llm_only_when_a_prompt_was_sent(db_session) -> None:
+    def service(retriever) -> QueryService:
+        return QueryService(
+            db_session, Settings(), retriever, Prompter(Settings(), Counter()), ExternalProvider()
+        )
+
+    service(FakeRetriever()).run("해고 예고?", date(2026, 2, 1), [1.0] * 1024)
+    sent = _last_audit(db_session)
+    assert (sent.provider, sent.external_llm_used) == ("claude", True)
+
+    # Refused before generation: nothing left this machine.
+    service(ExplodingRetriever()).refuse_legal_advice("법률 자문을 해 주세요.", date(2026, 2, 1))
+    assert _last_audit(db_session).external_llm_used is False
+    service(EmptyRetriever()).run("해고 예고?", date(2026, 2, 1), [1.0] * 1024)
+    assert _last_audit(db_session).external_llm_used is False
+
+
+@pytest.mark.db
+def test_audit_never_marks_the_local_provider_external(db_session) -> None:
+    QueryService(
+        db_session, Settings(), FakeRetriever(), Prompter(Settings(), Counter()), GroundedProvider()
+    ).run("해고 예고?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert _last_audit(db_session).external_llm_used is False

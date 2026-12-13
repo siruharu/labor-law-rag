@@ -20,8 +20,16 @@ class Settings(BaseSettings):
     llm_provider: str = "ollama"
     anthropic_api_key: SecretStr | None = None
     allow_external_llm: bool = False
+    # Claude provider (used only when the provider is "claude" and ALLOW_EXTERNAL_LLM=true).
+    claude_model: str = "claude-opus-5-5"
+    # Covers thinking and the answer together; llm_max_output_tokens is sized for Qwen.
+    claude_max_tokens: int = Field(default=16000, ge=1024)
+    claude_effort: str = "medium"
     similarity_threshold: float | None = Field(default=None, ge=0, le=1)
     audit_retention_days: int = Field(default=90, ge=1)
+    # What the retention CLI does with expired answer_audit rows: delete them, or keep the
+    # row and blank the question and answer text.
+    audit_retention_mode: str = "delete"
     bind_host: str = "127.0.0.1"
     bind_port: int = Field(default=8000, ge=1, le=65535)
     active_model_version: str | None = "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@main"
@@ -79,6 +87,10 @@ class Settings(BaseSettings):
             raise ValueError("llm_provider must be ollama or claude")
         if self.llm_provider == "claude" and not self.allow_external_llm:
             raise ValueError("claude provider requires allow_external_llm=true")
+        if self.claude_effort not in {"low", "medium", "high", "xhigh", "max"}:
+            raise ValueError("claude_effort must be low, medium, high, xhigh or max")
+        if self.audit_retention_mode not in {"delete", "mask"}:
+            raise ValueError("audit_retention_mode must be delete or mask")
         if self.embedder_status not in {"cold", "loaded"}:
             raise ValueError("embedder_status must be cold or loaded")
 

@@ -362,7 +362,9 @@ class QueryService:
             grounding_ok=grounding_ok,
             generation_attempts=self._attempts,
             failed_generations=list(self._failed_generations),
-            external_llm_used=False,
+            # True only when a prompt actually left for an external provider: requests
+            # refused before generation never count, whatever provider was selected.
+            external_llm_used=self._attempts > 0 and getattr(self.provider, "external", False),
             created_at=datetime.now(UTC),
         )
         self.session.add(audit)

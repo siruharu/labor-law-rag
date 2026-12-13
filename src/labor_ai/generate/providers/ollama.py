@@ -15,6 +15,7 @@ from labor_ai.generate.provider import (
 
 class OllamaProvider:
     provider = "ollama"
+    external = False
 
     def __init__(
         self,

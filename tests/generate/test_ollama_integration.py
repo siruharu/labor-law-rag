@@ -7,8 +7,8 @@ import httpx
 import pytest
 
 from labor_ai.core.config import Settings
-from labor_ai.generate.ollama import OllamaProvider
 from labor_ai.generate.prompt import Prompter, get_llm_token_counter
+from labor_ai.generate.providers.ollama import OllamaProvider
 from labor_ai.retrieve.pgvector import RetrievedChunk
 
 CHUNKS = [

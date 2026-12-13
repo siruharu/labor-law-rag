@@ -60,6 +60,12 @@ class FakeProvider:
         return Reply("30일 전에 예고해야 한다. [[1]]", self.model_version, self.provider)
 
 
+class FakeClaudeProvider(FakeProvider):
+    provider = "claude"
+    model_version = "claude-fake"
+    external = True
+
+
 class FakeRetriever:
     def __init__(self, session: object, settings: Settings, active_model_version: str) -> None:
         self.active_model_version = active_model_version
@@ -105,6 +111,7 @@ def query_client(
     monkeypatch.setattr(routes, "get_llm_token_counter", lambda *args: WordCounter())
     monkeypatch.setattr(routes, "OllamaBgeM3Embedder", FakeEmbedder)
     monkeypatch.setattr(routes, "OllamaProvider", FakeProvider)
+    monkeypatch.setattr(routes, "ClaudeProvider", FakeClaudeProvider)
     monkeypatch.setattr(routes, "Retriever", FakeRetriever)
     return client
 
@@ -207,8 +214,11 @@ CLAUDE_DEFAULT = {"llm_provider": "claude", "allow_external_llm": True}
         ({}, {"q": "질문"}, 200),
         ({}, {"q": "질문", "provider": "ollama"}, 200),
         ({}, {"q": "질문", "provider": "claude"}, 403),
-        (CLAUDE_DEFAULT, {"q": "질문"}, 403),
+        # Claude is reachable only when the operator opted in with ALLOW_EXTERNAL_LLM=true.
+        (CLAUDE_DEFAULT, {"q": "질문"}, 200),
+        (CLAUDE_DEFAULT, {"q": "질문", "provider": "claude"}, 200),
         (CLAUDE_DEFAULT, {"q": "질문", "provider": "ollama"}, 200),
+        ({"allow_external_llm": True}, {"q": "질문", "provider": "claude"}, 200),
     ],
 )
 def test_query_provider_defaults_to_settings(
@@ -370,3 +380,68 @@ def test_question_naming_an_unindexed_statute_is_refused_before_any_model_call(
         # what matters here is that the gate let the query reach the models.
         assert answered.json()["state"] != "law_not_indexed"
         assert calls[:2] == ["embed", "generate"]
+
+
+@pytest.mark.db
+def test_provider_switch_keeps_the_response_shape_and_audits_external_use(
+    query_client: TestClient,
+    connection: Connection,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        app.state, "settings", app.state.settings.model_copy(update={"allow_external_llm": True})
+    )
+    question = {"q": "해고 예고는 며칠 전에 해야 하나요?"}
+
+    local = query_client.post("/query", json={**question, "provider": "ollama"})
+    external = query_client.post("/query", json={**question, "provider": "claude"})
+
+    assert local.status_code == external.status_code == 200
+    assert set(local.json()) == set(external.json())
+    assert (local.json()["provider"], external.json()["provider"]) == ("ollama", "claude")
+    assert external.json()["state"] == "ok"
+    assert external.json()["llm_model_version"] == "claude-fake"
+    used = {
+        row.request_id: (row.provider, row.external_llm_used)
+        for row in connection.execute(
+            select(
+                AnswerAudit.request_id, AnswerAudit.provider, AnswerAudit.external_llm_used
+            ).where(
+                AnswerAudit.request_id.in_(
+                    [local.json()["request_id"], external.json()["request_id"]]
+                )
+            )
+        )
+    }
+    assert used[local.json()["request_id"]] == ("ollama", False)
+    assert used[external.json()["request_id"]] == ("claude", True)
+
+
+@pytest.mark.db
+def test_refused_external_request_never_builds_or_calls_the_provider(
+    query_client: TestClient,
+    connection: Connection,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    built: list[str] = []
+
+    class TrackingClaude(FakeClaudeProvider):
+        def __init__(self, *args: object, **kwargs: object) -> None:
+            built.append("claude")
+
+    monkeypatch.setattr(routes, "ClaudeProvider", TrackingClaude)
+
+    response = query_client.post("/query", json={"q": "질문", "provider": "claude"})
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == {"state": "provider_not_allowed"}
+    assert built == []
+    # A refused request writes no audit row claiming an external call.
+    assert (
+        connection.execute(
+            select(func.count())
+            .select_from(AnswerAudit)
+            .where(AnswerAudit.external_llm_used.is_(True))
+        ).scalar_one()
+        == 0
+    )

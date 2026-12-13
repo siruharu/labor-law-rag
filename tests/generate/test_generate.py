@@ -8,8 +8,8 @@ import pytest
 from labor_ai.core.config import Settings
 from labor_ai.embedding.ollama_bge_m3 import OllamaBgeM3Embedder
 from labor_ai.generate.citation import CitationExtractor, CitationVerifier
-from labor_ai.generate.ollama import OllamaProvider
 from labor_ai.generate.prompt import REFUSAL_TOKEN, Prompter, is_refusal
+from labor_ai.generate.providers.ollama import OllamaProvider
 from labor_ai.retrieve.pgvector import RetrievedChunk
 
 

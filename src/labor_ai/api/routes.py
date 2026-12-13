@@ -17,8 +17,9 @@ from labor_ai.embedding.ollama_bge_m3 import (
     OllamaBgeM3Embedder,
     model_version_from_settings,
 )
-from labor_ai.generate.ollama import OllamaProvider
 from labor_ai.generate.prompt import Prompter, get_llm_token_counter
+from labor_ai.generate.providers.claude import ClaudeProvider
+from labor_ai.generate.providers.ollama import OllamaProvider
 from labor_ai.ingest.service import IngestTarget, build_service
 from labor_ai.query.coverage import unindexed_named_laws
 from labor_ai.query.intent import is_legal_advice_request
@@ -155,10 +156,10 @@ def index_build(payload: IndexBuildRequest, request: Request) -> dict[str, Any]:
 @router.post("/query")
 def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
     settings: Settings = getattr(request.app.state, "settings", get_settings())
-    # An omitted provider falls back to LLM_PROVIDER (ARCHITECTURE 7.1). Only the local Ollama
-    # provider exists until the provider abstraction phase, so anything else is refused.
+    # An omitted provider falls back to LLM_PROVIDER (ARCHITECTURE 7.1). Claude is an external
+    # service, so it is refused unless the operator opted in with ALLOW_EXTERNAL_LLM=true.
     provider = payload.provider or settings.llm_provider
-    if provider != "ollama":
+    if provider == "claude" and not settings.allow_external_llm:
         raise HTTPException(status_code=403, detail={"state": QueryState.PROVIDER_NOT_ALLOWED})
     as_of = payload.as_of or datetime.now(ZoneInfo("Asia/Seoul")).date()
     if as_of > datetime.now(ZoneInfo("Asia/Seoul")).date() + timedelta(days=365):
@@ -185,7 +186,7 @@ def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
                 settings,
                 Retriever(session, settings, model_version),
                 Prompter(settings, qwen_counter),
-                OllamaProvider(settings),
+                ClaudeProvider(settings) if provider == "claude" else OllamaProvider(settings),
             )
             if is_legal_advice_request(payload.q):
                 # Decided before any model call: no embedding, no retrieval, no generation.
