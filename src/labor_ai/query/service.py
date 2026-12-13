@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from labor_ai.core.config import Settings
 from labor_ai.db.models import AnswerAudit
-from labor_ai.generate.citation import CitationVerifier
+from labor_ai.generate.citation import CitationReport, CitationVerifier
 from labor_ai.generate.prompt import REFUSAL_ANSWER, Prompter, is_refusal
 from labor_ai.generate.provider import (
     ContextOverflowError,
@@ -19,9 +19,13 @@ from labor_ai.generate.provider import (
     LLMUnavailableError,
     Reply,
 )
+from labor_ai.query.intent import LEGAL_ADVICE_ANSWER
 from labor_ai.retrieve.pgvector import RetrievalOutcome, Retriever
 
 logger = logging.getLogger(__name__)
+
+# Upper bound on a rejected raw answer stored in answer_audit.failed_generations.
+FAILED_ANSWER_MAX_CHARS = 8000
 
 
 class QueryState:
@@ -65,16 +69,43 @@ class QueryService:
         self.prompter = prompter
         self.provider = provider
         self.verifier = verifier or CitationVerifier()
+        self._attempts = 0
+        self._failed_generations: list[dict[str, object]] = []
+
+    def refuse_legal_advice(
+        self,
+        question: str,
+        as_of: date,
+        k: int = 10,
+        request_id: str | None = None,
+    ) -> QueryResponse:
+        """Answer a pre-classified legal-advice request without retrieval or generation."""
+        self._attempts = 0
+        self._failed_generations = []
+        return self._finish(
+            request_id or str(uuid4()),
+            question,
+            as_of,
+            QueryState.NO_MATCH,
+            LEGAL_ADVICE_ANSWER,
+            RetrievalOutcome([], "not_run", 0),
+            [],
+            llm_model_version="not_called",
+            k=k,
+            refusal_reason="legal_advice_request",
+        )
 
     def run(
         self,
         question: str,
         as_of: date,
         vector: list[float],
-        k: int = 5,
+        k: int = 10,
         request_id: str | None = None,
     ) -> QueryResponse:
         request_id = request_id or str(uuid4())
+        self._attempts = 0
+        self._failed_generations = []
         retrieval = self.retriever.search(vector, as_of, k)
         if retrieval.status == "no_eligible_versions":
             return self._finish(
@@ -97,28 +128,28 @@ class QueryService:
                 [],
             )
         messages = self.prompter.build(question, retrieval.results)
-        if (
-            self.prompter.last_packed
-            and self.prompter.last_packed[0].chunk_id != retrieval.results[0].chunk_id
-        ):
+        if self.prompter.last_packed and retrieval.results[0].chunk_id not in {
+            item.chunk_id for item in self.prompter.last_packed
+        }:
             logger.warning(
                 "top retrieval chunk was excluded from context: chunk_id=%s",
                 retrieval.results[0].chunk_id,
             )
         context_results = self.prompter.last_packed
         try:
-            reply = self.provider.generate(messages)
+            reply = self._generate(messages)
             if is_refusal(reply.text):
                 return self._refused(request_id, question, as_of, retrieval, reply, k, messages)
             report = self.verifier.verify(reply.text, context_results, as_of)
             if not report.grounding_ok:
+                self._record_failed_generation(reply, report)
                 messages = self._retry_messages(messages, reply.text)
-                reply = self.provider.generate(messages)
+                reply = self._generate(messages)
                 if is_refusal(reply.text):
-                    return self._refused(
-                        request_id, question, as_of, retrieval, reply, k, messages
-                    )
+                    return self._refused(request_id, question, as_of, retrieval, reply, k, messages)
                 report = self.verifier.verify(reply.text, context_results, as_of)
+                if not report.grounding_ok:
+                    self._record_failed_generation(reply, report)
             state = QueryState.OK if report.grounding_ok else QueryState.GROUNDING_FAILED
             answer = (
                 reply.text
@@ -132,11 +163,14 @@ class QueryService:
                 state,
                 answer,
                 retrieval,
-                report.citations_resolved,
+                # A rejected answer is returned without citations (ARCHITECTURE 5.1). The
+                # audit row keeps what the verifier resolved, for diagnosis only.
+                report.citations_resolved if report.grounding_ok else [],
                 reply.model_version,
                 report.grounding_ok,
                 k,
                 messages,
+                audit_citations=report.citations_resolved,
             )
         except ContextOverflowError:
             return self._finish(
@@ -162,6 +196,31 @@ class QueryService:
                 k=k,
                 prompt_messages=messages,
             )
+
+    def _generate(self, messages: list[dict[str, str]]) -> Reply:
+        # Counted before the call so a request that fails mid-generation is still recorded.
+        self._attempts += 1
+        return self.provider.generate(messages)
+
+    def _record_failed_generation(self, reply: Reply, report: CitationReport) -> None:
+        # Kept for diagnosis only. The API never returns a rejected answer, and these are
+        # not citations shown to anyone.
+        self._failed_generations.append(
+            {
+                "attempt": self._attempts,
+                "raw_answer": reply.text[:FAILED_ANSWER_MAX_CHARS],
+                "raw_answer_chars": len(reply.text),
+                "truncated": len(reply.text) > FAILED_ANSWER_MAX_CHARS,
+                "grounding_ok": report.grounding_ok,
+                "citation_verifier_version": self.verifier.version,
+                "checks": {
+                    "has_content": report.has_content,
+                    "chunk_in_set": report.chunk_in_set,
+                    "version_asof_ok": report.version_asof_ok,
+                    "text_matches": report.text_matches,
+                },
+            }
+        )
 
     def _refused(
         self,
@@ -197,8 +256,11 @@ class QueryService:
         instruction = {
             "role": "user",
             "content": (
-                "이전 답변은 인용 검증에 실패했다. "
-                "참고 자료에 있는 라벨([[N]])만 정확히 사용해 다시 답하라."
+                "이전 답변은 검증에 실패했다. 질문에 대한 답을 완전한 문장으로 쓰고, "
+                "각 주장 뒤에 참고 자료 블록 앞에 표시된 숫자 라벨을 [[1]], [[2]] 처럼 "
+                "정확히 붙여 다시 답하라. 라벨만 출력하지 말라. "
+                "질문에 직접 답하는 데 필요한 규정만 간결하게 설명하고, 관련 없는 조문을 "
+                "추가로 인용하지 말라."
             ),
         }
         with_answer = [*messages, {"role": "assistant", "content": failed_answer}, instruction]
@@ -220,6 +282,8 @@ class QueryService:
         grounding_ok: bool = False,
         k: int | None = None,
         prompt_messages: list[dict[str, str]] | None = None,
+        audit_citations: list[dict[str, object]] | None = None,
+        refusal_reason: str | None = None,
     ) -> QueryResponse:
         refs = [
             {
@@ -250,11 +314,14 @@ class QueryService:
                 "k": k if k is not None else len(retrieval.results),
                 "similarity_threshold": self.settings.similarity_threshold,
                 "state": state,
+                **({"refusal_reason": refusal_reason} if refusal_reason else {}),
             },
             retrieved_refs=refs,
-            citations_resolved=citations,
+            citations_resolved=citations if audit_citations is None else audit_citations,
             answer=answer,
             grounding_ok=grounding_ok,
+            generation_attempts=self._attempts,
+            failed_generations=list(self._failed_generations),
             external_llm_used=False,
             created_at=datetime.now(UTC),
         )

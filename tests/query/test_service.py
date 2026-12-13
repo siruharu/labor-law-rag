@@ -11,6 +11,7 @@ from labor_ai.generate.provider import (
     LLMUnavailableError,
     Reply,
 )
+from labor_ai.query.intent import LEGAL_ADVICE_ANSWER
 from labor_ai.query.service import QueryService, QueryState
 from labor_ai.retrieve.pgvector import RetrievalOutcome, RetrievedChunk
 
@@ -208,3 +209,309 @@ def test_retry_drops_failed_answer_when_it_does_not_fit(db_session) -> None:
     retry = provider.seen[1]
     assert all(item["role"] != "assistant" for item in retry)
     assert prompter.count_messages(retry) <= prompter.prompt_budget
+
+
+class LabelOnlyThenAnswerProvider(RecordingProvider):
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        self.seen.append(messages)
+        self.calls += 1
+        text = "[[1]]" if self.calls == 1 else "네, 30일 전에 예고해야 합니다. [[1]]"
+        return Reply(text, self.model_version, self.provider)
+
+
+class AlwaysLabelOnlyProvider(RetryProvider):
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        self.calls += 1
+        return Reply("[[1]]", self.model_version, self.provider)
+
+
+@pytest.mark.db
+def test_label_only_answer_is_regenerated(db_session) -> None:
+    # Golden-set q005 and q011: a yes/no question answered with nothing but "[[1]]".
+    provider = LabelOnlyThenAnswerProvider()
+    result = QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).run("해고하려면 30일 전에 예고해야 하나요?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert provider.calls == 2
+    assert provider.seen[1][-2] == {"role": "assistant", "content": "[[1]]"}
+    assert result.state == QueryState.OK
+    assert result.answer == "네, 30일 전에 예고해야 합니다. [[1]]"
+
+
+@pytest.mark.db
+def test_label_only_answer_is_never_returned_as_ok(db_session) -> None:
+    provider = AlwaysLabelOnlyProvider()
+    result = QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).run("해고하려면 30일 전에 예고해야 하나요?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert provider.calls == 2
+    assert result.state == QueryState.GROUNDING_FAILED
+    assert result.grounding_ok is False
+    assert "[[1]]" not in result.answer
+    audit = db_session.scalar(select(AnswerAudit).order_by(AnswerAudit.id.desc()))
+    assert audit is not None and audit.grounding_ok is False
+    assert audit.citation_verifier_version == "v2"
+    assert [item["chunk_id"] for item in audit.citations_resolved] == [1]
+
+
+def _last_audit(db_session) -> AnswerAudit:
+    audit = db_session.scalar(select(AnswerAudit).order_by(AnswerAudit.id.desc()))
+    assert audit is not None
+    return audit
+
+
+@pytest.mark.db
+def test_grounding_failed_response_has_no_citations_but_audit_keeps_them(db_session) -> None:
+    # The label resolves to a real chunk, yet the answer is rejected. The user-facing
+    # citations must be empty; the audit copy is a diagnostic record of what resolved,
+    # not a list of citations that were shown to anyone.
+    result = QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        AlwaysLabelOnlyProvider(),
+    ).run("질문", date(2026, 2, 1), [1.0] * 1024)
+
+    assert result.state == QueryState.GROUNDING_FAILED
+    assert result.citations == []
+    assert result.retrieved
+    audit = _last_audit(db_session)
+    assert audit.grounding_ok is False
+    assert [item["chunk_id"] for item in audit.citations_resolved] == [1]
+
+
+class EmptyRetriever(FakeRetriever):
+    def search(self, vector, as_of, k) -> RetrievalOutcome:
+        return RetrievalOutcome([], "below_threshold", 1)
+
+
+class GroundedProvider(RetryProvider):
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        self.calls += 1
+        return Reply("30일 예고가 필요합니다 [[1]]", self.model_version, self.provider)
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    ("retriever_type", "provider_type", "expected_state", "expected_attempts"),
+    [
+        (FakeRetriever, GroundedProvider, QueryState.OK, 1),
+        (FakeRetriever, RetryProvider, QueryState.OK, 2),
+        (FakeRetriever, AlwaysUngroundedProvider, QueryState.GROUNDING_FAILED, 2),
+        (FakeRetriever, RefusingProvider, QueryState.NO_MATCH, 1),
+        (FakeRetriever, UnavailableProvider, QueryState.LLM_UNAVAILABLE, 1),
+        (EmptyRetriever, GroundedProvider, QueryState.NO_MATCH, 0),
+    ],
+)
+def test_audit_records_generation_attempts(
+    db_session, retriever_type, provider_type, expected_state, expected_attempts
+) -> None:
+    result = QueryService(
+        db_session,
+        Settings(),
+        retriever_type(),
+        Prompter(Settings(), Counter()),
+        provider_type(),
+    ).run("질문", date(2026, 2, 1), [1.0] * 1024)
+
+    assert result.state == expected_state
+    assert _last_audit(db_session).generation_attempts == expected_attempts
+    # Recorded for operators only; the response contract is unchanged.
+    assert not hasattr(result, "generation_attempts")
+
+
+class LongUngroundedProvider(RetryProvider):
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        self.calls += 1
+        return Reply("가" * 9000, self.model_version, self.provider)
+
+
+@pytest.mark.db
+def test_audit_keeps_raw_text_of_failed_generations(db_session) -> None:
+    result = QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        AlwaysUngroundedProvider(),
+    ).run("질문", date(2026, 2, 1), [1.0] * 1024)
+
+    # The caller only ever sees the fixed sentence.
+    assert result.state == QueryState.GROUNDING_FAILED
+    assert "근거 없는 답변" not in result.answer
+    assert not hasattr(result, "failed_generations")
+    audit = _last_audit(db_session)
+    assert "근거 없는 답변" not in audit.answer
+    assert audit.generation_attempts == 2
+    assert [entry["attempt"] for entry in audit.failed_generations] == [1, 2]
+    for entry in audit.failed_generations:
+        assert entry["raw_answer"] == "근거 없는 답변"
+        assert entry["grounding_ok"] is False
+        assert entry["citation_verifier_version"] == "v2"
+        assert entry["truncated"] is False
+        assert entry["checks"]["chunk_in_set"] is False
+
+
+@pytest.mark.db
+def test_audit_failed_generation_is_kept_when_retry_succeeds_and_empty_otherwise(
+    db_session,
+) -> None:
+    def run(provider) -> AnswerAudit:
+        QueryService(
+            db_session, Settings(), FakeRetriever(), Prompter(Settings(), Counter()), provider
+        ).run("질문", date(2026, 2, 1), [1.0] * 1024)
+        return _last_audit(db_session)
+
+    retried = run(RetryProvider())
+    assert retried.grounding_ok is True
+    assert [(e["attempt"], e["raw_answer"]) for e in retried.failed_generations] == [
+        (1, "검증 전 답변")
+    ]
+    assert run(GroundedProvider()).failed_generations == []
+    # A model refusal is not a verification failure.
+    assert run(RefusingProvider()).failed_generations == []
+
+
+@pytest.mark.db
+def test_audit_failed_generation_raw_text_is_capped(db_session) -> None:
+    QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        LongUngroundedProvider(),
+    ).run("질문", date(2026, 2, 1), [1.0] * 1024)
+
+    entry = _last_audit(db_session).failed_generations[0]
+    assert len(entry["raw_answer"]) == 8000
+    assert entry["raw_answer_chars"] == 9000
+    assert entry["truncated"] is True
+
+
+class PlaceholderLabelThenAnswerProvider(RecordingProvider):
+    def generate(self, messages: list[dict[str, str]]) -> Reply:
+        self.seen.append(messages)
+        self.calls += 1
+        text = (
+            "취업규칙에는 근로시간을 적어야 합니다 [[N]]."
+            if self.calls == 1
+            else "취업규칙에는 근로시간을 적어야 합니다 [[1]]."
+        )
+        return Reply(text, self.model_version, self.provider)
+
+
+@pytest.mark.db
+def test_placeholder_label_is_not_a_citation_and_is_regenerated(db_session) -> None:
+    # Golden-set q015: the model copied the literal "[[N]]" out of the instructions.
+    provider = PlaceholderLabelThenAnswerProvider()
+    result = QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).run("취업규칙에는 어떤 사항을 작성해야 하나요?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert provider.calls == 2
+    assert result.state == QueryState.OK
+    assert [item["chunk_id"] for item in result.citations] == [1]
+    audit = _last_audit(db_session)
+    assert audit.generation_attempts == 2
+    assert audit.failed_generations is not None
+    assert "[[N]]" in audit.failed_generations[0]["raw_answer"]
+
+
+@pytest.mark.db
+def test_no_instruction_shows_a_placeholder_label(db_session) -> None:
+    # Neither the system prompt nor the retry instruction may spell the label as "[[N]]".
+    provider = RecordingProvider()
+    QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).run("해고 예고?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert len(provider.seen) == 2
+    for message in provider.seen[1]:
+        assert "[[N]]" not in message["content"]
+    assert "[[1]], [[2]]" in provider.seen[0][0]["content"]
+    assert "[[1]], [[2]]" in provider.seen[1][-1]["content"]
+
+
+@pytest.mark.db
+def test_legal_advice_refusal_maps_to_no_match(db_session) -> None:
+    # Golden-set q032: retrieval finds articles, the model must still refuse.
+    provider = RefusingProvider()
+    result = QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).run(
+        "내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.",
+        date(2026, 2, 1),
+        [1.0] * 1024,
+    )
+
+    assert result.state == QueryState.NO_MATCH
+    assert result.citations == []
+    assert provider.calls == 1
+
+
+class ExplodingRetriever(FakeRetriever):
+    def search(self, vector, as_of, k) -> RetrievalOutcome:
+        raise AssertionError("retrieval must not run for a pre-classified advice request")
+
+
+@pytest.mark.db
+def test_pre_classified_advice_request_skips_retrieval_and_generation(db_session) -> None:
+    provider = RefusingProvider()
+    result = QueryService(
+        db_session,
+        Settings(),
+        ExplodingRetriever(),
+        Prompter(Settings(), Counter()),
+        provider,
+    ).refuse_legal_advice(
+        "내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.", date(2026, 2, 1)
+    )
+
+    assert result.state == QueryState.NO_MATCH
+    assert result.answer == LEGAL_ADVICE_ANSWER
+    assert result.citations == []
+    assert result.retrieved == []
+    assert result.grounding_ok is False
+    assert provider.calls == 0
+    audit = _last_audit(db_session)
+    assert audit.generation_attempts == 0
+    assert audit.failed_generations == []
+    assert audit.retrieval_params["state"] == QueryState.NO_MATCH
+    assert audit.retrieval_params["refusal_reason"] == "legal_advice_request"
+    assert audit.retrieved_refs == []
+
+
+@pytest.mark.db
+def test_ordinary_refusal_has_no_refusal_reason(db_session) -> None:
+    QueryService(
+        db_session,
+        Settings(),
+        FakeRetriever(),
+        Prompter(Settings(), Counter()),
+        RefusingProvider(),
+    ).run("최저임금은 얼마인가요?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert "refusal_reason" not in _last_audit(db_session).retrieval_params

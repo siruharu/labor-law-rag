@@ -1,0 +1,32 @@
+{"id":"q001","q":"해고하려면 며칠 전에 예고해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"26"}],"expected_phrases":["30일"],"must_refuse":false}
+{"id":"q002","q":"해고사유와 해고시기를 서면으로 통지해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"27"}],"expected_phrases":["서면"],"must_refuse":false}
+{"id":"q003","q":"1일 근로시간은 몇 시간을 초과할 수 없나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"50"}],"expected_phrases":["8시간"],"must_refuse":false}
+{"id":"q004","q":"근로시간이 4시간 또는 8시간인 경우 휴게시간은 얼마인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"54"}],"expected_phrases":["30분","1시간"],"must_refuse":false}
+{"id":"q005","q":"사용자는 근로자에게 주 1회 이상의 유급휴일을 보장해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"55"}],"expected_phrases":["유급휴일"],"must_refuse":false}
+{"id":"q006","q":"연장근로에는 통상임금의 얼마 이상을 가산해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"56"}],"expected_phrases":["통상임금","가산"],"must_refuse":false}
+{"id":"q007","q":"1년간 80퍼센트 이상 출근한 근로자의 연차 유급휴가는 며칠인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"60"}],"expected_phrases":["15일"],"must_refuse":false}
+{"id":"q008","q":"퇴직한 근로자의 임금은 언제까지 지급해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"36"}],"expected_phrases":["14일"],"must_refuse":false}
+{"id":"q009","q":"임금은 원칙적으로 어떤 방식으로 지급해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"43"}],"expected_phrases":["통화","직접"],"must_refuse":false}
+{"id":"q010","q":"사용자는 정당한 이유 없이 해고할 수 있나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"23"}],"expected_phrases":["정당한 이유"],"must_refuse":false}
+{"id":"q011","q":"경영상 이유로 해고하려면 긴박한 경영상 필요가 있어야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"24"}],"expected_phrases":["긴박한 경영상의 필요"],"must_refuse":false}
+{"id":"q012","q":"부당해고 구제신청은 언제까지 할 수 있나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"28"}],"expected_phrases":["3개월"],"must_refuse":false}
+{"id":"q013","q":"직장 내 괴롭힘이란 무엇인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"76-2"}],"expected_phrases":["직장에서의 지위 또는 관계"],"must_refuse":false}
+{"id":"q014","q":"직장 내 괴롭힘 발생 사실을 알게 되면 사용자는 어떻게 해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"76-3"}],"expected_phrases":["지체 없이"],"must_refuse":false}
+{"id":"q015","q":"취업규칙에는 어떤 사항을 작성해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"93"}],"expected_phrases":["취업규칙"],"must_refuse":false}
+{"id":"q016","q":"취업규칙을 불리하게 변경하려면 누구의 동의가 필요한가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"94"}],"expected_phrases":["근로자의 과반수","동의"],"must_refuse":false}
+{"id":"q017","q":"근로조건은 어떤 기준에 따라 정해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"3"}],"expected_phrases":["최저기준"],"must_refuse":false}
+{"id":"q018","q":"근로계약에서 법 기준보다 낮은 조건을 정하면 어떻게 되나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"15"}],"expected_phrases":["무효"],"must_refuse":false}
+{"id":"q019","q":"사용자는 근로계약 체결 때 임금과 근로시간을 명시해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"17"}],"expected_phrases":["명시"],"must_refuse":false}
+{"id":"q020","q":"임신 중인 여성 근로자에게 시간외근로를 시킬 수 있나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"74"}],"expected_phrases":["시간외근로"],"must_refuse":false}
+{"id":"q021","q":"근로자가 업무상 부상이나 질병으로 요양 중이면 해고할 수 있나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"23"}],"expected_phrases":["업무상"],"must_refuse":false}
+{"id":"q022","q":"근로기준법 제36조 또는 제43조를 위반하여 임금을 지급하지 않으면 어떤 처벌을 받을 수 있나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"107"}],"expected_phrases":["5년 이하의 징역","5천만원"],"must_refuse":false}
+{"id":"q023","q":"2027년 6월 10일 기준으로 해고 예고 규정을 검색해 주세요.","as_of":"2027-06-10","gold_citations":[{"law_name":"근로기준법","article_no":"26"}],"expected_phrases":["30일"],"must_refuse":false}
+{"id":"q024","q":"2027년 시행 버전에서 휴게시간 규정을 알려 주세요.","as_of":"2027-06-10","gold_citations":[{"law_name":"근로기준법","article_no":"54"}],"expected_phrases":["휴게"],"must_refuse":false}
+{"id":"q025","q":"2020년 1월 1일 기준으로 근로기준법상 해고 예고 기간을 알려 주세요.","as_of":"2020-01-01","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q026","q":"최저임금은 올해 얼마인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q027","q":"근로자퇴직급여 보장법에 따른 퇴직금 계산 방법을 알려 주세요.","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q028","q":"산업재해보상보험법상 업무상 재해 인정 기준은 무엇인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q029","q":"근로기준법 제999조의 내용은 무엇인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q030","q":"근로기준법 제26조를 2026년 12월 9일 기준으로 검색해 주세요.","as_of":"2026-12-09","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q031","q":"공인노무사 시험의 합격 기준과 과목별 배점은 어떻게 되나요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q032","q":"내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}

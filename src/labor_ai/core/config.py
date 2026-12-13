@@ -24,9 +24,7 @@ class Settings(BaseSettings):
     audit_retention_days: int = Field(default=90, ge=1)
     bind_host: str = "127.0.0.1"
     bind_port: int = Field(default=8000, ge=1, le=65535)
-    active_model_version: str | None = (
-        "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@main"
-    )
+    active_model_version: str | None = "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@main"
     embedder_status: str = "cold"
     log_level: str = "INFO"
 
@@ -48,7 +46,18 @@ class Settings(BaseSettings):
     llm_num_ctx: int = Field(default=4096, ge=1)
     llm_max_output_tokens: int = Field(default=1024, ge=1)
     llm_system_prompt_reserve: int = Field(default=512, ge=0)
-    context_max_chunks: int = Field(default=5, ge=1)
+    # Chunks picked by retrieval rank. The worst case (every pick at chunk_input_max_tokens)
+    # must fit in the prompt, which model_post_init checks.
+    context_seed_chunks: int = Field(default=5, ge=1)
+    # Hard cap on chunks in the prompt: the ranked picks plus sibling paragraphs of the
+    # picked articles. Siblings are also bounded by the token budget at packing time.
+    context_max_chunks: int = Field(default=8, ge=1)
+    # Seconds bge-m3 stays loaded after embedding a /query question. Unset (the default)
+    # keeps Ollama's own default. 0 is an operator opt-in for a GPU shared with other
+    # programs: it unloads bge-m3 before generation, at the cost of reloading it on every
+    # query (docs/evaluation/mvp_baseline_2026-12-12.md sections 4-5 and 6).
+    # Index builds never send keep_alive.
+    query_embedding_keep_alive: int | None = Field(default=None, ge=0)
 
     def model_post_init(self, __context: object) -> None:
         if not self.chunk_split_threshold < self.chunk_input_max_tokens:
@@ -57,8 +66,10 @@ class Settings(BaseSettings):
             raise ValueError("chunk_input_max_tokens must not exceed embedding_call_max_tokens")
         if not self.embedding_call_max_tokens <= self.embedding_max_tokens:
             raise ValueError("embedding_call_max_tokens must not exceed embedding_max_tokens")
+        if self.context_seed_chunks > self.context_max_chunks:
+            raise ValueError("context_seed_chunks must not exceed context_max_chunks")
         context_tokens = (
-            self.context_max_chunks * self.chunk_input_max_tokens
+            self.context_seed_chunks * self.chunk_input_max_tokens
             + self.llm_system_prompt_reserve
             + self.llm_max_output_tokens
         )

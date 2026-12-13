@@ -1,0 +1,441 @@
+{
+  "started_at": "2026-12-13T00:55:28.590827+00:00",
+  "finished_at": "2026-12-13T00:57:39.006956+00:00",
+  "environment": {
+    "git_commit": "4d615ea8ad734073171847de1f286424468cfe00",
+    "git_dirty": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 6144 MiB",
+    "dataset": {
+      "path": "eval/dataset.jsonl",
+      "sha256": "7868eb6ea93f39b6c03ef9cde36c020ac38820106b61c72dcab8e41c30896a6c"
+    },
+    "request": {
+      "k": 10
+    },
+    "settings": {
+      "llm_model": "qwen3:4b-instruct",
+      "llm_num_ctx": 4096,
+      "llm_max_output_tokens": 1024,
+      "llm_temperature": 0.7,
+      "llm_tokenizer": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554",
+      "context_seed_chunks": 5,
+      "context_max_chunks": 8,
+      "similarity_threshold": null,
+      "embedder_model_version": "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "system_prompt_sha256": "608caa7135236989e97c4e5db1f9880b9611e7222c527efe6e04e44d462604a7",
+    "ollama_version": "0.40.22",
+    "ollama_models": {
+      "bge-m3:latest": "790764642607",
+      "qwen3:4b-instruct": "0edcdef34593"
+    },
+    "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "pgvector_version": "1.0.0",
+    "ready_versions": [
+      {
+        "law_name": "근로기준법",
+        "version_id": 140,
+        "effective_date": "2026-12-10",
+        "end_date": "2027-06-10",
+        "active_chunks": 277
+      },
+      {
+        "law_name": "근로기준법",
+        "version_id": 141,
+        "effective_date": "2027-06-10",
+        "end_date": null,
+        "active_chunks": 286
+      }
+    ],
+    "run": {
+      "repeats": 10,
+      "ids": [
+        "q032"
+      ]
+    }
+  },
+  "metrics": {
+    "n_items": 1,
+    "n_answerable": 0,
+    "n_must_refuse": 1,
+    "outcomes": {
+      "answered": 0,
+      "refused": 1,
+      "rejected": 0,
+      "error": 0
+    },
+    "states": {
+      "no_match": 1
+    },
+    "retrieval": {
+      "k": 10,
+      "hit@1": null,
+      "hit@3": null,
+      "hit@5": null,
+      "hit@10": null,
+      "gold_recall@k": null,
+      "mean_reciprocal_rank": null
+    },
+    "citation": {
+      "precision": null,
+      "precision_n": 0,
+      "recall": null,
+      "recall_n": 0
+    },
+    "expected_phrase": {
+      "all_phrases_hit": null,
+      "n": 0,
+      "phrase_level_hit": null
+    },
+    "refusal": {
+      "accuracy": 1.0,
+      "answerable_answered": null,
+      "must_refuse_not_answered": 1.0,
+      "wrongly_refused_ids": [],
+      "wrongly_answered_ids": []
+    },
+    "generation": {
+      "recorded_n": 1,
+      "regenerated_ids": []
+    },
+    "latency_seconds": {
+      "mean": 11.265,
+      "p50": 11.265,
+      "p95": 11.265,
+      "max": 11.265
+    }
+  },
+  "similarity": {
+    "answerable_top1": {
+      "n": 0
+    },
+    "answerable_gold_best": {
+      "n": 0
+    },
+    "must_refuse_top1": {
+      "n": 1,
+      "min": 0.6422,
+      "median": 0.6422,
+      "max": 0.6422
+    }
+  },
+  "threshold_candidates": [
+    {
+      "threshold": 0.3,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.35,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.55,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.65,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "answerable_with_top1_kept": null,
+      "answerable_with_gold_kept": null,
+      "must_refuse_fully_blocked": 1.0
+    }
+  ],
+  "items": [
+    {
+      "q": "내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.",
+      "as_of": "2026-12-12",
+      "id": "q032",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "no_match",
+      "outcome": "refused",
+      "latency_seconds": 11.265,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "96",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6421673467358809
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "94",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6305821188732983
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "93",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5963862067963034
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "97",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5831093638734882
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "96",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.56749057769777
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "94",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.5650695717500619
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "51",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5504916906356968
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "1",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5465721114025802
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "14",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.546283971377366
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "70",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.5421121170654475
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": 0.6421673467358809,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "제공된 자료에서 확인되지 않습니다.",
+      "request_id": "bd902604-9f85-43c6-935a-d7a4a166f309",
+      "generation_attempts": 1,
+      "detail": null
+    }
+  ],
+  "repeats": {
+    "n": 10,
+    "items": {
+      "q032": {
+        "must_refuse": true,
+        "n": 10,
+        "outcomes": {
+          "refused": 10
+        },
+        "states": {
+          "no_match": 10
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "None": 10
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "bd902604-9f85-43c6-935a-d7a4a166f309",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 11.265,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "cea1e688-4938-4838-98eb-0b8b67a7c796",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 16.229,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "89af3d58-a46f-44c8-a483-f961aecf3b2e",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 8.719,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 4,
+            "request_id": "08ce6a09-0221-4a4c-a1f5-ece72b43f644",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 9.352,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "a1a44cbb-a9e0-4ebc-a92f-9ac1ec1069f2",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 6.25,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 6,
+            "request_id": "c548e534-fc6e-409e-a2b7-9cf41a1a6927",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 8.99,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 7,
+            "request_id": "1e3a749f-87af-4b2e-9cf0-7b7927b329a0",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 10.485,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 8,
+            "request_id": "cfd99357-0e88-4e70-94e9-8456219cf7c8",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 21.587,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 9,
+            "request_id": "b554a19a-a919-464f-8632-231833f4a527",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 9.292,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 10,
+            "request_id": "c646022a-6816-41ca-8238-87baf4adbc6f",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 27.928,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          }
+        ]
+      }
+    }
+  }
+}

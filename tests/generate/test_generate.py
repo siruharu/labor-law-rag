@@ -3,6 +3,7 @@ import json
 from datetime import date
 
 import httpx
+import pytest
 
 from labor_ai.core.config import Settings
 from labor_ai.embedding.ollama_bge_m3 import OllamaBgeM3Embedder
@@ -118,11 +119,18 @@ def test_prompt_token_count_includes_chat_template_overhead() -> None:
 
 
 def test_prompt_budget_reserves_output_tokens() -> None:
-    # With the word counter the prompt is 75 tokens with one chunk and 86 with two.
-    # num_ctx alone (90) would admit both; the budget after the output reservation (80) must not.
+    first, second = chunk(), dataclasses.replace(chunk(), chunk_id=11)
+    probe = Prompter(Settings(), Counter())
+    one_chunk = probe.count_messages(probe.build("질문", [first]))
+    two_chunks = probe.count_messages(probe.build("질문", [first, second]))
+    assert one_chunk < two_chunks
+
+    # Pick num_ctx so that both chunks fit in num_ctx itself, but only one fits once the
+    # output reservation is taken out.
+    output_tokens = 10
     settings = Settings(
-        llm_num_ctx=90,
-        llm_max_output_tokens=10,
+        llm_num_ctx=two_chunks - 1 + output_tokens,
+        llm_max_output_tokens=output_tokens,
         llm_system_prompt_reserve=0,
         chunk_input_max_tokens=2,
         chunk_split_threshold=1,
@@ -130,11 +138,12 @@ def test_prompt_budget_reserves_output_tokens() -> None:
     )
     prompter = Prompter(settings, Counter())
 
-    prompter.build("질문", [chunk(), dataclasses.replace(chunk(), chunk_id=11)])
+    prompter.build("질문", [first, second])
 
-    assert prompter.prompt_budget == 80
+    assert settings.llm_num_ctx >= two_chunks
+    assert prompter.prompt_budget == two_chunks - 1
     assert [item.chunk_id for item in prompter.last_packed] == [10]
-    assert prompter.last_prompt_token_count == 75
+    assert prompter.last_prompt_token_count == one_chunk
 
 
 def test_refusal_sentinel_is_detected() -> None:
@@ -142,3 +151,36 @@ def test_refusal_sentinel_is_detected() -> None:
     assert is_refusal("NO_ANSWER")
     assert is_refusal(" NO_ANSWER\n")
     assert not is_refusal("30일 전에 예고해야 한다 [[1]]")
+
+
+def test_system_prompt_uses_numeric_label_examples_and_advice_policy() -> None:
+    prompt = Prompter.system_prompt
+    assert "[[N]]" not in prompt
+    assert "[[1]], [[2]]" in prompt
+    assert "법률 자문" in prompt
+    assert prompt.count(REFUSAL_TOKEN) == 2
+    # General statute questions must stay answerable.
+    assert "일반적인 질문에는 답하라" in prompt
+    # Review decision Q9: keep answers to the rules the question needs.
+    assert "관련 없는 조문을 추가로 인용하지 말라" in prompt
+
+
+@pytest.mark.parametrize(
+    "answer",
+    ["[[1]]", " [[1]] ", "([[1]])", "[[1]].", "[[1]]\n[[1]]", "[근로기준법 제26조]", "- [[1]]"],
+)
+def test_answer_made_only_of_citation_markers_fails_grounding(answer: str) -> None:
+    report = CitationVerifier().verify(answer, [chunk()], date(2026, 2, 1))
+
+    assert report.chunk_in_set is True
+    assert report.citations_resolved
+    assert report.has_content is False
+    assert report.grounding_ok is False
+
+
+@pytest.mark.parametrize("answer", ["네. [[1]]", "30일 [[1]]", "예고해야 한다([[1]])"])
+def test_short_answer_with_text_keeps_grounding(answer: str) -> None:
+    report = CitationVerifier().verify(answer, [chunk()], date(2026, 2, 1))
+
+    assert report.has_content is True
+    assert report.grounding_ok is True

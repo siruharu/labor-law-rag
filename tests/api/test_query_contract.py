@@ -158,9 +158,9 @@ def test_query_response_contract(query_client: TestClient, connection: Connectio
         }
     ]
     audits = connection.scalar(
-        select(func.count()).select_from(AnswerAudit).where(
-            AnswerAudit.request_id == body["request_id"]
-        )
+        select(func.count())
+        .select_from(AnswerAudit)
+        .where(AnswerAudit.request_id == body["request_id"])
     )
     assert audits == 1
 
@@ -228,3 +228,74 @@ def test_query_provider_defaults_to_settings(
     assert response.status_code == expected_status
     if expected_status == 403:
         assert response.json()["detail"] == {"state": "provider_not_allowed"}
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(("payload", "expected_k"), [({}, 10), ({"k": 5}, 5), ({"k": 50}, 50)])
+def test_query_k_defaults_to_ten_and_explicit_k_is_kept(
+    query_client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    payload: dict[str, int],
+    expected_k: int,
+) -> None:
+    seen: list[int] = []
+
+    class RecordingRetriever(FakeRetriever):
+        def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+            seen.append(k)
+            return super().search(vector, as_of, k)
+
+    monkeypatch.setattr(routes, "Retriever", RecordingRetriever)
+
+    response = query_client.post("/query", json={"q": "질문", **payload})
+
+    assert response.status_code == 200
+    assert seen == [expected_k]
+    # Internal diagnostics stay out of the response.
+    assert "generation_attempts" not in response.json()
+    assert "failed_generations" not in response.json()
+
+
+@pytest.mark.db
+def test_legal_advice_request_is_refused_before_any_model_call(
+    query_client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[str] = []
+
+    class CountingEmbedder(FakeEmbedder):
+        def embed(self, texts: list[str]) -> SimpleNamespace:
+            calls.append("embed")
+            return super().embed(texts)
+
+    class CountingRetriever(FakeRetriever):
+        def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+            calls.append("search")
+            return super().search(vector, as_of, k)
+
+    class CountingProvider(FakeProvider):
+        def generate(self, messages: list[dict[str, str]]) -> Reply:
+            calls.append("generate")
+            return super().generate(messages)
+
+    monkeypatch.setattr(routes, "OllamaBgeM3Embedder", CountingEmbedder)
+    monkeypatch.setattr(routes, "Retriever", CountingRetriever)
+    monkeypatch.setattr(routes, "OllamaProvider", CountingProvider)
+
+    refused = query_client.post(
+        "/query", json={"q": "내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요."}
+    )
+
+    assert refused.status_code == 200
+    body = refused.json()
+    assert body["state"] == "no_match"
+    assert body["citations"] == []
+    assert body["retrieved"] == []
+    assert body["grounding_ok"] is False
+    assert "refusal_reason" not in body
+    assert calls == []
+
+    answered = query_client.post("/query", json={"q": "취업규칙에는 어떤 사항을 작성해야 하나요?"})
+
+    assert answered.json()["state"] == "ok"
+    assert calls == ["embed", "search", "generate"]

@@ -20,6 +20,7 @@ from labor_ai.embedding.ollama_bge_m3 import (
 from labor_ai.generate.ollama import OllamaProvider
 from labor_ai.generate.prompt import Prompter, get_llm_token_counter
 from labor_ai.ingest.service import IngestTarget, build_service
+from labor_ai.query.intent import is_legal_advice_request
 from labor_ai.query.service import QueryService, QueryState
 from labor_ai.retrieve.pgvector import ModelVersionMismatchError, Retriever
 
@@ -38,7 +39,7 @@ class IndexBuildRequest(BaseModel):
 class QueryRequest(BaseModel):
     q: str = Field(min_length=1, max_length=2000)
     as_of: date | None = None
-    k: int = Field(default=5, ge=1, le=50)
+    k: int = Field(default=10, ge=1, le=50)
     provider: Literal["ollama", "claude"] | None = None
 
 
@@ -167,9 +168,13 @@ def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
     with Session(engine) as session:
         tokenizer = get_token_counter(settings.tokenizer_model, settings.tokenizer_revision)
         model_version = model_version_from_settings(settings, settings.tokenizer_revision)
-        embedder = OllamaBgeM3Embedder(settings, tokenizer, model_version=model_version)
+        embedder = OllamaBgeM3Embedder(
+            settings,
+            tokenizer,
+            model_version=model_version,
+            keep_alive=settings.query_embedding_keep_alive,
+        )
         try:
-            vector = embedder.embed([payload.q]).vectors[0]
             qwen_counter = get_llm_token_counter(
                 settings.llm_tokenizer_model,
                 settings.llm_tokenizer_revision,
@@ -181,7 +186,12 @@ def query(payload: QueryRequest, request: Request) -> dict[str, Any]:
                 Prompter(settings, qwen_counter),
                 OllamaProvider(settings),
             )
-            result = service.run(payload.q, as_of, vector, payload.k)
+            if is_legal_advice_request(payload.q):
+                # Decided before any model call: no embedding, no retrieval, no generation.
+                result = service.refuse_legal_advice(payload.q, as_of, payload.k)
+            else:
+                vector = embedder.embed([payload.q]).vectors[0]
+                result = service.run(payload.q, as_of, vector, payload.k)
         except EmbeddingNetworkError as error:
             raise HTTPException(
                 status_code=503,

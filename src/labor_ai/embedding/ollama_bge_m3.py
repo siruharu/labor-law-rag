@@ -43,12 +43,15 @@ class OllamaBgeM3Embedder:
         client: httpx.Client | None = None,
         gpu_lock: Lock | None = None,
         model_version: str = "bge-m3",
+        keep_alive: int | None = None,
     ) -> None:
         self.settings = settings
         self.tokenizer = tokenizer
         self.client = client or httpx.Client(timeout=settings.embedding_timeout_seconds)
         self.gpu_lock = gpu_lock or GPU_LOCK
         self.model_version = model_version
+        # Seconds Ollama keeps bge-m3 loaded after the call; None leaves Ollama's default.
+        self.keep_alive = keep_alive
 
     def embed(self, texts: list[str]) -> EmbeddingBatch:
         counts = [self.tokenizer.count(text) for text in texts]
@@ -57,7 +60,7 @@ class OllamaBgeM3Embedder:
         content_limit = self.settings.embedding_call_max_tokens - 2
         if any(count > content_limit for count in counts):
             raise EmbeddingTokenLimitError("embedding input exceeds embedding_call_max_tokens")
-        payload = {
+        payload: dict[str, object] = {
             "model": self.settings.ollama_model,
             "input": texts,
             "truncate": False,
@@ -66,6 +69,8 @@ class OllamaBgeM3Embedder:
                 "num_batch": self.settings.embedding_call_max_tokens,
             },
         }
+        if self.keep_alive is not None:
+            payload["keep_alive"] = self.keep_alive
         try:
             with self.gpu_lock:
                 response = self.client.post(
@@ -120,4 +125,3 @@ def resolve_ollama_digest(settings: Settings) -> str:
     except (httpx.HTTPError, ValueError, AttributeError):
         pass
     return settings.ollama_model_digest
-

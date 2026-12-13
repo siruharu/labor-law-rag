@@ -65,3 +65,21 @@
 - **S2 구현 노트 정합성**: `05_phase5.md` 를 `completed` 로 바꾸고 이 문서로 연결하는 "후속 보강" 절을 추가했다.
 
 검증: `make check` — ruff·mypy(27 files) 통과, **pytest 71 passed** (integration 2개 실제 Ollama 실행). 빈 DB(새 DB + `alembic upgrade head`) 71 passed.
+
+## 테스트 수치와 변경 집합 (Phase 6 Codex 리뷰 S2 반영, 2026-12-12)
+
+이 문서와 다른 구현 노트의 pytest 수치는 서로 다른 시점의 것이다. 재현 명령은 모두 `make check` (= `uv run pytest` 포함), PostgreSQL 컨테이너와 Ollama 가 떠 있는 상태다. Ollama 가 없으면 integration 2개가 skip 된다.
+
+| 수치 | 변경 집합 | 내용 |
+|---|---|---|
+| 48 passed | 커밋 `bf6bfff` | Codex 의 Phase 5 구현 |
+| 66 passed | `bf6bfff` + 이월 항목 작업 트리 (Codex 리뷰 **전**) | + 이월 테스트 18개. "실행한 검증" 절의 수치 |
+| 71 passed | 커밋 `4d615ea` | + provider 기본값 테스트 5개. "Codex 리뷰 후 수정" 절의 수치 |
+| 95 passed | `4d615ea` + Phase 6 작업 트리 | + `tests/eval/test_run.py` 24개. `07_phase6.md` 의 수치 |
+| 107 passed | `4d615ea` + Phase 6 작업 트리 + 라벨뿐인 답변 차단 | + 회귀 테스트 12개. `07_phase6.md` '라벨뿐인 답변 차단' 절 |
+| 119 passed | 위 + 재리뷰 결정 D1~D4 | + 테스트 12개. `07_phase6.md` 'D1~D4 구현' 절 |
+| 135 passed | 위 + 추가 재리뷰 Q1~Q4 | + 테스트 16개. `07_phase6.md` 'Q1~Q4 구현' 절 |
+| 139 passed | 위 + 추가 재리뷰 Q5~Q7 | + 테스트 4개. `07_phase6.md` 'Q5~Q7 구현' 절 |
+| 162 passed | 위 + 추가 재리뷰 Q8~Q10 | + 테스트 23개. `07_phase6.md` 마지막 절 |
+
+Codex 가 재실행해서 얻은 66 passed 는 위 표의 어느 변경 집합과도 맞지 않는다 (`4d615ea` 이후 작업 트리는 71 또는 95 여야 한다). Codex 실행 환경에서 수집된 테스트 목록(`pytest --collect-only -q | tail -1`)을 확인해 달라 — Claude 환경에서는 재현하지 못했다.

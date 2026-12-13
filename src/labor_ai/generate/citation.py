@@ -20,11 +20,16 @@ class CitationReport:
     version_asof_ok: bool
     text_matches: bool | None
     citations_resolved: list[dict[str, object]]
+    # False when nothing is left once the citation markers are taken out of the answer.
+    has_content: bool = True
 
     @property
     def grounding_ok(self) -> bool:
-        return self.chunk_in_set and self.version_asof_ok and (
-            self.text_matches is None or self.text_matches
+        return (
+            self.has_content
+            and self.chunk_in_set
+            and self.version_asof_ok
+            and (self.text_matches is None or self.text_matches)
         )
 
 
@@ -47,9 +52,19 @@ class CitationExtractor:
         )
         return citations
 
+    def has_content(self, answer: str) -> bool:
+        """Return True when the answer says something besides its citation markers.
+
+        A reply such as "[[1]]" points at a real chunk but answers nothing, so a valid
+        citation must not stand in for the answer itself.
+        """
+        body = self.natural_pattern.sub("", self.label_pattern.sub("", answer))
+        return any(character.isalnum() for character in body)
+
 
 class CitationVerifier:
-    version = "v1"
+    # v2: an answer made only of citation markers no longer passes grounding.
+    version = "v2"
 
     def __init__(self, extractor: CitationExtractor | None = None) -> None:
         self.extractor = extractor or CitationExtractor()
@@ -109,4 +124,10 @@ class CitationVerifier:
             if chunk_id not in seen_chunk_ids:
                 seen_chunk_ids.add(chunk_id)
                 unique.append(item)
-        return CitationReport(chunk_ok, version_ok, text_ok, unique)
+        return CitationReport(
+            chunk_ok,
+            version_ok,
+            text_ok,
+            unique,
+            has_content=self.extractor.has_content(answer),
+        )

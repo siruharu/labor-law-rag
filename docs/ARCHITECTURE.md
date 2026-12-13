@@ -236,9 +236,11 @@ pending → running → done
 | citation_verifier_version | text | 검증 로직 변경 추적 |
 | retrieval_params | jsonb | `{k, distance_threshold, filters}` (MF-07 명시) |
 | retrieved_refs | jsonb | `[{chunk_id, version_id, article_no, distance, source_url}, ...]` — 당시 결과 snapshot (MF-06) |
-| citations_resolved | jsonb | 응답에 포함된 최종 citation 배열 |
+| citations_resolved | jsonb | 검증기가 해석한 citation 배열. `grounding_failed`의 외부 응답 citations는 빈 배열이지만 audit 진단값은 보존 |
 | answer | text | |
 | grounding_ok | boolean | |
+| generation_attempts | integer | 실제 LLM 호출 횟수: 생성 없음 0, 최초 생성 1, 재생성 포함 2 |
+| failed_generations | jsonb | 검증 실패 생성 원문·시도 번호·검증 결과. 원문 길이 상한과 audit 보존 정책 적용 |
 | external_llm_used | boolean | `true` 면 사용자 opt-in 통과 (NFR-PRI-01) |
 | created_at | timestamptz | |
 
@@ -325,7 +327,11 @@ executor:
 ```
 POST /query {q, as_of?, k?, provider?}
   ↓
-QueryService.answer(q, as_of_kst, k, provider)
+입력 검증 (q, as_of, k, provider)
+  ↓
+법률자문 의도 사전 분류
+  ├ 매칭 → 검색·생성 생략, `state=no_match` 고정 응답 + audit `refusal_reason`
+  └ 비매칭 → QueryService.answer(q, as_of_kst, k, provider)
   ↓
 Embedder.embed(q)   → vec      (MF-03: active_model_version 확인)
   ↓
@@ -354,7 +360,7 @@ Return {answer, citations[], retrieved[], grounding_ok, model_version, provider,
 
 | 상태 | 조건 | HTTP | 응답 |
 |---|---|---|---|
-| `no_match` | `k` 건 모두 similarity < 임계치 | 200 | `answer="제공된 자료에서 확인되지 않습니다."`, `citations=[]` |
+| `no_match` | `k` 건 모두 similarity < 임계치 또는 명시적 개인 법률자문 요청 사전 분류 | 200 | 검색 경로는 `answer="제공된 자료에서 확인되지 않습니다."`, 사전 분류 경로는 자문 거절 고정 문구, `citations=[]` |
 | `out_of_coverage` (2026-12-12 추가) | `as_of` 에 `ready` 인 수집 버전이 하나도 없음 (`no_eligible_versions`) | 200 | `answer="해당 기준일에 시행 중인 수집 법령 버전이 없습니다."` + 수집 범위 안내, `citations=[]`. `no_match` 와 합치지 않는다 — "규정 없음" 으로 오해됨 |
 | `index_model_mismatch` (2026-12-12 추가) | 질의 임베더 model_version ≠ 활성 색인 model_version (FR-EMB-05) | 503 | 명시 사유 (두 model_version) |
 | `grounding_failed` | 재시도 후에도 citation 검증 실패 | 200 | 경고 포함, `grounding_ok=false` |
@@ -401,7 +407,7 @@ class LLMProvider(ABC):
 {
   "q": "입사 6개월 차 연차는 며칠입니까?",
   "as_of": "2026-01-01",   // KST date, 미입력시 오늘(KST)
-  "k": 10,                 // 1..50
+  "k": 10,                 // 1..50, 미입력시 10
   "provider": "ollama"     // optional, 기본 LLM_PROVIDER
 }
 
@@ -556,15 +562,20 @@ CHUNK_INPUT_MAX_TOKENS: int = 512       # 단일 청크의 토큰 상한 (초과
 LLM_NUM_CTX: int = 4096                 # Ollama num_ctx (측정값)
 LLM_MAX_OUTPUT_TOKENS: int = 1024
 LLM_SYSTEM_PROMPT_RESERVE: int = 512
-DEFAULT_TOP_K: int = 5
+DEFAULT_TOP_K: int = 10
+CONTEXT_SEED_CHUNKS: int = 5        # 검색 순위로 먼저 선택하는 청크 수
+CONTEXT_MAX_CHUNKS: int = 8         # 형제 청크 추가 후 프롬프트에 넣는 하드 상한
+QUERY_EMBEDDING_KEEP_ALIVE: int | null = null  # 기본 미설정, VRAM 경합 시 운영 opt-in 0
 
 # 다음 불변식을 Settings 생성 시 assert:
 #   CHUNK_SPLIT_THRESHOLD < CHUNK_INPUT_MAX_TOKENS <= EMBEDDING_CALL_MAX_TOKENS <= EMBEDDING_MAX_TOKENS
-#   DEFAULT_TOP_K * CHUNK_INPUT_MAX_TOKENS + LLM_SYSTEM_PROMPT_RESERVE + LLM_MAX_OUTPUT_TOKENS <= LLM_NUM_CTX
+#   CONTEXT_SEED_CHUNKS * CHUNK_INPUT_MAX_TOKENS + LLM_SYSTEM_PROMPT_RESERVE + LLM_MAX_OUTPUT_TOKENS <= LLM_NUM_CTX
 #   ↑ 이 식은 단위가 섞여 있다 (좌변 첫 항 BGE, 나머지 LLM). 정적 검사로는 참고용이며, 실제 packing 은 요청마다
 #     sum(LLM_tokens(chunk)) + LLM_tokens(system+question) + LLM_MAX_OUTPUT_TOKENS <= LLM_NUM_CTX 로 검사한다.
 #   → 5 * 512 + 512 + 1024 = 4096 ≤ 4096  (경계 포함)
 ```
+
+`CONTEXT_SEED_CHUNKS`와 `CONTEXT_MAX_CHUNKS`는 서로 다른 설정이다. 전자는 검색 순위 기반 초기 선택 수이고, 후자는 같은 조문의 형제 청크를 추가한 뒤의 최종 청크 하드 상한이다. 형제 추가는 실제 LLM tokenizer로 계산한 `num_ctx - system - question - max_output` 예산 안에서만 수행한다. 따라서 `CONTEXT_MAX_CHUNKS=8`은 8개 청크가 항상 들어간다는 보장이 아니다.
 
 **Truncation 정책 (MF-08, 2026-12-12 실측으로 확정)**: Ollama `/api/embed` 는 `truncate` 기본값 true 이고, 실측에서 약 3000 토큰 입력이 **오류 없이 2048 토큰으로 잘렸다** (`docs/evaluation/bge_m3_ollama_2026-12-12.md`). 따라서 세 겹으로 막는다.
 1. **클라이언트 선측정**: 청크 토큰 수를 BGE-M3 tokenizer 로 **특수 토큰 포함** (`add_special_tokens=True`) 계산. `EMBEDDING_CALL_MAX_TOKENS` 초과 시 **호출 전에 에러**.
@@ -587,7 +598,7 @@ DEFAULT_TOP_K: int = 5
 
 ### Ollama 모델 메모리
 - Ollama 는 유휴 상태에서 모델을 **GPU 에서 언로드**할 수 있다 (내부 TTL). MVP 는 이 동작을 명시적으로 제어하지 않고 측정만 한다.
-- 대안 (튜닝시): `OLLAMA_KEEP_ALIVE` 를 짧게 설정해 임베딩 ↔ 생성 전환 시 모델 교체를 유도. VRAM 압박이 실측되면 Phase 4~5 에서 도입.
+- 질의 임베딩의 `QUERY_EMBEDDING_KEEP_ALIVE`는 기본 미설정이다. VRAM 경합 시 운영자가 `0`을 명시해 임베딩 모델을 즉시 언로드할 수 있지만, 질의마다 재적재 비용이 있으므로 측정 없이 기본값으로 강제하지 않는다.
 
 ### 오류 구분
 Ollama 호출 실패 시 **네트워크/타임아웃**, **모델 미로드**, **입력 오류 (토큰 초과·형식)**, **CUDA OOM** 을 응답 코드와 로그에서 분리. `/query` 는 각각 다른 상태(§5.1)로 매핑.

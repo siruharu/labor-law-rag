@@ -49,6 +49,32 @@ def test_embed_request_contract_and_normalization() -> None:
     }
 
 
+def test_keep_alive_is_sent_only_when_configured() -> None:
+    captured: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured.append(json.loads(request.content))
+        return httpx.Response(200, json={"embeddings": [[1.0] + [0.0] * 1023]}, request=request)
+
+    settings = Settings(
+        embedding_call_max_tokens=8,
+        chunk_input_max_tokens=4,
+        chunk_split_threshold=3,
+    )
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+
+    # Index builds construct the embedder without keep_alive: the model stays loaded.
+    OllamaBgeM3Embedder(settings, FixedTokenizer(6), client=client).embed(["text"])
+    # The /query path passes QUERY_EMBEDDING_KEEP_ALIVE when an operator sets it (0 unloads bge-m3).
+    OllamaBgeM3Embedder(settings, FixedTokenizer(6), client=client, keep_alive=0).embed(["text"])
+
+    assert "keep_alive" not in captured[0]
+    assert captured[1]["keep_alive"] == 0
+    # Unset by default: unloading after every query costs a reload each time. Opt in with 0.
+    assert Settings(_env_file=None).query_embedding_keep_alive is None
+    assert Settings(_env_file=None, query_embedding_keep_alive=0).query_embedding_keep_alive == 0
+
+
 def test_embedding_token_limit_fails_before_http_call() -> None:
     called = False
 

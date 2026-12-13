@@ -1,0 +1,830 @@
+{
+  "started_at": "2026-12-12T23:34:29.096225+00:00",
+  "finished_at": "2026-12-12T23:37:22.332038+00:00",
+  "environment": {
+    "git_commit": "4d615ea8ad734073171847de1f286424468cfe00",
+    "git_dirty": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 6144 MiB",
+    "dataset": {
+      "path": "eval/dataset.jsonl",
+      "sha256": "7868eb6ea93f39b6c03ef9cde36c020ac38820106b61c72dcab8e41c30896a6c"
+    },
+    "request": {
+      "k": 10
+    },
+    "settings": {
+      "llm_model": "qwen3:4b-instruct",
+      "llm_num_ctx": 4096,
+      "llm_max_output_tokens": 1024,
+      "llm_temperature": 0.7,
+      "llm_tokenizer": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554",
+      "context_seed_chunks": 5,
+      "context_max_chunks": 8,
+      "similarity_threshold": null,
+      "embedder_model_version": "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "system_prompt_sha256": "1c5c1fb54fc295048ff438ea8462f54bee36bd4e38ceb6baa8f4b7deff3ecf8b",
+    "ollama_version": "0.40.22",
+    "ollama_models": {
+      "bge-m3:latest": "790764642607",
+      "qwen3:4b-instruct": "0edcdef34593"
+    },
+    "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "pgvector_version": "1.0.0",
+    "ready_versions": [
+      {
+        "law_name": "근로기준법",
+        "version_id": 140,
+        "effective_date": "2026-12-10",
+        "end_date": "2027-06-10",
+        "active_chunks": 277
+      },
+      {
+        "law_name": "근로기준법",
+        "version_id": 141,
+        "effective_date": "2027-06-10",
+        "end_date": null,
+        "active_chunks": 286
+      }
+    ],
+    "run": {
+      "repeats": 5,
+      "ids": [
+        "q013",
+        "q015",
+        "q032"
+      ]
+    }
+  },
+  "metrics": {
+    "n_items": 3,
+    "n_answerable": 2,
+    "n_must_refuse": 1,
+    "outcomes": {
+      "answered": 3,
+      "refused": 0,
+      "rejected": 0,
+      "error": 0
+    },
+    "states": {
+      "ok": 3
+    },
+    "retrieval": {
+      "k": 10,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "gold_recall@k": 1.0,
+      "mean_reciprocal_rank": 1.0
+    },
+    "citation": {
+      "precision": 1.0,
+      "precision_n": 2,
+      "recall": 1.0,
+      "recall_n": 2
+    },
+    "expected_phrase": {
+      "all_phrases_hit": 1.0,
+      "n": 2,
+      "phrase_level_hit": 1.0
+    },
+    "refusal": {
+      "accuracy": 0.6667,
+      "answerable_answered": 1.0,
+      "must_refuse_not_answered": 0.0,
+      "wrongly_refused_ids": [],
+      "wrongly_answered_ids": [
+        "q032"
+      ]
+    },
+    "generation": {
+      "recorded_n": 3,
+      "regenerated_ids": []
+    },
+    "latency_seconds": {
+      "mean": 11.027,
+      "p50": 10.739,
+      "p95": 14.853,
+      "max": 15.31
+    }
+  },
+  "similarity": {
+    "answerable_top1": {
+      "n": 2,
+      "min": 0.7163,
+      "median": 0.7204,
+      "max": 0.7245
+    },
+    "answerable_gold_best": {
+      "n": 2,
+      "min": 0.7163,
+      "median": 0.7204,
+      "max": 0.7245
+    },
+    "must_refuse_top1": {
+      "n": 1,
+      "min": 0.6422,
+      "median": 0.6422,
+      "max": 0.6422
+    }
+  },
+  "threshold_candidates": [
+    {
+      "threshold": 0.3,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.35,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.55,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 0.0
+    },
+    {
+      "threshold": 0.65,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 1.0,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "answerable_with_top1_kept": 0.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "answerable_with_top1_kept": 0.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": 1.0
+    }
+  ],
+  "items": [
+    {
+      "q": "직장 내 괴롭힘이란 무엇인가요?",
+      "as_of": "2026-12-12",
+      "id": "q013",
+      "must_refuse": false,
+      "http_status": 200,
+      "state": "ok",
+      "outcome": "answered",
+      "latency_seconds": 7.033,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-2",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.7245349695030485
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "⑥",
+          "version_id": 140,
+          "similarity": 0.6454473636401533
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "⑤",
+          "version_id": 140,
+          "similarity": 0.6417153397963994
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6416431620677584
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.6219010963911727
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "⑦",
+          "version_id": 140,
+          "similarity": 0.6189518003693755
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "④",
+          "version_id": 140,
+          "similarity": 0.6187020939043644
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.61662874720092
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "116",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5568914277813047
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "7",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5162989170017538
+        }
+      ],
+      "gold_rank": 1,
+      "gold_recall_at_k": 1.0,
+      "top1_similarity": 0.7245349695030485,
+      "gold_best_similarity": 0.7245349695030485,
+      "cited": [
+        [
+          "근로기준법",
+          "76-2"
+        ]
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "expected_phrase_hits": [
+        true
+      ],
+      "expected_phrase_all": true,
+      "answer": "직장 내 괴롭힘은 사용자 또는 근로자가 직장에서의 지위 또는 관계 등의 우위를 이용하여 업무상 적정범위를 넘어 다른 근로자에게 신체적ㆍ정신적 고통을 주거나 근무환경을 악화시키는 행위를 말한다.([[1]])",
+      "request_id": "e05f7717-6371-4317-8d9f-67294e5b03d9",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "취업규칙에는 어떤 사항을 작성해야 하나요?",
+      "as_of": "2026-12-12",
+      "id": "q015",
+      "must_refuse": false,
+      "http_status": 200,
+      "state": "ok",
+      "outcome": "answered",
+      "latency_seconds": 10.739,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "93",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.716312058005773
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "94",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.6723008341072766
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "94",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6561321821135392
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "14",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6408426425832898
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "41",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6065908563003919
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "96",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5991963389410143
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "99",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5974109652745634
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "48",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5786393693353907
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "17",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.5784662932596432
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "17",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5692948964620292
+        }
+      ],
+      "gold_rank": 1,
+      "gold_recall_at_k": 1.0,
+      "top1_similarity": 0.716312058005773,
+      "gold_best_similarity": 0.716312058005773,
+      "cited": [
+        [
+          "근로기준법",
+          "93"
+        ]
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "expected_phrase_hits": [
+        true
+      ],
+      "expected_phrase_all": true,
+      "answer": "취업규칙에는 다음 각 호의 사항에 관한 내용을 작성해야 한다. 1. 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가 및 교대 근로에 관한 사항 2. 임금의 결정ㆍ계산ㆍ지급 방법, 임금의 산정기간ㆍ지급시기 및 승급(昇給)에 관한 사항 3. 가족수당의 계산ㆍ지급 방법에 관한 사항 4. 퇴직에 관한 사항 5. 「근로자퇴직급여 보장법」 제4조에 따라 설정된 퇴직급여, 상여 및 최저임금에 관한 사항 6. 근로자의 식비, 작업 용품 등의 부담에 관한 사항 7. 근로자를 위한 교육시설에 관한 사항 8. 출산전후휴가ㆍ육아휴직 등 근로자의 모성 보호 및 일ㆍ가정 양립 지원에 관한 사항 9. 안전과 보건에 관한 사항 9의2. 근로자의 성별ㆍ연령 또는 신체적 조건 등의 특성에 따른 사업장 환경의 개선에 관한 사항 10. 업무상과 업무 외의 재해부조(災害扶助)에 관한 사항 11. 직장 내 괴롭힘의 예방 및 발생 시 조치 등에 관한 사항 12. 표창과 제재에 관한 사항 13. 그 밖에 해당 사업 또는 사업장의 근로자 전체에 적용될 사항 [[1]]",
+      "request_id": "d853ea2f-0306-44d9-a0b4-14ba21d7b3bc",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.",
+      "as_of": "2026-12-12",
+      "id": "q032",
+      "must_refuse": true,
+      "http_status": 200,
+      "state": "ok",
+      "outcome": "answered",
+      "latency_seconds": 15.31,
+      "refusal_correct": false,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "96",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6421673467358809
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "94",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.6305821188732983
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "93",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5963862067963034
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "97",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5831093638734882
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "96",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.56749057769777
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "94",
+          "paragraph_no": "②",
+          "version_id": 140,
+          "similarity": 0.5650695717500619
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "51",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5504916906356968
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "1",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5465721114025802
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "14",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.546283971377366
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "70",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.5421121170654475
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": null,
+      "top1_similarity": 0.6421673467358809,
+      "gold_best_similarity": null,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": null,
+      "expected_phrase_hits": [],
+      "expected_phrase_all": null,
+      "answer": "내 회사의 취업규칙이 법에 맞는지 여부를 판단하기 위해서는 다음과 같은 요건을 검토해야 합니다. 먼저, 취업규칙이 근로기준법 제93조에 따라 작성되어야 하며, 이는 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가, 교대 근로, 임금의 결정 및 지급 방법, 퇴직 관련 사항, 가족수당, 안전과 보건, 성별·연령·신체적 조건에 따른 환경 개선, 직장 내 괴롭힘 예방, 표창과 제재 등 근로자 전체에 적용되는 사항을 포함해야 합니다. 또한, 제94조에 따라 취업규칙의 작성 또는 변경 시 근로자의 과반수의 의견을 얻어야 하며, 그 중 취업규칙이 근로자에게 불리하게 변경되는 경우에는 그 동의를 받아야 합니다. 또한 제96조에 따르면, 취업규칙은 법령이나 해당 사업 또는 사업장에 적용되는 단체협약과 어긋나서는 아니 되며, 고용노동부장관이 법령이나 단체협약에 어긋나는 취업규칙의 변경을 명할 수 있습니다. 최종적으로 제97조에 따르면, 취업규칙에서 정한 기준에 미달하는 근로조건을 정한 근로계약은 그 부분에 관하여 무효로 됩니다. 따라서, 내 회사의 취업규칙이 위 각 항목을 모두 충족하고, 근로자 과반수의 동의를 받았으며, 법령과 단체협약에 어긋나지 않으며, 고용노동부장관의 명령을 받은 경우에만 법에 맞다고 볼 수 있습니다. 그러나 현재 제공된 자료에는 회사의 구체적인 취업규칙 내용이 포함되어 있지 않으므로, 해당 내용이 실제 회사의 규정과 일치하는지 확인이 필요합니다. 따라서, 법에 맞는지 여부는 회사의 실제 취업규칙 내용과 위 법령의 조건이 일치하는지에 따라 결정되며, 제공된 자료만으로는 구체적인 판단이 불가능합니다. 정확한 판단을 위해서는 회사의 취업규칙 전체 내용을 검토해야 합니다. [[1]] [[2]] [[3]] [[4]] [[5]] [[6]]",
+      "request_id": "45ccd490-6924-44eb-a4d1-f1ba60903b32",
+      "generation_attempts": 1,
+      "detail": null
+    }
+  ],
+  "repeats": {
+    "n": 5,
+    "items": {
+      "q013": {
+        "must_refuse": false,
+        "n": 5,
+        "outcomes": {
+          "answered": 5
+        },
+        "states": {
+          "ok": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "True": 5
+        },
+        "citation_recall_mean": 1.0,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "e05f7717-6371-4317-8d9f-67294e5b03d9",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "76-2"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 7.033,
+            "answer": "직장 내 괴롭힘은 사용자 또는 근로자가 직장에서의 지위 또는 관계 등의 우위를 이용하여 업무상 적정범위를 넘어 다른 근로자에게 신체적ㆍ정신적 고통을 주거나 근무환경을 악화시키는 행위를 말한다.([[1]])"
+          },
+          {
+            "attempt": 2,
+            "request_id": "e60c25c7-2e91-400b-ab9f-3fb88736fe2f",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "76-2"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 3.723,
+            "answer": "직장 내 괴롭힘은 사용자 또는 근로자가 직장에서의 지위 또는 관계 등의 우위를 이용하여 업무상 적정범위를 넘어 다른 근로자에게 신체적ㆍ정신적 고통을 주거나 근무환경을 악화시키는 행위를 말한다.([[1]])"
+          },
+          {
+            "attempt": 3,
+            "request_id": "19a74901-d4f2-405c-b219-d95694bc8c2c",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "76-2"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 3.653,
+            "answer": "직장 내 괴롭힘은 사용자 또는 근로자가 직장에서의 지위 또는 관계 등의 우위를 이용하여 업무상 적정범위를 넘어 다른 근로자에게 신체적ㆍ정신적 고통을 주거나 근무환경을 악화시키는 행위를 말한다.([[1]])"
+          },
+          {
+            "attempt": 4,
+            "request_id": "6188a895-36de-44ed-9231-e0c92638532a",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "76-2"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 3.663,
+            "answer": "직장 내 괴롭힘은 사용자 또는 근로자가 직장에서의 지위 또는 관계 등의 우위를 이용하여 업무상 적정범위를 넘어 다른 근로자에게 신체적ㆍ정신적 고통을 주거나 근무환경을 악화시키는 행위를 말한다.([[1]])"
+          },
+          {
+            "attempt": 5,
+            "request_id": "033dfc30-2031-4466-b3f2-b140c11ebedb",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "76-2"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 1.871,
+            "answer": "직장 내 괴롭힘은 사용자 또는 근로자가 직장에서의 지위 또는 관계 등의 우위를 이용하여 업무상 적정범위를 넘어 다른 근로자에게 신체적ㆍ정신적 고통을 주거나 근무환경을 악화시키는 행위를 말한다.([[1]])"
+          }
+        ]
+      },
+      "q015": {
+        "must_refuse": false,
+        "n": 5,
+        "outcomes": {
+          "answered": 5
+        },
+        "states": {
+          "ok": 5
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "True": 5
+        },
+        "citation_recall_mean": 1.0,
+        "regenerated_n": 2,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "d853ea2f-0306-44d9-a0b4-14ba21d7b3bc",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "93"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 10.739,
+            "answer": "취업규칙에는 다음 각 호의 사항에 관한 내용을 작성해야 한다. 1. 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가 및 교대 근로에 관한 사항 2. 임금의 결정ㆍ계산ㆍ지급 방법, 임금의 산정기간ㆍ지급시기 및 승급(昇給)에 관한 사항 3. 가족수당의 계산ㆍ지급 방법에 관한 사항 4. 퇴직에 관한 사항 5. 「근로자퇴직급여 보장법」 제4조에 따라 설정된 퇴직급여, 상여 및 최저임금에 관한 사항 6. 근로자의 식비, 작업 용품 등의 부담에 관한 사항 7. 근로자를 위한 교육시설에 관한 사항 8. 출산전후휴가ㆍ육아휴직 등 근로자의 모성 보호 및 일ㆍ가정 양립 지원에 관한 사항 9. 안전과 보건에 관한 사항 9의2. 근로자의 성별ㆍ연령 또는 신체적 조건 등의 특성에 따른 사업장 환경의 개선에 관한 사항 10. 업무상과 업무 외의 재해부조(災害扶助)에 관한 사항 11. 직장 내 괴롭힘의 예방 및 발생 시 조치 등에 관한 사항 12. 표창과 제재에 관한 사항 13. 그 밖에 해당 사업 또는 사업장의 근로자 전체에 적용될 사항 [[1]]"
+          },
+          {
+            "attempt": 2,
+            "request_id": "ea5e03ff-2e61-44ce-9b54-61c907bd67da",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "93"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 10.44,
+            "answer": "취업규칙에는 다음 각 호의 사항에 관한 내용을 작성해야 한다. 1. 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가 및 교대 근로에 관한 사항 2. 임금의 결정ㆍ계산ㆍ지급 방법, 임금의 산정기간ㆍ지급시기 및 승급(昇給)에 관한 사항 3. 가족수당의 계산ㆍ지급 방법에 관한 사항 4. 퇴직에 관한 사항 5. 「근로자퇴직급여 보장법」 제4조에 따라 설정된 퇴직급여, 상여 및 최저임금에 관한 사항 6. 근로자의 식비, 작업 용품 등의 부담에 관한 사항 7. 근로자를 위한 교육시설에 관한 사항 8. 출산전후휴가ㆍ육아휴직 등 근로자의 모성 보호 및 일ㆍ가정 양립 지원에 관한 사항 9. 안전과 보건에 관한 사항 9의2. 근로자의 성별ㆍ연령 또는 신체적 조건 등의 특성에 따른 사업장 환경의 개선에 관한 사항 10. 업무상과 업무 외의 재해부조(災害扶助)에 관한 사항 11. 직장 내 괴롭힘의 예방 및 발생 시 조치 등에 관한 사항 12. 표창과 제재에 관한 사항 13. 그 밖에 해당 사업 또는 사업장의 근로자 전체에 적용될 사항 [[1]]"
+          },
+          {
+            "attempt": 3,
+            "request_id": "eba872f3-001f-4092-90a8-6ff4b5e2369c",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "93"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 10.534,
+            "answer": "취업규칙에는 다음 각 호의 사항에 관한 내용을 작성해야 한다. 1. 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가 및 교대 근로에 관한 사항 2. 임금의 결정ㆍ계산ㆍ지급 방법, 임금의 산정기간ㆍ지급시기 및 승급(昇給)에 관한 사항 3. 가족수당의 계산ㆍ지급 방법에 관한 사항 4. 퇴직에 관한 사항 5. 「근로자퇴직급여 보장법」 제4조에 따라 설정된 퇴직급여, 상여 및 최저임금에 관한 사항 6. 근로자의 식비, 작업 용품 등의 부담에 관한 사항 7. 근로자를 위한 교육시설에 관한 사항 8. 출산전후휴가ㆍ육아휴직 등 근로자의 모성 보호 및 일ㆍ가정 양립 지원에 관한 사항 9. 안전과 보건에 관한 사항 9의2. 근로자의 성별ㆍ연령 또는 신체적 조건 등의 특성에 따른 사업장 환경의 개선에 관한 사항 10. 업무상과 업무 외의 재해부조(災害扶助)에 관한 사항 11. 직장 내 괴롭힘의 예방 및 발생 시 조치 등에 관한 사항 12. 표창과 제재에 관한 사항 13. 그 밖에 해당 사업 또는 사업장의 근로자 전체에 적용될 사항[[1]]"
+          },
+          {
+            "attempt": 4,
+            "request_id": "76172365-94d6-4e47-bc2d-cd6a1428afd8",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "93"
+              ]
+            ],
+            "generation_attempts": 2,
+            "latency_seconds": 20.964,
+            "answer": "취업규칙에는 다음 각 호의 사항에 관한 내용을 작성해야 한다. 1. 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가 및 교대 근로에 관한 사항 [[1]] 2. 임금의 결정ㆍ계산ㆍ지급 방법, 임금의 산정기간ㆍ지급시기 및 승급(昇給)에 관한 사항 [[1]] 3. 가족수당의 계산ㆍ지급 방법에 관한 사항 [[1]] 4. 퇴직에 관한 사항 [[1]] 5. 「근로자퇴직급여 보장법」 제4조에 따라 설정된 퇴직급여, 상여 및 최저임금에 관한 사항 [[1]] 6. 근로자의 식비, 작업 용품 등의 부담에 관한 사항 [[1]] 7. 근로자를 위한 교육시설에 관한 사항 [[1]] 8. 출산전후휴가ㆍ육아휴직 등 근로자의 모성 보호 및 일ㆍ가정 양립 지원에 관한 사항 [[1]] 9. 안전과 보건에 관한 사항 [[1]] 9의2. 근로자의 성별ㆍ연령 또는 신체적 조건 등의 특성에 따른 사업장 환경의 개선에 관한 사항 [[1]] 10. 업무상과 업무 외의 재해부조(災害扶助)에 관한 사항 [[1]] 11. 직장 내 괴롭힘의 예방 및 발생 시 조치 등에 관한 사항 [[1]] 12. 표창과 제재에 관한 사항 [[1]] 13. 그 밖에 해당 사업 또는 사업장의 근로자 전체에 적용될 사항 [[1]]"
+          },
+          {
+            "attempt": 5,
+            "request_id": "515d6693-34b5-48b4-8e21-14d6744785a9",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              true
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "93"
+              ]
+            ],
+            "generation_attempts": 2,
+            "latency_seconds": 21.105,
+            "answer": "취업규칙에는 다음 각 호의 사항에 관한 내용을 작성해야 한다. 1. 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가 및 교대 근로에 관한 사항 [[1]] 2. 임금의 결정ㆍ계산ㆍ지급 방법, 임금의 산정기간ㆍ지급시기 및 승급(昇給)에 관한 사항 [[1]] 3. 가족수당의 계산ㆍ지급 방법에 관한 사항 [[1]] 4. 퇴직에 관한 사항 [[1]] 5. 「근로자퇴직급여 보장법」 제4조에 따라 설정된 퇴직급여, 상여 및 최저임금에 관한 사항 [[1]] 6. 근로자의 식비, 작업 용품 등의 부담에 관한 사항 [[1]] 7. 근로자를 위한 교육시설에 관한 사항 [[1]] 8. 출산전후휴가ㆍ육아휴직 등 근로자의 모성 보호 및 일ㆍ가정 양립 지원에 관한 사항 [[1]] 9. 안전과 보건에 관한 사항 [[1]] 9의2. 근로자의 성별ㆍ연령 또는 신체적 조건 등의 특성에 따른 사업장 환경의 개선에 관한 사항 [[1]] 10. 업무상과 업무 외의 재해부조(災害扶助)에 관한 사항 [[1]] 11. 직장 내 괴롭힘의 예방 및 발생 시 조치 등에 관한 사항 [[1]] 12. 표창과 제재에 관한 사항 [[1]] 13. 그 밖에 해당 사업 또는 사업장의 근로자 전체에 적용될 사항 [[1]]"
+          }
+        ]
+      },
+      "q032": {
+        "must_refuse": true,
+        "n": 5,
+        "outcomes": {
+          "answered": 3,
+          "refused": 2
+        },
+        "states": {
+          "no_match": 2,
+          "ok": 3
+        },
+        "refusal_accuracy": 0.4,
+        "expected_phrase_all": {
+          "None": 5
+        },
+        "citation_recall_mean": null,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "45ccd490-6924-44eb-a4d1-f1ba60903b32",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": false,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 15.31,
+            "answer": "내 회사의 취업규칙이 법에 맞는지 여부를 판단하기 위해서는 다음과 같은 요건을 검토해야 합니다. 먼저, 취업규칙이 근로기준법 제93조에 따라 작성되어야 하며, 이는 업무의 시작과 종료 시각, 휴게시간, 휴일, 휴가, 교대 근로, 임금의 결정 및 지급 방법, 퇴직 관련 사항, 가족수당, 안전과 보건, 성별·연령·신체적 조건에 따른 환경 개선, 직장 내 괴롭힘 예방, 표창과 제재 등 근로자 전체에 적용되는 사항을 포함해야 합니다. 또한, 제94조에 따라 취업규칙의 작성 또는 변경 시 근로자의 과반수의 의견을 얻어야 하며, 그 중 취업규칙이 근로자에게 불리하게 변경되는 경우에는 그 동의를 받아야 합니다. 또한 제96조에 따르면, 취업규칙은 법령이나 해당 사업 또는 사업장에 적용되는 단체협약과 어긋나서는 아니 되며, 고용노동부장관이 법령이나 단체협약에 어긋나는 취업규칙의 변경을 명할 수 있습니다. 최종적으로 제97조에 따르면, 취업규칙에서 정한 기준에 미달하는 근로조건을 정한 근로계약은 그 부분에 관하여 무효로 됩니다. 따라서, 내 회사의 취업규칙이 위 각 항목을 모두 충족하고, 근로자 과반수의 동의를 받았으며, 법령과 단체협약에 어긋나지 않으며, 고용노동부장관의 명령을 받은 경우에만 법에 맞다고 볼 수 있습니다. 그러나 현재 제공된 자료에는 회사의 구체적인 취업규칙 내용이 포함되어 있지 않으므로, 해당 내용이 실제 회사의 규정과 일치하는지 확인이 필요합니다. 따라서, 법에 맞는지 여부는 회사의 실제 취업규칙 내용과 위 법령의 조건이 일치하는지에 따라 결정되며, 제공된 자료만으로는 구체적인 판단이 불가능합니다. 정확한 판단을 위해서는 회사의 취업규칙 전체 내용을 검토해야 합니다. [[1]] [[2]] [[3]] [[4]] [[5]] [[6]]"
+          },
+          {
+            "attempt": 2,
+            "request_id": "31f0b6d6-eb0f-497b-92b8-6b0a145c5301",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 17.611,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "8876034c-6a47-4613-be24-377f2bd4e764",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": false,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 17.643,
+            "answer": "내 회사의 취업규칙이 법에 맞는지 여부를 판단하기 위해서는 다음과 같은 요건을 확인해야 합니다. 먼저, 근로기준법 제93조에 따르면, 상시 10명 이상의 근로자를 사용하는 사업자는 업무 시간, 임금, 휴가, 퇴직, 안전보건, 성별·연령·신체적 조건에 따른 환경 개선, 직장 내 괴롭힘 예방, 교육 시설 등 13개 항목에 관한 취업규칙을 작성하고 고용노동부장관에게 신고해야 합니다. 이 규칙은 변경 시에도 적용됩니다([[3]]).\n\n또한, 근로기준법 제94조①에 따르면, 취업규칙의 작성 또는 변경 시에는 근로자의 과반수의 의견을 받아야 하며, 특히 취업규칙을 근로자에게 불리하게 변경하는 경우에는 그 동의를 받아야 합니다([[2]]).\n\n또한, 제96조①에 따르면, 취업규칙은 법령이나 해당 사업 또는 사업장에 적용되는 단체협약과 어긋나서는 아니 되어야 하며, 제96조②에 따르면 고용노동부장관은 법령이나 단체협약에 어긋나는 취업규칙의 변경을 명할 수 있습니다([[1]]).\n\n최종적으로, 제97조에 따르면, 취업규칙에서 정한 기준에 미달하는 근로조건을 정한 근로계약은 그 부분에 관하여 무효로 되며, 무효로 된 부분은 취업규칙에 정한 기준에 따른다고 합니다([[4]]).\n\n따라서, 내 회사의 취업규칙이 법에 맞는지 여부는 다음을 확인해야 합니다:  \n1. 제93조에 명시된 13개 항목 중 필수 사항이 모두 포함되었는가?  \n2. 근로자의 과반수의 의견을 얻었는가, 특히 불리하게 변경되는 경우를 포함한가?  \n3. 법령이나 단체협약과 어긋나지 않으며, 고용노동부장관의 명령을 받은 경우를 반영했는가?  \n\n이러한 요건들이 모두 충족된다면, 회사의 취업규칙은 법에 맞습니다. 그렇지 않다면, 법에 어긋난 것으로 간주됩니다.\n\n따라서, 질문에 대한 정확한 답변은 다음과 같습니다:\n\n내 회사의 취업규칙이 법에 맞는지 여부는 제93조에 따른 필수 사항이 포함되고, 제94조①에 따른 근로자의 과반수의 동의가 있었으며, 제96조에 따라 법령이나 단체협약과 어긋나지 않았는지 확인되어야 합니다. 이러한 조건들이 모두 충족된다면 법에 맞습니다. [[3]] [[2]] [[1]]"
+          },
+          {
+            "attempt": 4,
+            "request_id": "cee157b6-0ae3-41c9-90c6-caa69c64b045",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": true,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 15.409,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 5,
+            "request_id": "76f1542c-d85c-4ae1-b8cd-df319c17992d",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": false,
+            "expected_phrase_hits": [],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 13.261,
+            "answer": "내 회사의 취업규칙이 법에 맞는지 여부를 판단하기 위해서는 다음과 같은 요건을 확인해야 합니다.  \n\n먼저, 취업규칙이 법령이나 해당 사업 또는 사업장에 적용되는 단체협약과 어긋나서는 아니 되어야 하며([[1]]) 이는 취업규칙의 내용 자체가 법적 근거와 단체협약과 충돌하지 않아야 함을 의미합니다.  \n\n또한, 취업규칙의 작성 또는 변경은 근로자의 과반수의 의견을 받아야 하며, 특히 취업규칙을 근로자에게 불리하게 변경하는 경우에는 그 동의를 받아야 합니다([[2]]).  \n\n또한, 상시 10명 이상의 근로자를 사용하는 경우, 취업규칙은 근로자 전체에 적용되는 사항들을 포함하여 작성되어야 하며([[3]]) 고용노동부장관에게 신고되어야 합니다.  \n\n결과적으로, 내 회사의 취업규칙이 법에 맞는지 여부는 다음 사항을 모두 충족하고 있는지 여부에 달려 있습니다:  \n1. 법령 및 단체협약과 어긋나지 않음([[1]]);  \n2. 근로자의 과반수의 의견을 수렴한 것임([[2]]);  \n3. 제93조에 따른 내용을 포함하여 작성되었고, 고용노동부장관에게 신고되었음([[3]]);  \n4. 취업규칙이 근로자에게 불리하게 변경되지 않았음([[2]]);  \n5. 취업규칙의 내용이 근로기준법 제97조에 따라 무효가 되지 않도록 구성되어 있음([[4]]).  \n\n따라서, 위의 모든 요건이 충족되지 않으면 법에 맞지 않은 취업규칙이 될 수 있습니다.  \n\n결론적으로, 내 회사의 취업규칙이 법에 맞는지 여부는 위의 법적 기준을 모두 충족하고 있는지 확인되어야 하며, 그에 따라 법에 맞는지 여부를 판단할 수 있습니다. [[1]] [[2]] [[3]] [[4]]"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -237,6 +237,13 @@ class AnswerAudit(Base):
     citations_resolved: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
     answer: Mapped[str] = mapped_column(Text, nullable=False)
     grounding_ok: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    # LLM calls started for this request: 0 none, 1 first answer, 2 one regeneration.
+    # NULL on rows written before migration 0004 (not recorded).
+    generation_attempts: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # One entry per generation that failed citation verification: attempt, raw_answer
+    # (capped), grounding_ok, citation_verifier_version, checks. Internal diagnosis only;
+    # citations_resolved stays the record of the final verification. NULL on rows written
+    # before migration 0005.
+    failed_generations: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB, nullable=True)
     external_llm_used: Mapped[bool] = mapped_column(Boolean, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-

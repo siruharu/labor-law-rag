@@ -68,9 +68,7 @@ class ContextPacker:
         system_tokens: int | None = None,
     ) -> list[RetrievedChunk]:
         system_budget = (
-            self.settings.llm_system_prompt_reserve
-            if system_tokens is None
-            else system_tokens
+            self.settings.llm_system_prompt_reserve if system_tokens is None else system_tokens
         )
         budget = (
             self.settings.llm_num_ctx
@@ -78,19 +76,55 @@ class ContextPacker:
             - self.settings.llm_max_output_tokens
             - question_tokens
         )
+        costs: dict[int, int] = {}
+        ranked: list[RetrievedChunk] = []
+        for result in results:
+            if result.chunk_id not in costs:
+                costs[result.chunk_id] = self.token_counter.count(self.formatter(result))
+                ranked.append(result)
+
+        # context_seed_chunks picks by rank; context_max_chunks caps the final context.
+        seed_limit = min(self.settings.context_seed_chunks, self.settings.context_max_chunks)
         packed: list[RetrievedChunk] = []
         used = 0
-        seen: set[int] = set()
-        for result in results:
-            token_count = self.token_counter.count(self.formatter(result))
-            if result.chunk_id in seen or used + token_count > budget:
+        for result in ranked:
+            if len(packed) >= seed_limit:
+                break
+            if used + costs[result.chunk_id] > budget:
                 continue
             packed.append(result)
-            seen.add(result.chunk_id)
-            used += token_count
+            used += costs[result.chunk_id]
+
+        # Keep the paragraphs of one article together. The chunk that answers the question
+        # can rank just below the cut while a sibling paragraph of the same article made it
+        # in (e.g. the paragraph with the penalty vs. the one on prosecution). Siblings found
+        # in the retrieved set are added after the ranked picks, up to context_max_chunks
+        # and the token budget. Nothing is evicted for them: swapping a higher-ranked chunk
+        # out for a lower-ranked sibling was measured to drop the gold article of another
+        # question (docs/evaluation/mvp_baseline_2026-12-12.md section 4-2).
+        rank = {item.chunk_id: index for index, item in enumerate(ranked)}
+        articles = {self._article(item) for item in packed}
+        for candidate in ranked:
             if len(packed) >= self.settings.context_max_chunks:
                 break
-        return packed
+            cost = costs[candidate.chunk_id]
+            if (
+                candidate in packed
+                or self._article(candidate) not in articles
+                or used + cost > budget
+            ):
+                continue
+            packed.append(candidate)
+            used += cost
+
+        # Rank order is kept: the ranked picks first, then the added siblings. Regrouping the
+        # paragraphs by article made the model refuse an answerable question more often
+        # (docs/evaluation/mvp_baseline_2026-12-12.md section 4-2).
+        return sorted(packed, key=lambda item: rank[item.chunk_id])
+
+    @staticmethod
+    def _article(chunk: RetrievedChunk) -> tuple[int, str]:
+        return (chunk.version_id, chunk.article_no)
 
 
 class Retriever:

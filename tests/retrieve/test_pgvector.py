@@ -1,3 +1,4 @@
+import dataclasses
 from datetime import UTC, date, datetime
 
 import pytest
@@ -117,6 +118,132 @@ def _chunk(version_id: int, article_no: str, tokens: int) -> RetrievedChunk:
     )
 
 
+def _paragraph(chunk_id: int, article_no: str, paragraph_no: str | None) -> RetrievedChunk:
+    return dataclasses.replace(
+        _chunk(1, article_no, 1), chunk_id=chunk_id, paragraph_no=paragraph_no
+    )
+
+
+def _packer_settings(seed: int = 5, max_chunks: int = 8, num_ctx: int = 400) -> Settings:
+    return Settings(
+        llm_num_ctx=num_ctx,
+        llm_system_prompt_reserve=2,
+        llm_max_output_tokens=4,
+        chunk_input_max_tokens=2,
+        chunk_split_threshold=1,
+        context_seed_chunks=seed,
+        context_max_chunks=max_chunks,
+    )
+
+
+Q022_RANKED = [
+    ("33", "①"),
+    ("37", "①"),
+    ("43-2", "①"),
+    ("36", None),
+    ("107", "②"),
+    ("107", "①"),
+    ("33", "⑦"),
+    ("43", "②"),
+    ("33", "⑧"),
+    ("43", "①"),
+]
+
+
+def _q022() -> list[RetrievedChunk]:
+    # Golden-set q022: the retrieval order measured for the unpaid-wage penalty question.
+    # Article 107 paragraph 2 ranks 5th and paragraph 1 (the penalty itself) 6th, so a plain
+    # top-5 cut drops the paragraph that answers the question.
+    return [
+        _paragraph(index, article, paragraph)
+        for index, (article, paragraph) in enumerate(Q022_RANKED, start=1)
+    ]
+
+
+def test_context_packer_keeps_sibling_paragraph_ranked_below_the_cut() -> None:
+    packed = ContextPacker(_packer_settings(seed=5, max_chunks=8), LlmCounter()).pack(_q022(), 1, 2)
+
+    # The five ranked picks stay in rank order; siblings of picked articles follow, also in
+    # rank order. Article 43 has no pick above the cut, so its paragraphs are not added.
+    assert [(item.article_no, item.paragraph_no) for item in packed] == [
+        ("33", "①"),
+        ("37", "①"),
+        ("43-2", "①"),
+        ("36", None),
+        ("107", "②"),
+        ("107", "①"),
+        ("33", "⑦"),
+        ("33", "⑧"),
+    ]
+
+
+@pytest.mark.parametrize(("max_chunks", "expected"), [(5, 5), (6, 6), (7, 7), (8, 8), (9, 8)])
+def test_context_max_chunks_is_a_hard_cap(max_chunks: int, expected: int) -> None:
+    packed = ContextPacker(_packer_settings(seed=5, max_chunks=max_chunks), LlmCounter()).pack(
+        _q022(), 1, 2
+    )
+
+    assert len(packed) == expected <= max_chunks
+    # The ranked picks are never displaced, whatever the cap.
+    assert [item.chunk_id for item in packed[:5]] == [1, 2, 3, 4, 5]
+    # With one free slot the sibling that comes in is the best-ranked one: article 107 (1).
+    if max_chunks >= 6:
+        assert (packed[5].article_no, packed[5].paragraph_no) == ("107", "①")
+
+
+def test_context_seed_chunks_limits_ranked_picks() -> None:
+    packed = ContextPacker(_packer_settings(seed=2, max_chunks=8), LlmCounter()).pack(_q022(), 1, 2)
+
+    # Two picks (articles 33 and 37); only article 33 has siblings in the retrieved set.
+    assert [(item.article_no, item.paragraph_no) for item in packed] == [
+        ("33", "①"),
+        ("37", "①"),
+        ("33", "⑦"),
+        ("33", "⑧"),
+    ]
+
+
+def test_settings_reject_seed_above_max_and_oversized_seed_budget() -> None:
+    with pytest.raises(ValueError, match="context_seed_chunks must not exceed"):
+        Settings(context_seed_chunks=6, context_max_chunks=5)
+    # Worst case of the ranked picks must fit: 6 * 512 + 512 + 1024 > 4096.
+    with pytest.raises(ValueError, match="context token budget"):
+        Settings(context_seed_chunks=6, context_max_chunks=8)
+    defaults = Settings()
+    assert (defaults.context_seed_chunks, defaults.context_max_chunks) == (5, 8)
+
+
+def test_context_packer_siblings_respect_token_budget_and_evict_nothing() -> None:
+    ranked = [
+        _paragraph(1, "1", None),
+        _paragraph(2, "2", "①"),
+        _paragraph(3, "3", None),
+        _paragraph(4, "2", "②"),
+        _paragraph(5, "2", "③"),
+    ]
+    # Three ranked picks, cap of five; the token budget (3 tokens per chunk) has room for
+    # only one sibling.
+    settings = _packer_settings(seed=3, max_chunks=5, num_ctx=2 + 4 + 1 + 12)
+
+    packed = ContextPacker(settings, LlmCounter()).pack(ranked, question_tokens=1, system_tokens=2)
+
+    assert [item.chunk_id for item in packed] == [1, 2, 3, 4]
+    assert sum(LlmCounter().count(item.text) for item in packed) <= 12
+
+    # No spare tokens: the ranked picks are kept as they are.
+    tight = _packer_settings(seed=3, max_chunks=5, num_ctx=2 + 4 + 1 + 9)
+    packed = ContextPacker(tight, LlmCounter()).pack(ranked, question_tokens=1, system_tokens=2)
+    assert [item.chunk_id for item in packed] == [1, 2, 3]
+
+
+def test_context_packer_without_siblings_keeps_rank_order() -> None:
+    ranked = [_paragraph(index, str(index), None) for index in range(1, 8)]
+
+    packed = ContextPacker(_packer_settings(), LlmCounter()).pack(ranked, 1, 2)
+
+    assert [item.chunk_id for item in packed] == [1, 2, 3, 4, 5]
+
+
 class LlmCounter:
     def count(self, value: str) -> int:
         return len(value.split()) * 3
@@ -188,6 +315,4 @@ def test_search_rejects_model_mismatch_and_threshold(db_session) -> None:
     assert result.status == "below_threshold"
 
     with pytest.raises(ModelVersionMismatchError):
-        Retriever(db_session, Settings(), "wrong-model").search(
-            vector, date(2026, 12, 10), 10
-        )
+        Retriever(db_session, Settings(), "wrong-model").search(vector, date(2026, 12, 10), 10)
