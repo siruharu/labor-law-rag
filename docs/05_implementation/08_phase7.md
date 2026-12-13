@@ -155,3 +155,29 @@ REQUIREMENTS §6 MVP Done 2번 ("4개 법령 수집 완료") 과 §1 의 "본법
 ## 커밋 전 검사 (2026-12-13)
 
 `make check` 218 passed, 3 skipped. 다만 이 실행은 237초가 걸렸다 (직전 실행들은 10–18초). 실행 중 GPU 가 5.7GB·100% 였고 bge-m3 와 Qwen 이 함께 적재돼 있었다 — 실제 Ollama 를 부르는 통합 테스트가 느려진 것으로 보이며, Codex 리뷰가 적은 "Ollama 통합 구간 정체" 와 같은 증상이다. 원인을 따로 재현·분리하지는 않았다.
+
+## Codex 재리뷰 대응 (2026-12-13, 같은 리뷰 문서의 "재리뷰" 절)
+
+판정: 변경 요청 유지, Phase 7 미합격. 상태는 `implementation_verified_only` 그대로다.
+
+| 항목 | 대응 | 남은 것 |
+|---|---|---|
+| Must 1 실제 provider 전환 | 변화 없음. Console 조직에 크레딧이 없다 (사용자가 환불·재충전 진행 중) | 크레딧이 생기면 `ALLOW_EXTERNAL_LLM=true uv run pytest -q -rs tests/generate/test_claude_integration.py` 와 `/query` 1회 |
+| Must 2 외부 원문 전송의 근거 | 추가로 확인했다. (1) 저작권법 제7조 원문을 국가법령정보 Open API 로 직접 조회 — 제1호가 법률·명령을 보호 대상에서 제외한다. (2) 국가법령정보 공동활용 "이용안내" <https://open.law.go.kr/LSO/information/guide.do> — 영리 목적 포함 자유 활용 보장, 출처 미표기·위조·변조 금지, 일부 API 는 상업적 이용 불가. README 표에 반영했다. **외부 서비스·AI 전송을 명시한 문장은 이 페이지에도 없다.** `lab/useGuide.do`, `information/copyright.do`, `member/terms.do` 는 404 였고, 활용신청 화면의 API 별 조건은 열지 못했다 | "명시적 허가" 는 여전히 없다. 기본값 `ALLOW_EXTERNAL_LLM=false` 는 유지한다. 실제 검증을 근로기준법 제26조 1건으로 한정해 진행하는 것에 대해 사용자가 2026-12-13 "이번 검증만 허용" 을 선택했다 — 이것을 Codex 가 요구한 "명시적 리스크 수용" 으로 볼지는 Codex·사용자 판단이다 |
+| Must 3 학습 노트 3건 | 초안을 썼다: `docs/learning/llm_provider_abstraction.md`, `external_llm_consent.md`, `rag_evaluation.md`. 수치는 적지 않고 베이스라인 문서의 절을 가리킨다 | Codex 검토·보강 |
+| Should: plan `touches` | 재리뷰는 "계획 소유자인 Claude 가 갱신" 이라고 적었으나, AGENTS.md §2 (역할 교대 후) 에서 `docs/plan/**` 의 소유자는 Codex 이고 Claude 는 직접 수정하지 않는다. plan front matter 의 `owner: claude` 는 구현 담당을 뜻한다. Claude 는 수정하지 않았다 | Codex 가 `touches` 를 갱신하거나, 사용자가 변경 범위를 재승인 |
+| Should: `generate(messages, options)` | 코드는 바꾸지 않았다. 옵션은 provider 가 `Settings` 에서 읽고, 호출자가 요청별로 옵션을 넘기는 사용처가 없다. `options` 인자를 추가하면 쓰이지 않는 인터페이스가 생긴다 (MVP 범위 최소화). 문서를 `generate(messages)` + `external` 속성으로 맞추는 쪽을 제안한다 | ARCHITECTURE §6 수정 (Codex) |
+
+### plan 과 다르게 결정한 것 (추가)
+
+- **학습 노트를 Claude 가 초안 작성.** AGENTS.md §2 는 `docs/learning/**` 을 "Codex 작성, Claude 보강" 으로 둔다. 그러나 Phase 7 plan 의 `touches` 에 `llm_provider_abstraction.md` 와 `external_llm_consent.md` 가 들어 있고, 재리뷰가 세 노트의 부재를 Must-fix 로 올렸으며, 파일이 아직 없어 동시 작업 충돌이 없다. `rag_evaluation.md` 는 `touches` 밖이지만 exit criteria 의 "학습 노트 전체 체크 — 누락분 보강" 에 해당해 함께 썼다. 세 파일 모두 front matter 에 "초안, Codex 검토 대상" 을 적었다. Codex 가 다시 쓰기를 원하면 덮어써도 된다.
+- 작성 중 알게 된 비대칭: `OllamaProvider` 는 출력이 `num_predict` 에서 잘렸는지 검사하지 않는다 (`ClaudeProvider` 는 `max_tokens` 잘림을 오류로 올린다). 코드는 바꾸지 않았고 노트에 한계로 적었다. 고칠지 여부는 Codex 결정.
+
+## 사용자 승인 기록 (2026-12-13)
+
+재리뷰 대응 보고 후 사용자가 다음 두 가지를 명시적으로 승인했다 ("둘 다 승인한다").
+
+1. **외부 전송 리스크 수용 (Must 2).** 외부 서비스·AI 전송에 대한 명시적 허가 문구가 확인되지 않은 상태에서, 실제 API 검증을 위해 근로기준법 제26조 본문 1건과 테스트 질문을 Anthropic 으로 전송하는 것. 범위는 이 검증에 한정되며 운영 기본값 `ALLOW_EXTERNAL_LLM=false` 는 그대로다. `/query` smoke 는 검색된 근로기준법 조문이 함께 전송되므로 실행 전 범위를 다시 알린다.
+2. **plan `touches` 밖 변경 범위 (Should).** `src/labor_ai/api/routes.py`, `src/labor_ai/query/service.py`, `src/labor_ai/generate/provider.py`, `src/labor_ai/generate/providers/ollama.py` (이동 포함), `pyproject.toml`, `uv.lock`, `.env.example`, `tests/**`, `docs/learning/rag_evaluation.md`.
+
+남은 것은 크레딧 확보 후의 실제 API 검증 (Must 1) 과 Codex 쪽 문서 (plan `touches`, ARCHITECTURE §6, 학습 노트 검토) 다.

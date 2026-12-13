@@ -65,3 +65,27 @@ Claude provider 기록에 적힌 서버 측 fallback beta와 모델 ID는 현재
 ## 판정
 
 **Phase 7 변경 요청.** 가짜 client 테스트는 유효하지만 실제 Claude API와 외부 원문 전송 조건이 검증되지 않아 현재 합격 처리할 수 없다. M1·M2를 사용자 승인 범위 안에서 해결하고, 문서·계획·학습 노트 정합성을 정리한 뒤 재리뷰한다.
+
+## 재리뷰 — 2026-12-13 후속 기록
+
+### 확인된 반영
+
+- Ollama 구현 경로가 `src/labor_ai/generate/providers/ollama.py`로 이동되어 ARCHITECTURE의 모듈 경로 문제는 해소됐다.
+- 실제 Claude 통합 테스트가 추가됐고, 잘못된 키가 `LLMUnavailableError`로 매핑되는 경로까지 테스트 대상에 포함됐다.
+- 실제 호출도 시도했으나 Anthropic API가 `credit balance is too low`로 HTTP 400을 반환했다. 따라서 인증·네트워크 도달성은 확인됐지만 모델명, `output_config.effort`, beta fallback 조합의 성공 응답과 citation verifier 통과는 여전히 검증되지 않았다. 통합 테스트의 skip 또는 실패를 성공으로 간주하지 않는다.
+- README에 외부 전송 사실, 기본 차단, 운영자 opt-in, 국가법령정보센터의 확인 URL과 확인하지 못한 범위가 기록됐다. 이는 운영 경고로는 충분하지만, 제3자/AI 서비스 전송의 명시적 허가 근거를 확인한 것은 아니다.
+
+### 남은 Must-fix
+
+1. **실제 provider 전환 exit criterion 미충족.** 크레딧 부족으로 실제 `/query` 경로 및 실제 생성 응답을 확인하지 못했다. Phase 7은 `implementation_verified_only`로 유지한다. 사용자가 비용·외부 전송을 승인하고 크레딧이 준비된 경우에만 통합 테스트와 최소 `/query` smoke를 재실행한다. 그 전에는 Phase 7 합격 또는 MVP 완료를 선언하지 않는다.
+2. **외부 원문 전송의 법적 근거 미확정.** README가 확인 불가를 정직하게 표시한 점은 인정하지만, NFR-LIC-01의 완료 증거는 아니다. 공식 약관 확인 전까지 운영 기본값 `ALLOW_EXTERNAL_LLM=false`를 유지하고, 실제 검증은 비공개/합법적으로 전송 가능한 샘플로 제한하거나 사용자에게 명시적 리스크 수용을 받는다.
+3. **exit criterion의 학습 노트 미충족.** `docs/learning/rag_evaluation.md`, `docs/learning/llm_provider_abstraction.md`, `docs/learning/external_llm_consent.md`가 아직 없다. Phase 7 계획의 요구사항과 구현 기록 모두 미완료다.
+
+### 남은 Should-fix
+
+- `docs/plan/08_phase7_provider_ops.md`의 `touches`가 실제 변경 파일(`routes.py`, `query/service.py`, provider protocol, `pyproject.toml`, `uv.lock`, `.env.example`, `tests/**`)과 불일치한다. 계획 소유자인 Claude가 변경 범위를 갱신하고 사용자 재승인을 받아야 한다.
+- ARCHITECTURE §6은 `generate(messages, options)`를 명시하지만 실제 provider는 `generate(messages)`를 구현한다. `options`를 실제로 도입하거나 문서를 실제 인터페이스로 수정해야 한다. `external` 속성 및 audit 의미도 같은 절에서 계약으로 명시한다.
+
+### 최종 판정
+
+**변경 요청 유지 — Phase 7 미합격.** 코드 경로 정리는 확인됐으나, 실제 Claude 성공 응답 검증·외부 전송 조건·학습 노트·계획/아키텍처 정합성이 남아 있다. 현재 기록으로는 “구현 완료 및 fake/integration 준비 완료”까지만 판정한다.
