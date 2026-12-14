@@ -191,3 +191,56 @@ REQUIREMENTS §6 MVP Done 2번 ("4개 법령 수집 완료") 과 §1 의 "본법
   - `docs/ARCHITECTURE.md`: 컴포넌트 표와 §5 흐름, §6 을 실제 인터페이스 (`generate(messages) -> Reply`, `external: bool`) 로 맞추고, 옵션을 `Settings` 에서 읽는다는 것·`external_llm_used` 의 의미·오류 계약을 적었다. 스키마 표의 `external_llm_used` 설명도 같은 의미로 고쳤다. 코드는 바꾸지 않았다.
   - `docs/plan/08_phase7_provider_ops.md`: `touches` 에 리뷰가 나열한 실제 변경 경로를, `learning_notes` 에 `rag_evaluation.md` 를 추가했다. `status` 등 다른 항목은 건드리지 않았다.
 
+## 실제 Claude API 검증 — 성공 (2026-12-14)
+
+사용자가 Console 조직에 크레딧을 구매한 뒤 실행했다. `.env` 는 건드리지 않았고, 각 명령·프로세스에만 `ALLOW_EXTERNAL_LLM=true` 를 주었다. 자격 증명은 `ant auth login` 프로필 (SDK 자체 탐색) 이며 `ANTHROPIC_API_KEY` 는 설정하지 않았다.
+
+환경: anthropic SDK 2.20.0, `CLAUDE_MODEL=claude-opus-5-5`, `CLAUDE_EFFORT=medium`, `CLAUDE_MAX_TOKENS=16000`, beta `server-side-fallback-2026-07-01` + `fallbacks="default"`.
+
+### 1. provider 통합 테스트 — 3 passed
+
+`ALLOW_EXTERNAL_LLM=true uv run pytest -q -rs tests/generate/test_claude_integration.py` → **3 passed** (5.31s).
+
+| 테스트 | 결과 |
+|---|---|
+| 실제 답변이 인용 검증을 통과 | 통과 — 답변에 "30일" 과 `[[1]]` 인용, `grounding_ok=True` |
+| 근거에 답이 없는 질문 (최저임금 금액) 에 `NO_ANSWER` | 통과 |
+| 잘못된 키 → `LLMUnavailableError`, 키 미노출 | 통과 |
+
+같은 요청을 한 번 더 보내 응답 필드를 기록했다: `model=claude-opus-5-5`, `stop_reason=end_turn`, content 블록 `["thinking", "text"]`, 입력 663 토큰·출력 219 토큰, 응답 1.72초 (1회 관측). thinking 블록이 함께 오지만 provider 는 text 블록만 이어 붙이므로 답변에 섞이지 않는다.
+
+### 2. `/query` 전체 경로 smoke — 1회, `state=ok`
+
+사용자가 "1회 실행" 을 승인한 뒤 (검색된 근로기준법 조문이 함께 전송된다는 점을 알림) 임시 서버 (127.0.0.1:8077, `ALLOW_EXTERNAL_LLM=true`) 를 띄워 한 번 호출하고 종료했다.
+
+요청: `{"q": "해고하려면 며칠 전에 예고해야 하나요?", "as_of": "2026-12-12", "provider": "claude"}`
+
+| 항목 | 값 |
+|---|---|
+| HTTP / state | 200 / `ok` |
+| provider / llm_model_version | `claude` / `claude-opus-5-5` |
+| grounding_ok | `true` |
+| citations | `[[1]]` → 근로기준법 제26조 |
+| retrieved (k=10) 1위 | 근로기준법 제26조 |
+| 응답 키 | Ollama 응답과 동일 (`answer`, `citations`, `embedder_model_version`, `grounding_ok`, `llm_model_version`, `notice`, `provider`, `request_id`, `retrieved`, `state`) |
+| 전체 소요 | 10.36초 (임베딩 모델 적재 포함, 1회 관측) |
+| audit (request_id `09c45f97-1853-479d-9f07-dbcbd2dca693`) | `provider=claude`, `external_llm_used=true`, `generation_attempts=1`, `grounding_ok=true` |
+
+서버 로그에 Anthropic 호출은 `200 OK` 1건이고 `sk-ant` 문자열은 없다.
+
+### 3. Codex M1 항목 대조
+
+| M1 이 요구한 것 | 상태 |
+|---|---|
+| 실제 계정에서 `claude-opus-5-5` 요청 수락 | 확인 |
+| `output_config.effort` + `fallbacks` + beta header 조합이 응답 반환 | 확인 (정상 응답 경로. **fallback 이 실제로 발동하는 경우 — 안전 분류기 거절 — 는 관측하지 못했다**) |
+| 실제 text/thinking 응답이 인용 검증과 `/query` 계약 통과 | 확인 (질문 1개) |
+| 실제 API 오류가 503 으로 매핑 | provider 단위로 확인 (잘못된 키, 크레딧 부족 400 → `LLMUnavailableError`). `/query` 에서 실제 오류로 503 이 나오는 것은 실제 API 로는 실행하지 않았다 (가짜 provider 테스트로만 확인) |
+
+### 한계
+
+- 실제 API 로 확인한 것은 질문 2종 (provider 테스트) 과 `/query` 1회다. 32문항 골든셋을 Claude 로 돌린 품질 측정은 하지 않았다 (요청받지 않았고 원문 전송 범위가 커진다).
+- 재생성 경로 (인용 검증 실패 후 2차 호출), `stop_reason=refusal`·`max_tokens` 경로는 실제 API 에서 발생하지 않아 가짜 클라이언트 테스트로만 검증돼 있다.
+- 지연·토큰 수치는 각 1회 관측이며 성능 주장이 아니다.
+- 누적 실제 호출: 성공 생성 4회 안팎 (테스트 2 + 기록용 2 + `/query` 1, 잘못된 키 1회는 거절). 비용은 Console 사용량 화면에서 확인해야 하며 여기서는 측정하지 않았다.
+

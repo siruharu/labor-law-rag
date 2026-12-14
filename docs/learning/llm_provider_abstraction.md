@@ -91,8 +91,8 @@ POST /query {q, provider?}
 ## 6. 검증 상태 (있는 그대로)
 
 - 가짜 클라이언트 기준 단위 테스트는 통과한다 (요청 형태, 오류 매핑, 거절·잘림 처리).
-- **실제 Claude API 가 생성한 답변은 아직 한 번도 받지 못했다.** 2026-12-13 의 호출은 모두 HTTP 400 "credit balance is too low" 로 거절됐다. 확인된 것은 인증과 네트워크 도달, 그리고 실제 4xx 가 `LLMUnavailableError` 로 바뀐다는 것뿐이다. 모델 ID·`effort`·fallback 조합의 성공 응답과 그 답변의 인용 검증 통과는 미검증이다 (`docs/05_implementation/08_phase7.md`).
-- ARCHITECTURE §6 은 `generate(messages, options)` 로 적혀 있고 코드는 `generate(messages)` 다. 옵션은 provider 가 `Settings` 에서 직접 읽는다. 문서와 코드 중 어느 쪽을 맞출지는 Codex 결정으로 남아 있다.
+- **실제 Claude API 검증 (2026-12-14):** opt-in 통합 테스트 3건 통과, `/query` 를 `provider=claude` 로 1회 호출해 `state=ok`·인용 검증 통과·`external_llm_used=true` 를 확인했다. 응답에는 thinking 블록이 함께 오고 provider 는 text 블록만 쓴다. 재생성·거절·잘림 경로와 fallback 발동은 실제 API 에서 관측하지 못해 가짜 클라이언트 테스트로만 검증돼 있다 (`docs/05_implementation/08_phase7.md`).
+- ARCHITECTURE §6 은 2026-12-13 에 실제 인터페이스 (`generate(messages)`, `external`) 로 맞춰졌다.
 
 ## 7. 예상 면접 질문
 
@@ -108,5 +108,5 @@ A. 필요한 추상화가 메서드 하나였고, 요청이 실제로 어떤 파
 **Q. `external_llm_used` 를 왜 설정값이 아니라 호출 횟수로 계산하나요?**
 A. 감사 기록의 질문은 "데이터가 나갔는가" 입니다. provider 가 claude 로 선택됐어도 검색 결과가 없어 생성 전에 끝나면 아무것도 나가지 않았으므로 `false` 여야 합니다.
 
-**Q. 이 구현에서 아직 증명되지 않은 것은?**
-A. 실제 API 의 성공 응답입니다. 가짜 클라이언트 테스트는 "우리가 보내는 요청 형태" 만 증명하고 "API 가 그 요청을 받아 준다" 는 증명하지 못합니다. 그래서 opt-in 통합 테스트를 따로 두었고, 그것이 통과하기 전에는 완료로 표시하지 않았습니다.
+**Q. 가짜 클라이언트 테스트만으로 충분하지 않았던 이유는?**
+A. 가짜 클라이언트 테스트는 "우리가 보내는 요청 형태" 만 증명하고 "API 가 그 요청을 받아 준다" 는 증명하지 못합니다. 그래서 opt-in 통합 테스트를 따로 두었고, 실제 호출이 성공하기 전에는 완료로 표시하지 않았습니다. 지금도 거절·잘림·fallback 발동 경로는 실제 API 에서 본 적이 없어 가짜 클라이언트 검증에 머물러 있습니다.
