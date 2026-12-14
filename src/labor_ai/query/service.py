@@ -19,6 +19,7 @@ from labor_ai.generate.provider import (
     LLMUnavailableError,
     Reply,
 )
+from labor_ai.query.coverage import search_scope
 from labor_ai.query.intent import LEGAL_ADVICE_ANSWER
 from labor_ai.retrieve.pgvector import RetrievalOutcome, Retriever
 
@@ -146,7 +147,13 @@ class QueryService:
         request_id = request_id or str(uuid4())
         self._attempts = 0
         self._failed_generations = []
-        retrieval = self.retriever.search(vector, as_of, k)
+        scope = search_scope(question)
+        # Passed only when the question names a statute, so the common path is unchanged.
+        retrieval = (
+            self.retriever.search(vector, as_of, k, law_names=scope)
+            if scope
+            else self.retriever.search(vector, as_of, k)
+        )
         if retrieval.status == "no_eligible_versions":
             return self._finish(
                 request_id,
@@ -354,6 +361,7 @@ class QueryService:
                 "k": k if k is not None else len(retrieval.results),
                 "similarity_threshold": self.settings.similarity_threshold,
                 "state": state,
+                "law_scope": list(getattr(retrieval, "law_scope", ())),
                 **(audit_params or {}),
             },
             retrieved_refs=refs,

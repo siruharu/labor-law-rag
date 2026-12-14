@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from labor_ai.db.models import DocumentVersion, LegalDocument, Source
-from labor_ai.query.coverage import named_laws, unindexed_named_laws
+from labor_ai.query.coverage import named_laws, search_scope, unindexed_named_laws
 
 DATASET = Path(__file__).resolve().parents[2] / "eval" / "dataset.jsonl"
 
@@ -88,11 +88,77 @@ def test_golden_set_statute_names() -> None:
         "q028": ["산업재해보상보험법"],
         "q029": ["근로기준법"],
         "q030": ["근로기준법"],
+        "q033": ["남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률"],
+        "q034": ["최저임금법 시행령"],
+        "q036": ["근로기준법 시행령"],
+        "q037": ["남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령"],
+        "q038": ["고용보험법"],
     }
-    # Every answerable item either names no statute or names 근로기준법, the indexed one.
+    # Every answerable item names no statute, or only statutes of the indexed MVP set, and
+    # its gold citations fall inside the search scope its own wording produces.
     for item in items:
-        if not item["must_refuse"]:
-            assert named[item["id"]] in ([], ["근로기준법"])
+        if item["must_refuse"]:
+            continue
+        assert set(named[item["id"]]) <= INDEXED_MVP_LAWS
+        scope = search_scope(item["q"])
+        if scope:
+            assert {gold["law_name"] for gold in item["gold_citations"]} <= set(scope)
+
+
+INDEXED_MVP_LAWS = {
+    f"{act}{suffix}"
+    for act in (
+        "근로기준법",
+        "최저임금법",
+        "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+        "근로자퇴직급여 보장법",
+    )
+    for suffix in ("", " 시행령", " 시행규칙")
+}
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        # An act brings its decree and rule.
+        (
+            "근로기준법 제36조를 위반하면 어떤 처벌을 받나요?",
+            ["근로기준법", "근로기준법 시행령", "근로기준법 시행규칙"],
+        ),
+        # A decree or rule stands alone: the act is not added.
+        ("근로기준법 시행령 제27조의2는 무엇인가요?", ["근로기준법 시행령"]),
+        ("최저임금법 시행규칙의 서식은?", ["최저임금법 시행규칙"]),
+        # Several statutes give the union, in order of appearance.
+        (
+            "최저임금법 시행령과 근로기준법의 관계는?",
+            ["최저임금법 시행령", "근로기준법", "근로기준법 시행령", "근로기준법 시행규칙"],
+        ),
+        # Abbreviations and spacing variants resolve to the canonical name.
+        (
+            "퇴직급여법상 퇴직금은?",
+            [
+                "근로자퇴직급여 보장법",
+                "근로자퇴직급여 보장법 시행령",
+                "근로자퇴직급여 보장법 시행규칙",
+            ],
+        ),
+        (
+            "남녀고용평등과 일·가정 양립 지원에 관한 법률 시행령은?",
+            ["남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령"],
+        ),
+        ("근로 기준법 시행 규칙의 서식은?", ["근로기준법 시행규칙"]),
+        # Naming the act and its own decree does not duplicate the decree.
+        (
+            "근로기준법과 근로기준법 시행령의 차이는?",
+            ["근로기준법", "근로기준법 시행령", "근로기준법 시행규칙"],
+        ),
+        # No known statute named: no limit.
+        ("해고하려면 며칠 전에 예고해야 하나요?", []),
+        ("제26조는 무엇인가요?", []),
+    ],
+)
+def test_search_scope(question: str, expected: list[str]) -> None:
+    assert search_scope(question) == expected
 
 
 @pytest.mark.db

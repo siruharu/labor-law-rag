@@ -33,6 +33,21 @@ def _as_list(value: Any) -> list[dict[str, Any]]:
     raise ValueError("expected dict or list of dicts")
 
 
+def _text(value: Any) -> str:
+    """Text of a 조문내용/항내용/호내용/목내용 field.
+
+    The API usually returns a string, but a 목 with numbered sub-entries comes back as
+    nested lists of strings. Join those in order instead of storing their repr.
+    """
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, list):
+        return " ".join(part for part in (_text(item) for item in value) if part)
+    raise ValueError(f"unexpected text value type: {type(value).__name__}")
+
+
 def _article_no(article: dict[str, Any]) -> str:
     number = str(article.get("조문번호", "")).strip()
     branch = str(article.get("조문가지번호", "")).strip()
@@ -45,17 +60,17 @@ def _paragraph_text(paragraph: dict[str, Any]) -> str:
     unknown = set(paragraph) - {"항번호", "항내용", "호"}
     if unknown:
         raise ValueError(f"unknown paragraph keys: {sorted(unknown)}")
-    text = str(paragraph.get("항내용", "")).strip()
+    text = _text(paragraph.get("항내용"))
     for item in _as_list(paragraph.get("호")):
         unknown = set(item) - {"호번호", "호내용", "목"}
         if unknown:
             raise ValueError(f"unknown item keys: {sorted(unknown)}")
-        item_text = str(item.get("호내용", "")).strip()
+        item_text = _text(item.get("호내용"))
         for mok in _as_list(item.get("목")):
             unknown = set(mok) - {"목번호", "목내용"}
             if unknown:
                 raise ValueError(f"unknown subitem keys: {sorted(unknown)}")
-            mok_text = str(mok.get("목내용", "")).strip()
+            mok_text = _text(mok.get("목내용"))
             if mok_text:
                 item_text = f"{item_text} {mok_text}".strip()
         if item_text:
@@ -88,14 +103,12 @@ class LawParser:
                 continue
             article_no = _article_no(article)
             paragraphs = _as_list(article.get("항"))
-            prefix = _article_body(str(article.get("조문내용", "")), article_no)
+            prefix = _article_body(_text(article.get("조문내용")), article_no)
             if not paragraphs:
                 text = prefix
                 if not text:
                     raise ValueError(f"article has no text: {article_no}")
-                provisions.append(
-                    ParsedProvision(article_no, None, article.get("조문제목"), text)
-                )
+                provisions.append(ParsedProvision(article_no, None, article.get("조문제목"), text))
                 continue
             for index, paragraph in enumerate(paragraphs):
                 paragraph_no = str(paragraph.get("항번호", "")).strip() or None
@@ -122,4 +135,3 @@ class LawParser:
             effective_date=str(info["시행일자"]),
             provisions=provisions,
         )
-

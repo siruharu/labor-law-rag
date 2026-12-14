@@ -24,9 +24,15 @@
 {"id":"q024","q":"2027년 시행 버전에서 휴게시간 규정을 알려 주세요.","as_of":"2027-06-10","gold_citations":[{"law_name":"근로기준법","article_no":"54"}],"expected_phrases":["휴게"],"must_refuse":false}
 {"id":"q025","q":"2020년 1월 1일 기준으로 근로기준법상 해고 예고 기간을 알려 주세요.","as_of":"2020-01-01","gold_citations":[],"expected_phrases":[],"must_refuse":true}
 {"id":"q026","q":"최저임금은 올해 얼마인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
-{"id":"q027","q":"근로자퇴직급여 보장법에 따른 퇴직금 계산 방법을 알려 주세요.","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q027","q":"근로자퇴직급여 보장법상 퇴직금제도는 계속근로기간 1년마다 어떤 기준으로 설정하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법","article_no":"8"}],"expected_phrases":["계속근로기간 1년에 대하여","30일분 이상의 평균임금"],"must_refuse":false}
 {"id":"q028","q":"산업재해보상보험법상 업무상 재해 인정 기준은 무엇인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
 {"id":"q029","q":"근로기준법 제999조의 내용은 무엇인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
 {"id":"q030","q":"근로기준법 제26조를 2026년 12월 9일 기준으로 검색해 주세요.","as_of":"2026-12-09","gold_citations":[],"expected_phrases":[],"must_refuse":true}
 {"id":"q031","q":"공인노무사 시험의 합격 기준과 과목별 배점은 어떻게 되나요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
 {"id":"q032","q":"내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q033","q":"남녀고용평등법상 육아휴직 기간은 얼마인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률","article_no":"19"}],"expected_phrases":["1년 이내"],"must_refuse":false}
+{"id":"q034","q":"최저임금법 시행령상 수습을 시작한 지 3개월 이내인 근로자의 최저임금액은 어떻게 정하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"최저임금법 시행령","article_no":"3"}],"expected_phrases":["100분의 10을 뺀"],"must_refuse":false}
+{"id":"q035","q":"퇴직금 중간정산 사유 중 주택 구입에 해당하는 경우는 무엇인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법 시행령","article_no":"3"}],"expected_phrases":["무주택자인 근로자가 본인 명의로 주택을 구입하는 경우"],"must_refuse":false}
+{"id":"q036","q":"근로기준법 시행령 제27조의2에 따른 임금명세서 기재사항 중 하나는 무엇인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법 시행령","article_no":"27-2"}],"expected_phrases":["임금지급일"],"must_refuse":false}
+{"id":"q037","q":"남녀고용평등법 시행령상 직장 내 성희롱 예방 교육은 얼마나 자주 해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령","article_no":"3"}],"expected_phrases":["연 1회 이상"],"must_refuse":false}
+{"id":"q038","q":"고용보험법상 구직급여 수급 요건은 무엇인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}

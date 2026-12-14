@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from collections.abc import Callable
+import re
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date
-from typing import Protocol
+from typing import Any, Protocol
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -17,6 +18,11 @@ from labor_ai.db.models import (
     LegalDocument,
     Provision,
 )
+
+
+def _squash_name(value: str) -> str:
+    """Statute names compare equal regardless of spacing and middle dots."""
+    return re.sub(r"[\s·ㆍ・]+", "", value)
 
 
 class ModelVersionMismatchError(RuntimeError):
@@ -44,6 +50,9 @@ class RetrievalOutcome:
     results: list[RetrievedChunk]
     status: str
     eligible_versions: int
+    # Statute names the search was actually limited to, as stored. Not the requested scope:
+    # empty when no limit was asked for or when the limit was dropped (see Retriever.search).
+    law_scope: tuple[str, ...] = ()
 
 
 class LlmTokenCounter(Protocol):
@@ -133,7 +142,19 @@ class Retriever:
         self.settings = settings
         self.active_model_version = active_model_version
 
-    def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+    def search(
+        self,
+        vector: list[float],
+        as_of: date,
+        k: int,
+        law_names: Sequence[str] | None = None,
+    ) -> RetrievalOutcome:
+        """Return the k nearest chunks in force on as_of.
+
+        law_names limits the search to those statutes. The limit is dropped, and the whole
+        index searched, when none of them is searchable on as_of or the limited search
+        finds nothing: a scope must never turn an answerable question into a refusal.
+        """
         if k < 1:
             raise ValueError("k must be positive")
         all_active_versions = set(
@@ -161,36 +182,11 @@ class Retriever:
         if not all_active_versions:
             return RetrievalOutcome([], "below_threshold", eligible_versions)
 
-        distance = Embedding.vector.cosine_distance(vector).label("distance")
-        rows = self.session.execute(
-            select(
-                Chunk.id,
-                DocumentVersion.id,
-                LegalDocument.law_name_kr,
-                Provision.article_no,
-                Provision.paragraph_no,
-                DocumentVersion.effective_date,
-                DocumentVersion.end_date,
-                DocumentVersion.source_url,
-                Chunk.text,
-                Chunk.token_count,
-                distance,
-            )
-            .join(ChunkEmbedding, ChunkEmbedding.chunk_id == Chunk.id)
-            .join(Embedding, Embedding.id == ChunkEmbedding.embedding_id)
-            .join(Provision, Provision.id == Chunk.provision_id)
-            .join(DocumentVersion, DocumentVersion.id == Chunk.version_id)
-            .join(LegalDocument, LegalDocument.id == DocumentVersion.document_id)
-            .where(
-                ChunkEmbedding.active.is_(True),
-                ChunkEmbedding.model_version == self.active_model_version,
-                DocumentVersion.effective_date <= as_of,
-                (DocumentVersion.end_date.is_(None) | (DocumentVersion.end_date > as_of)),
-                DocumentVersion.index_state == "ready",
-            )
-            .order_by(distance)
-            .limit(k)
-        ).all()
+        scope = self._searchable_names(as_of, law_names) if law_names else []
+        rows = self._nearest(vector, as_of, k, scope)
+        if scope and not rows:
+            scope = []
+            rows = self._nearest(vector, as_of, k, scope)
         results = [
             RetrievedChunk(
                 chunk_id=row[0],
@@ -215,4 +211,56 @@ class Retriever:
             status = "ok" if results else "below_threshold"
         else:
             status = "ok"
-        return RetrievalOutcome(results, status, eligible_versions)
+        return RetrievalOutcome(results, status, eligible_versions, tuple(scope))
+
+    def _searchable_names(self, as_of: date, law_names: Sequence[str]) -> list[str]:
+        """Stored names of the requested statutes that have a ready version on as_of."""
+        wanted = {_squash_name(name) for name in law_names}
+        stored = self.session.scalars(
+            select(LegalDocument.law_name_kr)
+            .join(DocumentVersion, DocumentVersion.document_id == LegalDocument.id)
+            .where(
+                DocumentVersion.effective_date <= as_of,
+                (DocumentVersion.end_date.is_(None) | (DocumentVersion.end_date > as_of)),
+                DocumentVersion.index_state == "ready",
+            )
+            .distinct()
+        ).all()
+        return sorted(name for name in stored if _squash_name(name) in wanted)
+
+    def _nearest(
+        self, vector: list[float], as_of: date, k: int, scope: Sequence[str]
+    ) -> Sequence[Any]:
+        distance = Embedding.vector.cosine_distance(vector).label("distance")
+        conditions = [
+            ChunkEmbedding.active.is_(True),
+            ChunkEmbedding.model_version == self.active_model_version,
+            DocumentVersion.effective_date <= as_of,
+            (DocumentVersion.end_date.is_(None) | (DocumentVersion.end_date > as_of)),
+            DocumentVersion.index_state == "ready",
+        ]
+        if scope:
+            conditions.append(LegalDocument.law_name_kr.in_(scope))
+        return self.session.execute(
+            select(
+                Chunk.id,
+                DocumentVersion.id,
+                LegalDocument.law_name_kr,
+                Provision.article_no,
+                Provision.paragraph_no,
+                DocumentVersion.effective_date,
+                DocumentVersion.end_date,
+                DocumentVersion.source_url,
+                Chunk.text,
+                Chunk.token_count,
+                distance,
+            )
+            .join(ChunkEmbedding, ChunkEmbedding.chunk_id == Chunk.id)
+            .join(Embedding, Embedding.id == ChunkEmbedding.embedding_id)
+            .join(Provision, Provision.id == Chunk.provision_id)
+            .join(DocumentVersion, DocumentVersion.id == Chunk.version_id)
+            .join(LegalDocument, LegalDocument.id == DocumentVersion.document_id)
+            .where(*conditions)
+            .order_by(distance)
+            .limit(k)
+        ).all()

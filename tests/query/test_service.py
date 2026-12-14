@@ -41,7 +41,7 @@ class Counter:
 class FakeRetriever:
     active_model_version = "embedder-v1"
 
-    def search(self, vector, as_of, k) -> RetrievalOutcome:
+    def search(self, vector, as_of, k, law_names=None) -> RetrievalOutcome:
         return RetrievalOutcome([retrieved()], "ok", 1)
 
 
@@ -96,7 +96,7 @@ def test_grounding_failure_retries_once_and_audits(db_session) -> None:
 @pytest.mark.db
 def test_no_match_is_distinct_from_llm_failure(db_session) -> None:
     class NoMatchRetriever(FakeRetriever):
-        def search(self, vector, as_of, k) -> RetrievalOutcome:
+        def search(self, vector, as_of, k, law_names=None) -> RetrievalOutcome:
             return RetrievalOutcome([], "no_eligible_versions", 0)
 
     class NeverProvider(RetryProvider):
@@ -292,7 +292,7 @@ def test_grounding_failed_response_has_no_citations_but_audit_keeps_them(db_sess
 
 
 class EmptyRetriever(FakeRetriever):
-    def search(self, vector, as_of, k) -> RetrievalOutcome:
+    def search(self, vector, as_of, k, law_names=None) -> RetrievalOutcome:
         return RetrievalOutcome([], "below_threshold", 1)
 
 
@@ -473,7 +473,7 @@ def test_legal_advice_refusal_maps_to_no_match(db_session) -> None:
 
 
 class ExplodingRetriever(FakeRetriever):
-    def search(self, vector, as_of, k) -> RetrievalOutcome:
+    def search(self, vector, as_of, k, law_names=None) -> RetrievalOutcome:
         raise AssertionError("retrieval must not run for a pre-classified advice request")
 
 
@@ -575,3 +575,68 @@ def test_audit_never_marks_the_local_provider_external(db_session) -> None:
     ).run("해고 예고?", date(2026, 2, 1), [1.0] * 1024)
 
     assert _last_audit(db_session).external_llm_used is False
+
+
+class RecordingRetriever(FakeRetriever):
+    def __init__(self, applied: tuple[str, ...] = ()) -> None:
+        self.calls: list[dict[str, object]] = []
+        self.applied = applied
+
+    def search(self, vector, as_of, k, **kwargs) -> RetrievalOutcome:
+        self.calls.append(kwargs)
+        return RetrievalOutcome([retrieved()], "ok", 1, self.applied)
+
+
+@pytest.mark.db
+def test_question_naming_a_statute_limits_retrieval_and_audits_the_scope(db_session) -> None:
+    retriever = RecordingRetriever(applied=("근로기준법",))
+    service = QueryService(
+        db_session, Settings(), retriever, Prompter(Settings(), Counter()), RetryProvider()
+    )
+
+    result = service.run("근로기준법상 해고 예고는?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert retriever.calls == [
+        {"law_names": ["근로기준법", "근로기준법 시행령", "근로기준법 시행규칙"]}
+    ]
+    audit = db_session.scalar(
+        select(AnswerAudit).where(AnswerAudit.request_id == result.request_id)
+    )
+    assert audit is not None
+    # The scope actually applied by the retriever, not the one requested.
+    assert audit.retrieval_params["law_scope"] == ["근로기준법"]
+
+
+@pytest.mark.db
+def test_question_naming_no_statute_searches_the_whole_index(db_session) -> None:
+    retriever = RecordingRetriever()
+    service = QueryService(
+        db_session, Settings(), retriever, Prompter(Settings(), Counter()), RetryProvider()
+    )
+
+    result = service.run("해고 예고?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert retriever.calls == [{}]
+    audit = db_session.scalar(
+        select(AnswerAudit).where(AnswerAudit.request_id == result.request_id)
+    )
+    assert audit is not None and audit.retrieval_params["law_scope"] == []
+
+
+@pytest.mark.db
+def test_audit_records_an_empty_scope_when_the_retriever_fell_back(db_session) -> None:
+    # The question names a statute, but the retriever searched the whole index.
+    retriever = RecordingRetriever(applied=())
+    service = QueryService(
+        db_session, Settings(), retriever, Prompter(Settings(), Counter()), RetryProvider()
+    )
+
+    result = service.run("최저임금법상 수습 근로자는?", date(2026, 2, 1), [1.0] * 1024)
+
+    assert retriever.calls == [
+        {"law_names": ["최저임금법", "최저임금법 시행령", "최저임금법 시행규칙"]}
+    ]
+    audit = db_session.scalar(
+        select(AnswerAudit).where(AnswerAudit.request_id == result.request_id)
+    )
+    assert audit is not None and audit.retrieval_params["law_scope"] == []

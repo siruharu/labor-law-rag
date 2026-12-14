@@ -316,3 +316,192 @@ def test_search_rejects_model_mismatch_and_threshold(db_session) -> None:
 
     with pytest.raises(ModelVersionMismatchError):
         Retriever(db_session, Settings(), "wrong-model").search(vector, date(2026, 12, 10), 10)
+
+
+SCOPE_AS_OF = date(2001, 6, 1)  # no other ready version exists on this date
+
+
+def _seed_law(db_session, law_name: str, vector: list[float], articles: int = 12) -> None:
+    """One ready statute in force during 2001 whose chunks all share the given vector."""
+    model_version = _model_version()
+    source = Source(
+        name=f"scope-{law_name}", base_url="https://example.test", created_at=datetime.now(UTC)
+    )
+    document = LegalDocument(source=source, law_id=f"scope-{law_name}", law_name_kr=law_name)
+    version = DocumentVersion(
+        document=document,
+        mst=f"scope-{law_name}",
+        promulgated_date=date(2001, 1, 1),
+        effective_date=date(2001, 1, 1),
+        end_date=date(2002, 1, 1),
+        source_url="https://example.test/scope",
+        raw_source_hash="a" * 64,
+        norm_source_hash="b" * 64,
+        fetched_at=datetime.now(UTC),
+        index_state="ready",
+    )
+    db_session.add(version)
+    db_session.flush()
+    for index in range(articles):
+        provision = Provision(
+            version_id=version.id, article_no=str(index + 1), text=f"{law_name} {index}"
+        )
+        db_session.add(provision)
+        db_session.flush()
+        chunk = Chunk(
+            provision_id=provision.id, version_id=version.id, text=provision.text, token_count=5
+        )
+        embedding = Embedding(
+            model_version=model_version, dim=1024, vector=vector, created_at=datetime.now(UTC)
+        )
+        db_session.add_all([chunk, embedding])
+        db_session.flush()
+        db_session.add(
+            ChunkEmbedding(
+                chunk_id=chunk.id,
+                embedding_id=embedding.id,
+                model_version=model_version,
+                active=True,
+                created_at=datetime.now(UTC),
+            )
+        )
+    db_session.flush()
+
+
+def _seed_scope_corpus(db_session) -> list[float]:
+    """Look-alike statutes sit closer to the query than the statute the question names."""
+    query = [1.0] + [0.0] * 1023
+    farther = [0.8, 0.6] + [0.0] * 1022
+    _seed_law(db_session, "근로기준법", farther)
+    _seed_law(db_session, "근로기준법 시행령", farther, articles=3)
+    _seed_law(db_session, "근로자퇴직급여 보장법", query)
+    _seed_law(db_session, "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률", query)
+    return query
+
+
+def _laws(outcome) -> set[str]:
+    return {item.law_name for item in outcome.results}
+
+
+@pytest.mark.db
+def test_unscoped_search_lets_closer_statutes_crowd_out_the_named_one(db_session) -> None:
+    # The q022 regression in miniature: nothing of 근로기준법 reaches the top 10.
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(query, SCOPE_AS_OF, 10)
+
+    assert "근로기준법" not in _laws(outcome)
+    assert outcome.law_scope == ()
+
+
+@pytest.mark.db
+def test_scope_of_an_act_searches_it_with_its_decree_and_nothing_else(db_session) -> None:
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(
+        query, SCOPE_AS_OF, 20, law_names=["근로기준법", "근로기준법 시행령", "근로기준법 시행규칙"]
+    )
+
+    assert _laws(outcome) == {"근로기준법", "근로기준법 시행령"}
+    assert len(outcome.results) == 15
+    # The rule is not indexed, so it is not part of the applied scope.
+    assert outcome.law_scope == ("근로기준법", "근로기준법 시행령")
+
+
+@pytest.mark.db
+def test_scope_of_a_decree_excludes_its_act(db_session) -> None:
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(query, SCOPE_AS_OF, 10, law_names=["근로기준법 시행령"])
+
+    assert _laws(outcome) == {"근로기준법 시행령"}
+    assert len(outcome.results) == 3
+
+
+@pytest.mark.db
+def test_scope_of_several_statutes_is_their_union(db_session) -> None:
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(
+        query, SCOPE_AS_OF, 30, law_names=["근로기준법 시행령", "근로자퇴직급여 보장법"]
+    )
+
+    assert _laws(outcome) == {"근로기준법 시행령", "근로자퇴직급여 보장법"}
+
+
+@pytest.mark.db
+def test_scope_matches_stored_names_regardless_of_spacing_and_middle_dots(db_session) -> None:
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(
+        query, SCOPE_AS_OF, 10, law_names=["남녀고용평등과 일·가정 양립지원에 관한 법률"]
+    )
+
+    assert _laws(outcome) == {"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률"}
+
+
+@pytest.mark.db
+def test_scope_with_no_searchable_statute_falls_back_to_the_whole_index(db_session) -> None:
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    scoped = retriever.search(query, SCOPE_AS_OF, 10, law_names=["고용보험법"])
+    unscoped = retriever.search(query, SCOPE_AS_OF, 10)
+
+    assert [item.chunk_id for item in scoped.results] == [
+        item.chunk_id for item in unscoped.results
+    ]
+    assert scoped.status == "ok"
+    assert scoped.law_scope == ()
+
+
+@pytest.mark.db
+def test_empty_or_missing_scope_keeps_the_previous_behaviour(db_session) -> None:
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    baseline = [item.chunk_id for item in retriever.search(query, SCOPE_AS_OF, 10).results]
+
+    for law_names in (None, []):
+        outcome = retriever.search(query, SCOPE_AS_OF, 10, law_names=law_names)
+        assert [item.chunk_id for item in outcome.results] == baseline
+
+
+@pytest.mark.db
+def test_scope_whose_statute_has_nothing_searchable_falls_back(db_session) -> None:
+    # The named statute has a ready version but no chunk: the limited search finds nothing.
+    query = _seed_scope_corpus(db_session)
+    _seed_law(db_session, "최저임금법", query, articles=0)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    scoped = retriever.search(query, SCOPE_AS_OF, 10, law_names=["최저임금법"])
+    unscoped = retriever.search(query, SCOPE_AS_OF, 10)
+
+    assert scoped.results
+    assert [item.chunk_id for item in scoped.results] == [
+        item.chunk_id for item in unscoped.results
+    ]
+    assert scoped.law_scope == ()
+
+
+@pytest.mark.db
+def test_scoped_hits_below_the_threshold_do_not_fall_back(db_session) -> None:
+    # 근로기준법 chunks sit at similarity 0.8, the look-alike statutes at 1.0. With the
+    # threshold between them the scoped search must report below_threshold rather than
+    # answer from the other statutes.
+    query = _seed_scope_corpus(db_session)
+    retriever = Retriever(db_session, Settings(similarity_threshold=0.9), _model_version())
+
+    scoped = retriever.search(query, SCOPE_AS_OF, 10, law_names=["근로기준법"])
+    unscoped = retriever.search(query, SCOPE_AS_OF, 10)
+
+    assert scoped.results == []
+    assert scoped.status == "below_threshold"
+    assert scoped.law_scope == ("근로기준법",)
+    # The same threshold lets the closer statutes through when nothing limits the search.
+    assert unscoped.status == "ok" and "근로기준법" not in _laws(unscoped)

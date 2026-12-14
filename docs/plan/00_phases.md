@@ -1,7 +1,7 @@
 # Labor AI — 단계별 구현 계획 (MVP)
 
 > 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과, Phase 1 리뷰 통과, Phase 2·3·4 통과, **Phase 5 사용자 승인 (2026-12-12)**.
-> 전체 Phase 계획은 아래 개별 파일에 YAML frontmatter + 내용을 가진다 (AGENTS.md §4.1). Phase 7은 2026-12-14 종료 재리뷰에서 합격 처리했다.
+> 전체 Phase 계획은 아래 개별 파일에 YAML frontmatter + 내용을 가진다 (AGENTS.md §4.1). Phase 7은 2026-12-14 종료 재리뷰에서 합격 처리했고, Phase 8은 2026-12-14 종료 판정에서 합격 처리했다.
 > `status: ready_for_implementation` 은 **사용자 승인 후에만** 전환.
 
 ## Phase 인덱스
@@ -16,7 +16,7 @@
 | 5 | [`06_phase5_generate.md`](06_phase5_generate.md) | 생성 + 3계층 citation 검증 + 거절·오류 상태 | Phase 4 통과 |
 | 6 | [`07_phase6_eval.md`](07_phase6_eval.md) | 골든셋 평가 (retrieval@k, citation p·r, refusal) | Phase 5 통과 |
 | 7 | [`08_phase7_provider_ops.md`](08_phase7_provider_ops.md) | Provider 추상화 완성 + 운영 정리 | **합격 (2026-12-14)** |
-| 8 | [`09_phase8_index_validation_eval.md`](09_phase8_index_validation_eval.md) | 수집 문서 11건 원문·조문 대조, 색인, 평가셋 개정·재측정 | **사용자 승인 대기** |
+| 8 | [`09_phase8_index_validation_eval.md`](09_phase8_index_validation_eval.md) | 수집 문서 11건 원문·조문 대조, 색인, 평가셋 개정·재측정 | **합격 (2026-12-14, 사용자 승인 대기)** |
 
 ## 전체 흐름
 

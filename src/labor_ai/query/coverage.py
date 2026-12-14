@@ -6,6 +6,9 @@ being answered from whatever other statute happens to be indexed.
 
 Only names in KNOWN_LAWS are recognised. A question that names no known statute, or names
 at least one indexed statute, keeps the normal retrieval flow.
+
+The same names also limit retrieval (search_scope): a question about one statute should not
+have its context filled with look-alike provisions of another.
 """
 
 from __future__ import annotations
@@ -90,6 +93,26 @@ def named_laws(question: str) -> list[str]:
         if name not in ordered:
             ordered.append(name)
     return ordered
+
+
+def search_scope(question: str) -> list[str]:
+    """Return the statutes retrieval should be limited to, or an empty list for no limit.
+
+    A named act brings its enforcement decree and rule with it, because questions about an
+    act are often answered there. A named decree or rule stands alone. Several named
+    statutes give the union. A question naming no known statute is not limited.
+    """
+    scope: list[str] = []
+    for name in named_laws(question):
+        family = (
+            [name]
+            if name.endswith(_SUBORDINATE)
+            else [name, *(f"{name} {suffix}" for suffix in _SUBORDINATE)]
+        )
+        for member in family:
+            if member not in scope:
+                scope.append(member)
+    return scope
 
 
 def unindexed_named_laws(session: Session, question: str, as_of: date) -> list[str]:

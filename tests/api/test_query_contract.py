@@ -70,12 +70,24 @@ class FakeRetriever:
     def __init__(self, session: object, settings: Settings, active_model_version: str) -> None:
         self.active_model_version = active_model_version
 
-    def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+    def search(
+        self,
+        vector: list[float],
+        as_of: date,
+        k: int,
+        law_names: list[str] | None = None,
+    ) -> RetrievalOutcome:
         return RetrievalOutcome([CHUNK], "ok", 1)
 
 
 class MismatchRetriever(FakeRetriever):
-    def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+    def search(
+        self,
+        vector: list[float],
+        as_of: date,
+        k: int,
+        law_names: list[str] | None = None,
+    ) -> RetrievalOutcome:
         raise ModelVersionMismatchError(
             "active model versions ['indexed-v1'] do not match query model query-v2"
         )
@@ -252,7 +264,13 @@ def test_query_k_defaults_to_ten_and_explicit_k_is_kept(
     seen: list[int] = []
 
     class RecordingRetriever(FakeRetriever):
-        def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+        def search(
+            self,
+            vector: list[float],
+            as_of: date,
+            k: int,
+            law_names: list[str] | None = None,
+        ) -> RetrievalOutcome:
             seen.append(k)
             return super().search(vector, as_of, k)
 
@@ -280,7 +298,13 @@ def test_legal_advice_request_is_refused_before_any_model_call(
             return super().embed(texts)
 
     class CountingRetriever(FakeRetriever):
-        def search(self, vector: list[float], as_of: date, k: int) -> RetrievalOutcome:
+        def search(
+            self,
+            vector: list[float],
+            as_of: date,
+            k: int,
+            law_names: list[str] | None = None,
+        ) -> RetrievalOutcome:
             calls.append("search")
             return super().search(vector, as_of, k)
 
@@ -430,6 +454,11 @@ def test_refused_external_request_never_builds_or_calls_the_provider(
             built.append("claude")
 
     monkeypatch.setattr(routes, "ClaudeProvider", TrackingClaude)
+    # Counted before and after: the database may already hold rows from real external calls.
+    external_rows = (
+        select(func.count()).select_from(AnswerAudit).where(AnswerAudit.external_llm_used.is_(True))
+    )
+    before = connection.execute(external_rows).scalar_one()
 
     response = query_client.post("/query", json={"q": "질문", "provider": "claude"})
 
@@ -437,11 +466,4 @@ def test_refused_external_request_never_builds_or_calls_the_provider(
     assert response.json()["detail"] == {"state": "provider_not_allowed"}
     assert built == []
     # A refused request writes no audit row claiming an external call.
-    assert (
-        connection.execute(
-            select(func.count())
-            .select_from(AnswerAudit)
-            .where(AnswerAudit.external_llm_used.is_(True))
-        ).scalar_one()
-        == 0
-    )
+    assert connection.execute(external_rows).scalar_one() == before
