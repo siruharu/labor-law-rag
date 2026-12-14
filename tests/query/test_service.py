@@ -701,6 +701,7 @@ def test_sanction_question_requests_cross_article_evidence_and_audits_it(db_sess
     assert params["cross_article_max"] == 2
     assert params["cross_article_added"] == 1
     assert params["cross_article_dropped_count"] == 3
+    assert params["cross_article_suppressed"] is False
     assert [(ref["article_no"], ref["retrieval_origin"]) for ref in audit.retrieved_refs] == [
         ("26", "dense"),
         ("110", "cross_article"),
@@ -774,3 +775,34 @@ def test_switched_off_setting_never_requests_cross_article_evidence(
         select(AnswerAudit).where(AnswerAudit.request_id == result.request_id)
     )
     assert audit is not None and audit.retrieval_params["cross_article_triggered"] is False
+
+
+class SuppressedRetriever(FakeRetriever):
+    def search(self, vector, as_of, k, **kwargs) -> RetrievalOutcome:
+        return RetrievalOutcome([retrieved()], "ok", 1, cross_article_suppressed=True)
+
+
+@pytest.mark.db
+def test_audit_records_that_the_penalty_lookup_was_suppressed(db_session) -> None:
+    service = QueryService(
+        db_session,
+        Settings(),
+        SuppressedRetriever(),
+        Prompter(Settings(), Counter()),
+        GroundedProvider(),
+    )
+
+    result = service.run(
+        "해고 예고를 하지 않으면 어떤 처벌을 받나요?", date(2026, 2, 1), [1.0] * 1024
+    )
+
+    audit = db_session.scalar(
+        select(AnswerAudit).where(AnswerAudit.request_id == result.request_id)
+    )
+    assert audit is not None
+    params = audit.retrieval_params
+    assert params["cross_article_triggered"] is True
+    assert params["cross_article_suppressed"] is True
+    assert params["cross_article_added"] == 0
+    # An audit-only fact: the API response does not carry it.
+    assert all("cross_article_suppressed" not in item for item in result.retrieved)

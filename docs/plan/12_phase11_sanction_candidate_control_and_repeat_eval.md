@@ -1,21 +1,24 @@
 ---
 phase: 11
 owner: claude
-status: 사용자 승인 대기
+status: 최종 합격 — 사용자 승인 대기 (2026-12-14)
 estimated: 0.5~2일
 entry_criteria:
   - Phase 10이 사용자 승인되고 `docs/review/2026-12-14_phase10_codex_review.md`의 최종 판정이 유지된다.
   - 현재 색인·Ollama·DB 평가 환경과 Phase 10의 조건을 Claude가 확인한다.
   - 아래의 질문셋 변경안과 보강 후보 억제 규칙을 사용자가 승인한다.
 exit_criteria:
-  - `#3` 보강 후보 억제 규칙이 구현·단위 테스트되고, 보강된 조문과 탈락 조문이 요청별 audit/API 계약에 일관되게 기록된다.
+  - `#3` 보강 후보 억제 규칙이 구현·단위 테스트되고, 보강된 조문·탈락 조문·seed 제재 조문으로 인한 억제가 요청별 audit에 구분되어 기록된다. API의 `retrieved`는 조각 목록 계약을 유지하므로 `cross_article_suppressed`를 노출하지 않는다.
   - `q041`에서 제110조 보강 가능성이 유지되고, `q054`의 제44조·제46조 후보가 새 규칙에서 어떻게 처리되는지 문항별 결과로 증명된다.
   - 승인된 `q027`·`q036`·`q048` 질문셋 표현 수정이 dataset hash와 함께 기록되고, 기존 dataset을 덮어쓰지 않는 비교 자료가 남는다.
   - 같은 최종 질문셋과 같은 DB 상태에서 보강 규칙 적용 전 archive 사본 3회와 적용 후 코드 3회를 `eval/run.py --repeats 3`으로 실행하고, 문항별 `repeat_summary`와 q026·q046을 포함한 분포를 평가 산출물에 기록한다.
   - `make check`와 Phase 11에 추가된 관련 테스트가 Claude의 실행 기록에서 통과한다.
   - 구현 노트에 수정 파일, 명령·결과, 원 계획과 다른 결정, 막힌 지점을 기록하고 Codex 리뷰가 가능한 상태로 넘긴다.
+
+재리뷰 결과(2026-12-14): Must-fix 2건 해소, Phase 11 최종 합격·사용자 승인 대기. `cross_article_suppressed`는 audit 전용으로 수용하고, 리뷰 뒤 재측정은 보강 선택이 바뀌지 않았으므로 생략을 수용한다. 롤백 행/HNSW 문제는 fixture 완화 후 테스트 전용 DB·vacuum/reindex 후속 과제로 이관한다.
 touches:
   - src/labor_ai/retrieve/pgvector.py
+  - src/labor_ai/query/service.py
   - tests/retrieve/test_pgvector.py
   - eval/dataset.jsonl
   - eval/runs/*.json
@@ -26,6 +29,16 @@ learning_notes:
 ---
 
 # Phase 11 — 제재 근거 후보 제어와 반복 평가
+
+## 사전 검토 반영 — 2026-12-14
+
+사용자 승인에 따라 구현을 시작한다. 사전 검토의 결정은 다음과 같다.
+
+- §2의 “상위에 무관한 제재 조문만 있고 정답 제재 조문은 검색되지 않는 처벌 질문” 문항은 추가하지 않는다. 이 유형의 dense 검색 결과를 현재 확인할 수 없고 Ollama를 호출하지 않는 범위이므로, 해당 한계를 구현·평가 문서에 기록한다.
+- §3에 따라 q036은 필수 표현만 바꾸지 않고 특정 항목을 묻도록 질문을 변경한다. 법령명 `근로기준법 시행령`은 유지하고 제재 표현은 넣지 않는다.
+- q027은 질문을 유지하고 기대 표현을 답변의 핵심인 `30일분 이상의 평균임금` 하나로 정리한다.
+- q048은 질문과 법령명 없는 형식을 유지하고 기대 표현을 조문 본문에 있는 수치 `20일`로 정리한다.
+- 세 문항의 `gold_citations`와 나머지 문항은 변경하지 않는다.
 
 ## 1. 범위
 
