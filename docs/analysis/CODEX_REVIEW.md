@@ -392,3 +392,54 @@ Phase 9·10 은 전체 질문셋을 3번 따로 실행했고, 이 계획은 한 
 
 - 제외된 공개 저장소 정비 (README 의 Phase 8~10 반영, LICENSE, CI, 옛 커밋 해시) 는 다음 Phase 후보로 남는다. README 는 현재 Phase 10 의 설정 (`CROSS_ARTICLE_*`) 을 설명하지 않는다 — 확인은 하지 않았으므로 확인 못 함.
 - GitHub: 이 Phase 는 `phase-10-cross-article-evidence` 위에 새 브랜치로 쌓고 이슈 #3·#4·#5 에 연결한다.
+
+---
+
+## Phase 12 계획 사전 검토 (Claude, 2026-12-14)
+
+대상: `docs/plan/13_phase12_test_isolation_and_missed_sanction_eval.md` (draft). 저장소 코드와 개발 DB 를 직접 확인한 결과다.
+
+### 1. 테스트 DB 연결 지점 — touches 가 부족하다
+
+- `db_session` fixture 는 `tests/conftest.py` 에 없다. 같은 내용이 `tests/audit`, `tests/db`, `tests/embedding`, `tests/ingest`, `tests/query`, `tests/retrieve` 의 `conftest.py` 6곳에 복제돼 있고, 모두 `Settings().database_url` (개발 DB) 로 연결한 뒤 롤백한다. `tests/api/test_query_contract.py` 는 자체 `connection` fixture 로 같은 URL 에 붙는다.
+- 따라서 touches 에 `tests/audit/`, `tests/db/`, `tests/embedding/`, `tests/ingest/`, `tests/api/` 가 필요하다. fixture 를 `tests/conftest.py` 한 곳으로 모으는 것을 권고한다 (연결 대상 검사를 한 군데에서 강제할 수 있다).
+- 앱 코드는 `Settings.database_url` 하나만 쓴다 (`src/labor_ai/core/config.py`, `main.py`, `api/routes.py`, `audit/retention.py`). 테스트 전용 URL 을 받는 방법 (별도 환경 변수 또는 설정 필드) 은 `src/labor_ai/core/config.py` 를 건드릴 수 있다 — touches 에 넣거나, 테스트 쪽에서만 환경 변수를 읽도록 정해야 한다.
+
+### 2. 빈 테스트 DB 에서 드러날 수 있는 숨은 의존
+
+- 현재 DB 테스트는 실제 색인 (13개 버전) 이 들어 있는 개발 DB 위에서 fixture 를 추가해 돈다. `tests/query/test_coverage.py` 처럼 실제 법령명 ("근로기준법") 으로 fixture 를 심는 테스트도 있다. 빈 DB 에서 같은 결과가 나오는지는 확인하지 않았다.
+- 전용 테스트 DB 는 migration 으로 스키마만 만든 빈 DB 가 된다. 첫 실행에서 실패하는 테스트가 나오면 "실제 데이터에 기대고 있던 테스트" 로 분류해 구현 노트에 기록하는 단계를 계획에 넣기를 권고한다. 부수 효과로 매 실행이 빈 DB migration 검사를 겸한다.
+
+### 3. 평가 DB 분리는 비용이 크고 이득이 불분명하다 — 제외 권고
+
+- `eval/run.py` 는 앱을 같은 프로세스에서 호출하고 (`TestClient`), 같은 `database_url` 로 색인을 읽고 audit 을 쓴 뒤 `audit_attempts_lookup()` 으로 그 audit 행을 다시 읽는다. 평가는 **실제 색인이 필요하다.** 평가 DB 를 분리하려면 색인 (조문·chunk·embedding) 을 복제하거나 다시 색인해야 하고, 두 DB 의 색인이 같다는 것을 매번 보장해야 한다.
+- 현재 개발 DB 의 `answer_audit` 는 2,306행 (2026-12-12 ~ 12-14) 이고 DB 전체 크기는 46 MB 다 (2026-12-14 조회). 평가 행은 run 파일의 `request_id` 로 식별할 수 있다.
+- 평가 audit 행은 §5 의 q046 조사에서 쓰는 원자료이기도 하다.
+- Phase 11 에서 관찰된 문제는 테스트의 롤백 행이었고, 평가 audit 행이 문제를 일으킨 관찰은 없다. **이번 Phase 에서는 테스트 DB 분리만 하고 평가 DB 분리는 제외**하기를 권고한다. 필요하면 "run 파일의 request_id 로 평가 audit 행을 지우는 절차" 를 문서화하는 정도가 최소 대안이다.
+
+### 4. 과억제 0단계는 Ollama 없이 할 수 없다
+
+- 질문을 벡터로 바꾸는 데 Ollama 의 `bge-m3` 가 필요하다. "Ollama 호출 없이" 가 아니라 **"생성 모델 호출 없이 (임베딩 호출만)"** 로 고쳐야 한다.
+- 0단계는 개발 DB 의 실제 색인에서 읽기 전용으로 실행한다 (테스트 DB 는 비어 있다).
+- 후보 질문은 조문 본문에서 기계적으로 찾을 수 있다: 벌칙 조문이 참조하는 행위 조문 가운데, 그 행위를 묻는 질문의 dense 상위 5건에 **다른** 벌칙 조문이 들어오는 경우. 후보 질문 문장은 Claude 가 초안을 내고 Codex 가 확정하는 순서를 권고한다.
+
+### 5. q046 조사에 쓸 원자료는 계획이 가정한 것보다 많다
+
+- `answer_audit` 에 q046 질문의 행이 28개 있다 (같은 주제 표현으로 조회, 2026-12-14). 행마다 `retrieved_refs`, `retrieval_params`, `citations_resolved`, `answer`, `generation_attempts`, `failed_generations` (인용 검증에 실패한 생성의 원문) 가 있다.
+- 프롬프트 원문은 저장되지 않고 `prompt_hash` 만 있다. 다만 프롬프트는 검색 결과로부터 결정적으로 만들어지므로 생성 호출 없이 다시 구성해 hash 로 대조할 수 있다.
+- 계획 §3.4 의 "원자료 부재" 분류는 이 자료를 확인한 뒤에 적용해야 한다.
+
+### 6. HNSW 원인은 관찰이 아니라 통제 실험으로 확인할 수 있다
+
+- 계획은 "반복 테스트 전후를 관찰하되 원인은 확정하지 않는다" 이다. 전용 테스트 DB 가 생기면 더 직접적인 실험이 가능하다: 대상 테이블의 autovacuum 을 끄고, 같은 벡터 근처에 행을 넣고 롤백하기를 N 번 반복하면서 k 건 요청에 대한 반환 건수를 기록한 뒤, `VACUUM` 후 다시 잰다. 롤백 횟수에 따라 반환 건수가 줄고 vacuum 뒤 회복되면 추정이 확인되고, 그렇지 않으면 기각된다.
+- 전용 DB 로 옮겨도 롤백 행은 계속 쌓인다 (분리는 개발 데이터와의 간섭만 없앤다). 테스트 세션 시작 시 테스트 DB 를 비우고 다시 만드는 것 (또는 세션 종료 시 vacuum) 이 필요한지 이 실험 결과로 정하기를 권고한다.
+- 세션 설정 `hnsw.iterative_scan=strict_order`, `hnsw.max_scan_tuples=20000`, `hnsw.ef_search=40` 이 반환 건수에 미치는 영향도 같은 실험에서 기록할 수 있다. 공식 문서와의 대조는 하지 않았다 (확인 못 함).
+
+### 7. 사용자 결정 항목에 대한 Claude 권고
+
+| 계획 §7 항목 | 권고 |
+|---|---|
+| 2. 별도 DB 대 스키마 | 같은 서버의 별도 데이터베이스. 개발 DB 역할에 생성 권한이 있다 (조회로 확인). 스키마 분리는 migration·extension 설정이 복잡해진다 |
+| 3. 평가의 audit 쓰기 | 이번 Phase 에서 제외 (§3) |
+| 4. 과억제 문항 확인 시 | 문항 추가와 `--repeats 3` 측정까지 이번 Phase 에서 진행 (확인된 문항이 있을 때만) |
+| 5. q046 생성 재호출 | 조사만. 로컬 Ollama 재호출 실험은 조사 결과를 본 뒤 따로 승인 |
