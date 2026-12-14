@@ -2,7 +2,7 @@
 phase: 7
 reviewer: codex
 date: 2026-12-13
-status: changes_requested
+status: passed
 ---
 
 # Phase 7 Provider·운영 구현 리뷰
@@ -153,3 +153,59 @@ external: bool
 ### 문서 검토 결론
 
 학습 노트는 승인 가능하다. plan `touches`와 ARCHITECTURE §6은 실제 코드와 맞도록 수정해야 하며, 이 두 문서 정합성 문제와 실제 Claude 성공 smoke 미검증 때문에 Phase 7 종료 판정은 보류한다.
+
+## 종료 재리뷰 — 2026-12-14
+
+### 1. 직전 Must-fix·Should-fix 대조
+
+- **M1 실제 Claude 성공 응답 검증: 해소.** `eb214d2`의 기록에 따르면 실제 계정으로 `claude-opus-5-5` 요청이 성공했고, `output_config.effort`, beta header, `fallbacks="default"` 조합이 `200` 응답을 반환했다. 실제 provider 통합 테스트 3건이 통과했고 답변의 인용 검증도 통과했다. 실제 `/query` smoke 1회도 `200 / state=ok / grounding_ok=true`와 `external_llm_used=true`를 기록했다.
+- **S1 plan `touches`: 해소.** `4f34284`에서 실제 수정 범위와 `docs/learning/rag_evaluation.md`가 계획에 반영됐다. 사용자 승인 기록과 커밋의 변경 내용이 일치한다.
+- **S2 ARCHITECTURE §6: 해소.** `4f34284`에서 실제 계약인 `generate(messages) -> Reply`, `external: bool`, Settings 기반 옵션, 오류·감사 의미와 구현 경로를 반영했다. 현재 provider 계약과 일치한다.
+
+실제 API에서는 `stop_reason=refusal`, `max_tokens`, citation 실패 후 재생성, 서버 fallback의 실제 발동을 관측하지 못했고, 실제 API 장애가 `/query`에서 503으로 변환되는 경로도 실행하지 않았다. 이는 fake client 테스트와 provider 오류 매핑 코드·기존 API 계약 테스트로 검증된 비차단 한계로 **수용**한다. 실제 API가 해당 경로까지 검증됐다고 주장하지 않는다.
+
+외부 원문 전송의 법적 허가 문구는 여전히 **확인 못 함**이다. 2026-12-13 사용자 승인으로 근로기준법 제26조와 테스트 질문을 이번 검증에 한해 전송했고, `ALLOW_EXTERNAL_LLM=false` 기본값과 요청 전 opt-in 게이트는 유지된다. 이를 잔여 리스크 수용 근거로 삼되, 국가법령정보센터가 모든 AI 전송을 명시적으로 허가했다는 판정은 하지 않는다.
+
+### 2. Phase 7 exit criteria
+
+| 기준 | 판정 | 근거·범위 |
+|---|---|---|
+| Claude 전환 후 `/query` 동일 인터페이스 | **충족** | 실제 `/query` 1회가 200/ok, 기존 응답 키, citation·grounding·audit을 확인했다. Claude 골든셋 전체 측정은 아님 |
+| 외부 LLM 차단 시 403 `provider_not_allowed` | **충족** | API 계약 테스트와 provider 생성 전 gate 테스트 |
+| `external_llm_used` 정확 기록 | **충족** | 실제 smoke에서 `true`, 생성 전 종료·실패 시도는 테스트로 확인 |
+| Dockerfile 예시·Ollama 네트워크 가이드 | **충족** | README 및 구현 기록의 빌드·`/health` 확인 |
+| audit 보존 CLI 삭제·마스킹 | **충족** | 테스트와 dry-run 기록 |
+| 학습 노트 전체 체크 | **충족** | 세 학습 노트 존재·대조 완료 |
+
+**최종 판정: 합격.** Phase 7은 `passed`로 종료한다. 위의 실제 API 미관측 경로와 단회 smoke·지연 측정은 제한사항으로 수용하며, 성능·거절 안정성·fallback 발동에 관한 일반화 주장은 하지 않는다.
+
+### 3. 이월 결정
+
+#### (a) 2026-12-13 수집 법령 11건의 색인과 골든셋
+
+**보류.** 현재 11건은 `job.status=done`이나 `index_state=pending`이고 조문 파싱 정확성도 검토하지 않았다. 다음 작업에서 원문·조문 대조와 index build를 먼저 수행한 뒤 `eval/dataset.jsonl`을 별도 변경한다.
+
+- q026은 최저임금이 색인되면 거절형이 아니라 답변형으로 바뀌므로 gold citation과 expected phrases를 새로 정한다.
+- q027도 퇴직급여법이 색인되면 현재 `must_refuse=true`를 유지할 수 없으므로 정확한 조문 확인 후 gold citation·phrases를 추가한다.
+- 색인 후에도 q029와 q031은 별도 정책 여부를 다시 평가한다.
+
+#### (b) Ollama `num_predict` 잘림 검사
+
+**보류.** Claude와 Ollama 사이의 잘림 처리 비대칭은 개선 후보지만 Phase 7 exit blocker는 아니다. Ollama 응답의 종료 신호가 실제 버전에서 잘림을 의미하는 조건을 공식 문서와 fixture로 먼저 고정한 뒤 provider와 회귀 테스트를 함께 수정한다.
+
+#### (c) q026·q029·q031 거절 결정론화
+
+- **q026: 보류.** 11건 색인 여부에 따라 기대 결과가 바뀌므로 색인·질문셋 결정 뒤 판단한다.
+- **q029: 보류.** 존재하지 않는 조문 번호 판정 정책은 Phase 7 범위가 아니다. 실제 오답 관측 시 조문 존재성 gate의 범위를 다시 승인받는다.
+- **q031: 하지 않는다.** 비법령 주제 전반을 분류기로 확장하는 것은 MVP 범위를 넓힌다. 현재 골든셋의 관측 한계로 남긴다.
+
+### 4. REQUIREMENTS §6 MVP Done 대조
+
+1. **충족.** `make up`으로 PostgreSQL+pgvector를 기동하고 `alembic upgrade head`가 성공한 기록이 있다.
+2. **충족.** 4개 법령의 본법·시행령·시행규칙 12건이 `job.status=done`이다. 11건의 pending 색인은 수집 완료 조건과 다르다.
+3. **충족.** `eval/run.py`가 32문항(요구사항의 최소 30문항)을 실행해 결과 JSON을 산출했다.
+4. **충족.** `docs/evaluation/mvp_baseline_2026-12-12.md`에 실측값, 비교 대상, 하드웨어·Ollama 버전·모델 태그가 있다.
+5. **충족.** `docs/learning/`에 Phase 1–6 학습 노트가 각 1개 이상 있다.
+6. **충족.** Claude의 선행 리뷰 노트와 Codex의 Phase 리뷰 노트가 존재하며 본 절로 Phase 7 Codex 승인을 기록한다.
+
+REQUIREMENTS §6의 여섯 항목은 현재 기록 기준 모두 충족한다. 이는 MVP Done의 재현 가능한 측정·문서·리뷰 조건을 판정한 것이며, 새 11건의 색인 완료나 Claude 골든셋 품질 측정을 의미하지 않는다.

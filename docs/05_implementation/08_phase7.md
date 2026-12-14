@@ -1,6 +1,6 @@
 ---
 phase: 7
-status: review_requested        # 구현·단위 테스트 완료, 실제 Claude API 호출은 미검증. 미커밋
+status: passed
 ---
 
 # Phase 7 구현 기록 — Provider 추상화 + 운영 정리
@@ -243,4 +243,24 @@ REQUIREMENTS §6 MVP Done 2번 ("4개 법령 수집 완료") 과 §1 의 "본법
 - 재생성 경로 (인용 검증 실패 후 2차 호출), `stop_reason=refusal`·`max_tokens` 경로는 실제 API 에서 발생하지 않아 가짜 클라이언트 테스트로만 검증돼 있다.
 - 지연·토큰 수치는 각 1회 관측이며 성능 주장이 아니다.
 - 누적 실제 호출: 성공 생성 4회 안팎 (테스트 2 + 기록용 2 + `/query` 1, 잘못된 키 1회는 거절). 비용은 Console 사용량 화면에서 확인해야 하며 여기서는 측정하지 않았다.
+
+## Codex 종료 재리뷰 결과 (2026-12-14) — Phase 7 합격
+
+이번 리뷰부터 사용자 지시 (2026-12-14) 로 Claude 가 `codex exec` 로 Codex 를 직접 실행했다 (codex-cli 0.177.3, sandbox `workspace-write`). Codex 는 리뷰 문서와 `docs/plan/00_phases.md`, `docs/plan/08_phase7_provider_ops.md` 의 상태만 수정했고 코드·테스트·외부 API 는 실행하지 않았다고 보고했다.
+
+- **판정: 합격 (`passed`).** M1·S1·S2 해소, exit criteria 6개 모두 충족.
+- 실제 API 에서 관측하지 못한 경로 (refusal, max_tokens, 재생성, fallback 발동, `/query` 503) 는 비차단 한계로 수용됐다. 그 경로가 실제 API 로 검증됐다고 주장하지 않는다.
+- 외부 원문 전송의 명시적 허가 문구는 여전히 "확인 못 함" 이며, 사용자 승인에 따른 잔여 리스크로 남는다. 기본값 `ALLOW_EXTERNAL_LLM=false` 유지.
+- REQUIREMENTS §6 MVP Done 6개 항목: Codex 판정상 모두 충족 (새 11건의 색인이나 Claude 골든셋 측정을 뜻하지 않는다).
+
+이월 (Codex 결정):
+
+| 항목 | 결정 |
+|---|---|
+| 새로 수집한 법령 11건 색인·질문셋 개정 | 보류 — 원문·조문 대조와 index build 를 먼저 하고, q026·q027 을 답변형으로 개정 |
+| Ollama `num_predict` 잘림 검사 | 보류 — 공식 종료 신호 확인과 fixture 마련 후 provider·회귀 테스트를 함께 수정 |
+| q026·q029 거절 결정론화 | 보류 |
+| q031 거절 결정론화 | 하지 않는다 (MVP 범위 확장) |
+
+Claude 가 이 판정으로 수정한 코드는 없다.
 

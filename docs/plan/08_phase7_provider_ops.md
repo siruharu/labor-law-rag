@@ -1,7 +1,7 @@
 ---
 phase: 7
 owner: claude        # 2026-12-12 역할 교대 (AGENTS.md §1)
-status: pending_approval
+status: completed        # 2026-12-14 종료 재리뷰 합격 (docs/review/2026-12-13_phase7_codex_review.md)
 estimated: 0.5~1d
 entry_criteria:
   - Phase 6 exit_criteria 전부 충족
