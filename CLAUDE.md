@@ -11,7 +11,7 @@ Labor AI 는 **국가법령정보센터 데이터를 기반으로 한국 고용�
 
 ## 2. 현재 단계
 
-- 단계: **Phase 8 종료 판정 합격, 사용자 승인 대기** (2026-12-14). 상태 정본은 `docs/plan/00_phases.md`.
+- 단계: **Phase 9 계획 작성 완료, 사용자 승인 대기** (2026-12-14). 상태 정본은 `docs/plan/00_phases.md`.
 - **사용자 명시 승인 전에는 다음 Phase 구현 코드를 작성하지 않는다.**
 - 작업 흐름: Research → Analysis → Plan → Review → Approval → Implementation → Test → Evaluation → Learning.
 
