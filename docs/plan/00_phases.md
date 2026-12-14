@@ -17,11 +17,13 @@
 | 6 | [`07_phase6_eval.md`](07_phase6_eval.md) | 골든셋 평가 (retrieval@k, citation p·r, refusal) | Phase 5 통과 |
 | 7 | [`08_phase7_provider_ops.md`](08_phase7_provider_ops.md) | Provider 추상화 완성 + 운영 정리 | **합격 (2026-12-14)** |
 | 8 | [`09_phase8_index_validation_eval.md`](09_phase8_index_validation_eval.md) | 수집 문서 11건 원문·조문 대조, 색인, 평가셋 개정·재측정 | **합격 (2026-12-14, 사용자 승인 대기)** |
+| 9 | [`10_phase9_law_diversity_retrieval.md`](10_phase9_law_diversity_retrieval.md) | 법령명 없는 질의 기준선·법령 단위 다양성 판정 | **구현 없이 종료 판정 (2026-12-14, 사용자 승인 대기)** |
+| 10 | [`11_phase10_cross_article_evidence.md`](11_phase10_cross_article_evidence.md) | 조문 간 참조를 이용한 벌칙 근거 확장 실험 | **Phase 9 종료 및 별도 계획 사용자 승인** |
 
 ## 전체 흐름
 
 ```
-Phase 0 ─▶ Phase 1 ─▶ Phase 2 ─▶ Phase 3 ─▶ Phase 4 ─▶ Phase 5 ─▶ Phase 6 ─▶ Phase 7 ─▶ Phase 8
+Phase 0 ─▶ Phase 1 ─▶ Phase 2 ─▶ Phase 3 ─▶ Phase 4 ─▶ Phase 5 ─▶ Phase 6 ─▶ Phase 7 ─▶ Phase 8 ─▶ Phase 9
    │           │           ▲                                                    │
    │           │           │                                                    │
    │           │       MF-02 PoC                                        MVP Done 판정 → 후속 Phase 승인 대기
