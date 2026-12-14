@@ -259,3 +259,13 @@ pytest/httpx, stub adapter, 골든 JSONL을 사용하는 방향은 테스트하�
 - 4개 법령, 30개 이상 골든셋, 평가 결과와 audit 필드의 완료 조건이 일치함
 
 이 조건을 충족하고 사용자가 계획을 승인하면, Codex는 문서 소유권 규칙을 지키며 Phase 0의 지정된 `touches` 경로만 구현하고 테스트 결과를 `docs/05_implementation/` 및 `docs/06_test/`에 기록한다.
+
+## Phase 8 계획 사전 검토 (Claude, 2026-12-14)
+
+대상: `docs/plan/09_phase8_index_validation_eval.md` (Codex 작성, `pending_approval`). 구현을 막는 문제는 없다. 구현 전에 알아 둘 사실 3건.
+
+1. **"저장된 원문 payload" 는 없다.** `document_version` 에는 `raw_source_hash`·`norm_source_hash` 만 있고 원문 본문을 담는 테이블이나 파일이 없다 (`\d document_version`, `src/labor_ai/ingest/service.py` 확인). 따라서 자동 대조는 국가법령정보 Open API (무료, 기존 수집과 같은 경로) 로 **원문을 다시 받아** 해시가 `raw_source_hash` 와 같은지 먼저 확인한 뒤 조문을 비교하는 방식이 된다. 해시가 다르면 수집 이후 원문이 바뀐 것이므로 그 사실을 기록한다. 계획의 "유료 외부 API 미사용" 조건과 충돌하지 않는다.
+2. **q026 (최저임금 금액) 은 답변형이 되기 어려울 수 있다.** 연도별 최저임금액은 법률 조문이 아니라 고용노동부 고시로 정해지고, 고시는 수집 대상이 아니다. 색인 후 DB 에서 금액이 조문에 없음을 확인하면 계획의 위험 요소대로 Codex 가 질문을 바꾸거나 거절형으로 유지할지 정해야 한다. (조문 내용은 색인 후 DB 로 확인한다 — 여기서는 단정하지 않는다.)
+3. **q038 의 고용보험법은 coverage 목록에 이미 있다** (`src/labor_ai/query/coverage.py` 의 `KNOWN_LAWS`). 코드 변경 없이 `law_not_indexed` 문항으로 쓸 수 있다.
+
+`touches` 에 `src/labor_ai/ingest/**` 등이 있으나, 대조에서 결함이 발견되지 않으면 `src/` 는 수정하지 않을 예정이다. 대조 스크립트를 저장소에 남길지 (예: `eval/` 또는 `scripts/`) 는 `touches` 에 해당 경로가 없으므로, 남기지 않고 절차와 결과만 구현 노트에 기록하는 것을 기본으로 한다.

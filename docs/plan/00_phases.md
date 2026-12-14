@@ -16,14 +16,15 @@
 | 5 | [`06_phase5_generate.md`](06_phase5_generate.md) | 생성 + 3계층 citation 검증 + 거절·오류 상태 | Phase 4 통과 |
 | 6 | [`07_phase6_eval.md`](07_phase6_eval.md) | 골든셋 평가 (retrieval@k, citation p·r, refusal) | Phase 5 통과 |
 | 7 | [`08_phase7_provider_ops.md`](08_phase7_provider_ops.md) | Provider 추상화 완성 + 운영 정리 | **합격 (2026-12-14)** |
+| 8 | [`09_phase8_index_validation_eval.md`](09_phase8_index_validation_eval.md) | 수집 문서 11건 원문·조문 대조, 색인, 평가셋 개정·재측정 | **사용자 승인 대기** |
 
 ## 전체 흐름
 
 ```
-Phase 0 ─▶ Phase 1 ─▶ Phase 2 ─▶ Phase 3 ─▶ Phase 4 ─▶ Phase 5 ─▶ Phase 6 ─▶ Phase 7
+Phase 0 ─▶ Phase 1 ─▶ Phase 2 ─▶ Phase 3 ─▶ Phase 4 ─▶ Phase 5 ─▶ Phase 6 ─▶ Phase 7 ─▶ Phase 8
    │           │           ▲                                                    │
    │           │           │                                                    │
-   │           │       MF-02 PoC                                        MVP Done 판정
+   │           │       MF-02 PoC                                        MVP Done 판정 → 후속 Phase 승인 대기
 ```
 
 각 Phase 는 **Claude 리뷰 → Codex Must-fix 처리 → 사용자 승인 → 다음 Phase 시작** 흐름.
