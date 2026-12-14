@@ -1,7 +1,7 @@
 ---
 phase: 9
 owner: claude
-status: pending_approval
+status: closed_no_implementation_pending_user_approval
 estimated: 0.5~2d
 entry_criteria:
   - Phase 8이 `docs/review/2026-12-14_phase8_codex_review.md`의 2026-12-14 종료 판정에서 합격했다.
@@ -31,6 +31,12 @@ touches:
 learning_notes:
   - docs/learning/retrieval_diversity_and_evaluation_variance.md
 ---
+
+## Phase 9 종료 판정 — 2026-12-14 Codex 리뷰
+
+0단계 세 run에서 다른 법령이 정답 법령을 밀어내는 법령 단위 다양성 실패는 재현되지 않았다. q041의 정답 제110조가 context seed에서 탈락한 것은 재현됐지만, top-10이 모두 근로기준법 계열이고 제110조 본문이 조문 번호 참조 중심인 별도 구조 문제다. 따라서 이 Phase에는 법령별 상한·후보 과수집·하이브리드 검색을 구현하지 않는다.
+
+q041 대응은 [`11_phase10_cross_article_evidence.md`](11_phase10_cross_article_evidence.md)의 후속 Phase로 분리한다. q048은 dataset 기대 표현 문제로 이번 기준선 hash를 보존하기 위해 수정하지 않는다. q046과 q026은 검색이 아닌 생성 변동 사례로 별도 기록한다. 상세 판정은 [`../review/2026-12-14_phase9_codex_review.md`](../review/2026-12-14_phase9_codex_review.md)를 따른다.
 
 # Phase 9 — 법령명 없는 질의의 법령 단위 검색 다양성 실험
 
@@ -95,7 +101,9 @@ Phase 8의 남은 한계는 법령명을 쓰지 않은 질의가 전체 색인�
 - threshold 미달 결과를 전체 검색으로 되돌리는 동작은 바꾸지 않는다. 범위 raw 결과와 threshold 결과의 기존 계약을 보존한다.
 - 반복 실행 중 Ollama 출력이 달라질 수 있다. 검색 결과와 생성 결과를 분리해 기록하고, 단일 run을 대표값으로 선정하지 않는다.
 
-## 7. 사용자 승인·결정 필요 항목
+## 7. 사용자 승인 반영 — 2026-12-14
+
+사용자는 0단계 문항 설계와 조건부 구현 범위를 승인했다. 이에 따라 아래 1~4항은 승인된 결정으로 기록한다.
 
 1. 0단계용 법령명 없는 답변형 12문항(네 본법 × 3), 거절형 추가 없음이라는 설계를 승인할 것인지.
 2. 0단계 기준선 측정 후 실패가 재현될 때에만 구현으로 진행하고, 재현되지 않으면 구현 없이 Phase 9를 닫는 조건부 범위를 승인할 것인지.

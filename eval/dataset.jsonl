@@ -36,3 +36,15 @@
 {"id":"q036","q":"근로기준법 시행령 제27조의2에 따른 임금명세서 기재사항 중 하나는 무엇인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법 시행령","article_no":"27-2"}],"expected_phrases":["임금지급일"],"must_refuse":false}
 {"id":"q037","q":"남녀고용평등법 시행령상 직장 내 성희롱 예방 교육은 얼마나 자주 해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령","article_no":"3"}],"expected_phrases":["연 1회 이상"],"must_refuse":false}
 {"id":"q038","q":"고용보험법상 구직급여 수급 요건은 무엇인가요?","as_of":"2026-12-12","gold_citations":[],"expected_phrases":[],"must_refuse":true}
+{"id":"q039","q":"퇴직한 근로자가 사용증명서를 청구하면 사용자는 언제 내주어야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"39"}],"expected_phrases":["즉시"],"must_refuse":false}
+{"id":"q040","q":"근로자 명부와 근로계약에 관한 중요한 서류는 얼마나 보존해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"42"}],"expected_phrases":["3년간"],"must_refuse":false}
+{"id":"q041","q":"15세 미만인 사람을 취직시키면 어떤 처벌을 받을 수 있나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"110"}],"expected_phrases":["2년 이하의 징역"],"must_refuse":false}
+{"id":"q042","q":"최저임금은 매년 언제까지 결정해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"최저임금법","article_no":"8"}],"expected_phrases":["매년 8월 5일까지"],"must_refuse":false}
+{"id":"q043","q":"고시된 최저임금은 언제부터 효력이 발생하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"최저임금법","article_no":"10"}],"expected_phrases":["다음 연도 1월 1일부터"],"must_refuse":false}
+{"id":"q044","q":"최저임금을 근로자에게 알리기 위해 사업주는 어디에 게시해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"최저임금법","article_no":"11"}],"expected_phrases":["근로자가 쉽게 볼 수 있는 장소"],"must_refuse":false}
+{"id":"q045","q":"근로자가 퇴직하면 퇴직금은 언제까지 지급해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법","article_no":"9"}],"expected_phrases":["14일 이내"],"must_refuse":false}
+{"id":"q046","q":"퇴직연금 급여를 담보로 제공할 수 있는 주택 구입 요건은 무엇인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법 시행령","article_no":"2"}],"expected_phrases":["무주택자인 가입자가 본인 명의로 주택을 구입하는 경우"],"must_refuse":false}
+{"id":"q047","q":"퇴직연금 적립금이 기준에 미달하면 부족분은 언제까지 얼마나 해소해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법 시행령","article_no":"7"}],"expected_phrases":["3분의 1 이상","1년 이내"],"must_refuse":false}
+{"id":"q048","q":"배우자의 임신과 출산을 이유로 신청할 수 있는 휴가는 며칠인가요?","as_of":"2026-12-12","gold_citations":[{"law_name":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률","article_no":"18-2"}],"expected_phrases":["20일의 휴가"],"must_refuse":false}
+{"id":"q049","q":"직장 내 고충 신고를 접수하면 사업주는 며칠 이내에 처리하거나 노사협의회에 맡겨야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령","article_no":"18"}],"expected_phrases":["10일 이내"],"must_refuse":false}
+{"id":"q050","q":"고용에서의 평등과 일ㆍ가정 양립 지원에 관한 사항의 서류는 얼마 동안 보존해야 하나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률","article_no":"33"}],"expected_phrases":["3년간"],"must_refuse":false}
