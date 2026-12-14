@@ -69,6 +69,9 @@ class ItemResult:
     gold_recall_at_k: float | None = None
     top1_similarity: float | None = None
     gold_best_similarity: float | None = None
+    # Chunks appended by article reference (not ranked), and whether one is a gold article.
+    cross_article_count: int = 0
+    cross_article_gold: bool | None = None
     cited: list[list[str]] = field(default_factory=list)
     citation_precision: float | None = None
     citation_recall: float | None = None
@@ -232,15 +235,24 @@ def score_item(item: Item, http_status: int, body: Any, latency_seconds: float) 
             "paragraph_no": entry.get("paragraph_no"),
             "version_id": entry.get("version_id"),
             "similarity": entry.get("similarity"),
+            "origin": entry.get("retrieval_origin", "dense"),
         }
         for entry in retrieved
     ]
+    # Rank and similarity metrics describe vector search only. Chunks added by reference
+    # have no similarity and are counted separately below.
+    added = [entry for entry in retrieved if entry.get("retrieval_origin") == "cross_article"]
+    retrieved = [entry for entry in retrieved if entry.get("retrieval_origin") != "cross_article"]
+    result.cross_article_count = len(added)
     if retrieved:
         result.top1_similarity = float(retrieved[0]["similarity"])
     if item.must_refuse:
         return result
 
     gold = set(item.gold)
+    result.cross_article_gold = any(
+        (entry.get("law_name"), entry.get("article_no")) in gold for entry in added
+    )
     ranked = [(entry.get("law_name"), entry.get("article_no")) for entry in retrieved]
     gold_positions = [index for index, key in enumerate(ranked, start=1) if key in gold]
     result.gold_rank = gold_positions[0] if gold_positions else None
@@ -303,6 +315,11 @@ def aggregate(results: list[ItemResult], k: int) -> dict[str, Any]:
             "mean_reciprocal_rank": _mean(
                 (1 / result.gold_rank) if result.gold_rank else 0.0 for result in answerable
             ),
+        },
+        # Chunks appended by article reference. They are outside every rank metric above.
+        "cross_article": {
+            "added_ids": [result.id for result in results if result.cross_article_count],
+            "gold_added_ids": [result.id for result in results if result.cross_article_gold],
         },
         "citation": {
             "precision": _mean(result.citation_precision for result in answerable),
@@ -442,6 +459,8 @@ def collect_environment(dataset_path: Path, k: int) -> dict[str, Any]:
             "query_embedding_keep_alive": settings.query_embedding_keep_alive,
             "context_max_chunks": settings.context_max_chunks,
             "similarity_threshold": settings.similarity_threshold,
+            "cross_article_evidence_enabled": settings.cross_article_evidence_enabled,
+            "cross_article_max_articles": settings.cross_article_max_articles,
             "embedder_model_version": model_version_from_settings(
                 settings, settings.tokenizer_revision
             ),

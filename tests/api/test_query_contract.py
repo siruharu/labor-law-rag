@@ -173,8 +173,10 @@ def test_query_response_contract(query_client: TestClient, connection: Connectio
             "paragraph_no": "①",
             "effective_date": "2026-01-01",
             "시행일": "2026-01-01",
+            "distance": 0.25,
             "similarity": 0.75,
             "source_url": "https://example.test/law",
+            "retrieval_origin": "dense",
         }
     ]
     audits = connection.scalar(

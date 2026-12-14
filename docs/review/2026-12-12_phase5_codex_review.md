@@ -12,7 +12,7 @@ verdict: 통과 — Must-fix 없음, Should-fix 2건
 
 ## 검증 결과
 
-- `UV_CACHE_DIR=/tmp/labor-ai-uv-cache make check`: 통과
+- `UV_CACHE_DIR= make check`: 통과
 - ruff: 통과
 - mypy: 통과 — 27 source files
 - pytest: **66 passed**, warning 1건

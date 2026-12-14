@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     claude_max_tokens: int = Field(default=16000, ge=1024)
     claude_effort: str = "medium"
     similarity_threshold: float | None = Field(default=None, ge=0, le=1)
+    # When a question asks about a sanction, add the penalty articles of the same statute
+    # version that refer to the retrieved articles by number. 0 articles turns it off too.
+    cross_article_evidence_enabled: bool = True
+    cross_article_max_articles: int = Field(default=2, ge=0)
     audit_retention_days: int = Field(default=90, ge=1)
     # What the retention CLI does with expired answer_audit rows: delete them, or keep the
     # row and blank the question and answer text.

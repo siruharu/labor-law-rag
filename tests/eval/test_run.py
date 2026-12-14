@@ -296,3 +296,68 @@ def test_select_items_filters_and_rejects_unknown_ids(tmp_path: Path) -> None:
     assert [item.id for item in run.select_items(items, [items[1].id])] == [items[1].id]
     with pytest.raises(run.DatasetError, match="unknown item ids"):
         run.select_items(items, ["nope"])
+
+
+def _added(article: str) -> dict[str, object]:
+    """A chunk appended by article reference: no similarity, marked cross_article."""
+    return {
+        "law_name": "근로기준법",
+        "article_no": article,
+        "paragraph_no": None,
+        "version_id": 1,
+        "distance": None,
+        "similarity": None,
+        "retrieval_origin": "cross_article",
+    }
+
+
+def test_chunk_added_by_reference_is_kept_out_of_rank_and_similarity_metrics() -> None:
+    item = run.parse_item(GOOD, 1)
+    body = ok_body("적어도 30일 전에 예고해야 한다 [[3]]", ["26"], ["24", "27"])
+    # The gold article is not among the dense results; it was appended by reference.
+    body["retrieved"] = [*retrieved("24", "27"), _added("26"), _added("110")]
+
+    result = run.score_item(item, 200, body, 1.0)
+
+    assert result.gold_rank is None
+    assert result.gold_recall_at_k == 0.0
+    assert result.gold_best_similarity is None
+    assert result.top1_similarity == pytest.approx(0.7)
+    assert (result.cross_article_count, result.cross_article_gold) == (2, True)
+    # Citations are scored on what was cited, wherever the chunk came from.
+    assert result.citation_precision == 1.0 and result.citation_recall == 1.0
+    assert [entry["origin"] for entry in result.retrieved] == [
+        "dense",
+        "dense",
+        "cross_article",
+        "cross_article",
+    ]
+
+    metrics = run.aggregate([result], k=10)
+    assert metrics["retrieval"]["hit@10"] == 0.0
+    assert metrics["cross_article"] == {"added_ids": ["q1"], "gold_added_ids": ["q1"]}
+    run.threshold_table([result])
+    run.similarity_summary([result])
+
+
+def test_dense_only_payload_reports_no_added_chunk() -> None:
+    item = run.parse_item(GOOD, 1)
+    body = ok_body("적어도 30일 전에 예고해야 한다 [[1]]", ["26"], ["26", "27"])
+
+    result = run.score_item(item, 200, body, 1.0)
+
+    assert result.gold_rank == 1
+    assert (result.cross_article_count, result.cross_article_gold) == (0, False)
+    assert run.aggregate([result], k=10)["cross_article"] == {
+        "added_ids": [],
+        "gold_added_ids": [],
+    }
+
+
+def test_refusal_item_with_only_added_context_has_no_similarity() -> None:
+    item = run.parse_item(REFUSE, 1)
+    body = {"state": "no_match", "answer": "", "citations": [], "retrieved": [_added("110")]}
+
+    result = run.score_item(item, 200, body, 1.0)
+
+    assert result.top1_similarity is None and result.cross_article_count == 1
