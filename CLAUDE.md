@@ -11,8 +11,8 @@ Labor AI 는 **국가법령정보센터 데이터를 기반으로 한국 고용�
 
 ## 2. 현재 단계
 
-- 단계: **Phase 10 최종 합격·사용자 승인 대기** (2026-12-14). Phase 9 법령 단위 다양성은 구현 없이 종료 판정했고, q041 대응은 Phase 10 조문 간 참조 근거 확장으로 진행했다. 남은 Must-fix 3건은 코드·경계 입력·608개 조문 전후 출력 비교로 해결 확인했다. 상태 정본은 `docs/plan/00_phases.md`.
-- **Phase 10은 사용자 승인 전까지 다음 단계로 진행하지 않는다.** q054 비정답 후보 감소는 다음 Phase 후보 Should-fix다.
+- 단계: **Phase 11 최종 합격 — 사용자 승인 대기** (2026-12-14). Phase 10은 최종 합격했으며, q054의 비정답 제재 후보는 Phase 11에서 억제 규칙을 구현·측정했다. q027·q036·q048의 평가 표현 정비와 `--repeats` 문항별 분포 기록도 확인했다. 상태 정본은 `docs/plan/00_phases.md`.
+- **Phase 11 재리뷰에서 audit 억제 원인 기록과 경계 테스트 보강을 확인했다.** `cross_article_suppressed`는 audit 전용으로 수용하고, 롤백 행/HNSW 관찰은 테스트 전용 DB·vacuum/reindex 후속 과제로 이관한다. Phase 10의 q054 비정답 후보 감소를 확인했으며, 공개 저장소 정비는 제외했다.
 - 작업 흐름: Research → Analysis → Plan → Review → Approval → Implementation → Test → Evaluation → Learning.
 
 ## 3. 강제 사항

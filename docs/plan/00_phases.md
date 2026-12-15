@@ -1,8 +1,8 @@
 # Labor AI — 단계별 구현 계획 (MVP)
 
-> 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과, Phase 1 리뷰 통과, Phase 2·3·4 통과, **Phase 5 사용자 승인 (2026-12-12)**. **Phase 10 최종 합격 (2026-12-14, 사용자 승인 대기)**.
+> 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과, Phase 1 리뷰 통과, Phase 2·3·4 통과, **Phase 5 사용자 승인 (2026-12-12)**. **Phase 10 최종 합격 (2026-12-14, 사용자 승인 대기)**. **Phase 11 최종 합격 (2026-12-14, 사용자 승인 대기)**.
 > 전체 Phase 계획은 아래 개별 파일에 YAML frontmatter + 내용을 가진다 (AGENTS.md §4.1). Phase 7은 2026-12-14 종료 재리뷰에서 합격 처리했고, Phase 8은 2026-12-14 종료 판정에서 합격 처리했다.
-> `status: ready_for_implementation` 은 **사용자 승인 후에만** 전환.
+> `status: ready_for_implementation` 은 **사용자 승인 후에만** 전환. Phase 11은 재리뷰에서 최종 합격했으며 사용자 승인 대기다.
 
 ## Phase 인덱스
 
@@ -19,6 +19,7 @@
 | 8 | [`09_phase8_index_validation_eval.md`](09_phase8_index_validation_eval.md) | 수집 문서 11건 원문·조문 대조, 색인, 평가셋 개정·재측정 | **합격 (2026-12-14, 사용자 승인 대기)** |
 | 9 | [`10_phase9_law_diversity_retrieval.md`](10_phase9_law_diversity_retrieval.md) | 법령명 없는 질의 기준선·법령 단위 다양성 판정 | **구현 없이 종료 판정 (2026-12-14, 사용자 승인 대기)** |
 | 10 | [`11_phase10_cross_article_evidence.md`](11_phase10_cross_article_evidence.md) | 조문 간 참조를 이용한 벌칙 근거 확장 실험 | **최종 합격 (2026-12-14, 사용자 승인 대기)** |
+| 11 | [`12_phase11_sanction_candidate_control_and_repeat_eval.md`](12_phase11_sanction_candidate_control_and_repeat_eval.md) | 제재 후보 억제 + 질문셋 표현 정비 + 반복 평가 | **최종 합격 (2026-12-14, 사용자 승인 대기)** |
 
 ## 전체 흐름
 

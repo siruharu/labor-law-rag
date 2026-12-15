@@ -574,9 +574,19 @@ SANCTION_AS_OF = date(2003, 6, 1)
 SANCTION_LAW = "제재 시험법"
 
 
+# These fixtures live on their own pair of axes. Rolled-back test rows stay in the HNSW index
+# as dead entries until autovacuum, and the other fixtures of this file all sit on axis 0:
+# sharing it let their dead entries crowd these results out of the index scan (seen as an
+# intermittent failure after many runs, gone after autovacuum).
+_AXIS = 500
+SANCTION_QUERY = [0.0] * _AXIS + [1.0] + [0.0] * (1023 - _AXIS)
+
+
 def _unit(first: float) -> list[float]:
-    """A unit vector whose cosine similarity to [1, 0, 0, ...] is `first`."""
-    return [first, (1 - first * first) ** 0.5] + [0.0] * 1022
+    """A unit vector whose cosine similarity to SANCTION_QUERY is `first`."""
+    vector = [0.0] * 1024
+    vector[_AXIS], vector[_AXIS + 1] = first, (1 - first * first) ** 0.5
+    return vector
 
 
 def _seed_sanction_law(
@@ -674,7 +684,7 @@ def _seed_sanction_corpus(db_session) -> list[float]:
             ("90", None, "벌칙", "제64조를 위반한 자는 벌금에 처한다.", 0.0),
         ],
     )
-    return [1.0] + [0.0] * 1023
+    return SANCTION_QUERY
 
 
 def _articles(outcome) -> list[tuple[str, str | None, str]]:
@@ -756,18 +766,154 @@ def test_cross_article_follows_only_the_results_that_can_seed_the_context(db_ses
     assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
 
 
+def _seed_suppression_law(db_session) -> list[float]:
+    """Conduct article 64, a penalty article that ranks right below it, and the penalty
+    article and joint-liability rule that refer to article 64 by number."""
+    _seed_sanction_law(
+        db_session,
+        "제재 억제법",
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("107", None, "벌칙", "제36조를 위반한 자는 5년 이하의 징역에 처한다.", 0.9),
+            ("110", None, "벌칙", "제64조를 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+            ("115", None, "양벌규정", "제64조의 위반행위를 하면 법인도 벌한다.", 0.0),
+        ],
+    )
+    return SANCTION_QUERY
+
+
+@pytest.mark.db
+def test_cross_article_adds_nothing_when_a_seed_is_already_a_penalty_article(db_session) -> None:
+    query = _seed_suppression_law(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    # Article 107 is a dense result among the seeds, so article 110 is not attached even
+    # though it refers to the top result. Nothing counts as dropped either.
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert _articles(outcome) == [("64", None, "dense"), ("107", None, "dense")]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (0, 0)
+    assert outcome.cross_article_suppressed is True
+
+    # Not requested at all is a different state from suppressed.
+    assert retriever.search(query, SANCTION_AS_OF, 2).cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_penalty_article_outside_the_seeds_does_not_suppress(db_session) -> None:
+    query = _seed_suppression_law(db_session)
+    retriever = Retriever(db_session, Settings(context_seed_chunks=1), _model_version())
+
+    # With one seed, article 107 is retrieved but is not a seed: article 64 is followed.
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert _articles(outcome) == [
+        ("64", None, "dense"),
+        ("107", None, "dense"),
+        ("110", None, "cross_article"),
+    ]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
+    assert outcome.cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_seed_without_any_referring_penalty_article_is_not_reported_as_suppressed(
+    db_session,
+) -> None:
+    _seed_sanction_law(
+        db_session,
+        "제재 없는법",
+        [
+            # No title at all, and an article nothing refers to.
+            ("1", None, None, "이 법은 근로조건의 기준을 정한다.", 1.0),
+            ("2", None, "정의", "근로자란 임금을 목적으로 근로를 제공하는 사람을 말한다.", 0.9),
+            ("90", None, "벌칙", "제50조를 위반한 자는 벌금에 처한다.", 0.0),
+        ],
+    )
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert _articles(outcome) == [("1", None, "dense"), ("2", None, "dense")]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (0, 0)
+    assert outcome.cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_penalty_seed_of_one_statute_suppresses_the_lookup_for_every_statute(db_session) -> None:
+    # Two statutes share the seeds: one contributes a conduct article with a penalty
+    # article that refers to it, the other a penalty article. The rule is per question.
+    _seed_sanction_law(
+        db_session,
+        "제재 갑법",
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("110", None, "벌칙", "제64조를 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+    _seed_sanction_law(
+        db_session,
+        "제재 을법",
+        [("28", None, "벌칙", "제6조를 위반한 자는 3년 이하의 징역에 처한다.", 0.9)],
+    )
+    query = SANCTION_QUERY
+
+    both = Retriever(db_session, Settings(), _model_version()).search(
+        query, SANCTION_AS_OF, 2, cross_article=True
+    )
+    assert [(item.law_name, item.article_no) for item in both.results] == [
+        ("제재 갑법", "64"),
+        ("제재 을법", "28"),
+    ]
+    assert both.cross_article_suppressed is True and both.cross_article_added == 0
+
+    # Limited to the first statute (and to its top result, so that article 110 is not
+    # itself retrieved), its penalty article is attached as before.
+    scoped = Retriever(db_session, Settings(), _model_version()).search(
+        query, SANCTION_AS_OF, 1, law_names=["제재 갑법"], cross_article=True
+    )
+    assert [item.article_no for item in scoped.results if item.origin != "dense"] == ["110"]
+    assert scoped.cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_several_chunks_of_one_seed_article_count_as_one_source(db_session) -> None:
+    _seed_sanction_law(
+        db_session,
+        "제재 다항법",
+        [
+            ("64", "①", "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("64", "②", "최저 연령", "취직인허증은 본인의 신청에 따라 발급한다.", 0.95),
+            ("64", "③", "최저 연령", "고용노동부장관은 인허를 취소하여야 한다.", 0.9),
+            ("110", None, "벌칙", "제64조제1항을 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 3, cross_article=True)
+
+    # Three paragraphs of article 64 are seeds; article 110 is attached exactly once.
+    assert [(item.article_no, item.origin) for item in outcome.results] == [
+        ("64", "dense"),
+        ("64", "dense"),
+        ("64", "dense"),
+        ("110", "cross_article"),
+    ]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
+
+
 @pytest.mark.db
 def test_cross_article_never_adds_a_joint_liability_article(db_session) -> None:
-    _seed_sanction_corpus(db_session)
-    retriever = Retriever(db_session, Settings(cross_article_max_articles=5), _model_version())
+    query = _seed_suppression_law(db_session)
+    settings = Settings(cross_article_max_articles=5)
+    retriever = Retriever(db_session, settings, _model_version())
 
-    # Article 109 (a penalty article) ranks first for this query. Article 115, the joint
-    # liability rule, refers to it by number and is still not added.
-    outcome = retriever.search([0.0, 1.0] + [0.0] * 1022, SANCTION_AS_OF, 1, cross_article=True)
+    # Only article 64 is retrieved. Articles 110 and 115 both refer to it; the joint
+    # liability rule (115) is not a sanction article and is neither added nor dropped.
+    outcome = retriever.search(query, SANCTION_AS_OF, 1, cross_article=True)
 
-    assert outcome.results[0].origin == "dense"
-    assert "115" not in [item.article_no for item in outcome.results[1:]]
-    assert outcome.cross_article_dropped == 0
+    assert [item.article_no for item in outcome.results] == ["64", "110"]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
 
 
 @pytest.mark.db

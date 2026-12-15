@@ -135,6 +135,9 @@ class RetrievalOutcome:
     # Penalty articles appended after the dense results, and candidates left out by the cap.
     cross_article_added: int = 0
     cross_article_dropped: int = 0
+    # True when penalty articles were asked for but none were looked up because a context
+    # seed was already a penalty article. Distinguishes that case from "none refers to it".
+    cross_article_suppressed: bool = False
 
 
 class LlmTokenCounter(Protocol):
@@ -314,26 +317,37 @@ class Retriever:
         # of its own and must not stand in for a dense result that was filtered out.
         added: list[RetrievedChunk] = []
         dropped = 0
+        suppressed = False
         if (
             cross_article
             and results
             and self.settings.cross_article_evidence_enabled
             and self.settings.cross_article_max_articles > 0
         ):
-            added, dropped = self._sanction_chunks(results)
+            added, dropped, suppressed = self._sanction_chunks(results)
         return RetrievalOutcome(
-            [*results, *added], status, eligible_versions, tuple(scope), len(added), dropped
+            [*results, *added],
+            status,
+            eligible_versions,
+            tuple(scope),
+            len(added),
+            dropped,
+            suppressed,
         )
 
-    def _sanction_chunks(self, dense: Sequence[RetrievedChunk]) -> tuple[list[RetrievedChunk], int]:
-        """Penalty articles that refer to a dense result's article, and how many were cut.
+    def _sanction_chunks(
+        self, dense: Sequence[RetrievedChunk]
+    ) -> tuple[list[RetrievedChunk], int, bool]:
+        """Penalty articles that refer to a dense result's article, how many the cap cut,
+        and whether the lookup was suppressed.
 
         A candidate is a provision of the same document version whose title names a
         sanction and whose text refers to the retrieved article number. One chunk is added
         per penalty article: the first chunk of the first such provision. Candidates are
         ordered by the rank of the dense result they come from, then by article number,
         and capped at cross_article_max_articles. Only the first context_seed_chunks dense
-        results are followed.
+        results are followed, and nothing is added when one of them is itself a penalty
+        article.
         """
         limit = self.settings.cross_article_max_articles
         # Only the articles that can become context seeds are followed. A penalty article
@@ -357,9 +371,16 @@ class Retriever:
         ).all()
         # (version_id, referenced article) -> penalty articles -> first referring provision
         referring: dict[tuple[int, str], dict[str, int]] = {}
+        seeds = set(sources)
         for provision_id, version_id, article_no, title, text in provisions:
             if not is_sanction_title(title):
                 continue
+            # Vector search already put a penalty article among the seeds: the question is
+            # answered from there. Following the other seeds then mostly attaches penalty
+            # articles for different conduct (docs/evaluation/
+            # phase10_cross_article_evidence_2026-12-14.md section 6.2), so nothing is added.
+            if (version_id, article_no) in seeds:
+                return [], 0, True
             for target in referenced_articles(text):
                 if target != article_no:
                     referring.setdefault((version_id, target), {}).setdefault(
@@ -379,7 +400,7 @@ class Retriever:
                 seen.add(key)
                 candidates.append((found[article_no], source_article))
         if not candidates:
-            return [], 0
+            return [], 0, False
 
         rows = self.session.execute(
             select(
@@ -437,7 +458,7 @@ class Retriever:
             )
             for row, source_article in addable[:limit]
         ]
-        return added, dropped
+        return added, dropped, False
 
     def _searchable_names(self, as_of: date, law_names: Sequence[str]) -> list[str]:
         """Stored names of the requested statutes that have a ready version on as_of."""
