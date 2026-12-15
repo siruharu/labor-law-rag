@@ -1,7 +1,7 @@
 ---
 phase: 15
 owner: claude
-status: ready_for_implementation
+status: measured_apply_failed
 estimated: 1~2일
 entry_criteria:
   - Phase 14 구현 리뷰가 조건부 합격으로 끝났고, 사용자가 2026-12-15에 clean revision 재측정과 적용 판정을 같은 Phase에서 진행하기로 승인했다.
