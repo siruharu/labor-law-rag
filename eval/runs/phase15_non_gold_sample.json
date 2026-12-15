@@ -1,0 +1,390 @@
+{
+ "input": {
+  "path": "eval/runs/phase14_stage0_generated.json",
+  "sha256": "04936af998e9be3ceb6ccbe80309521130858df4dd9f7091190247281ca9bc62"
+ },
+ "population_n": 20,
+ "population_ids": [
+  "근로기준법/104/unnamed",
+  "근로기준법/13/named",
+  "근로기준법/39/unnamed",
+  "근로기준법/41/unnamed",
+  "근로기준법/47/unnamed",
+  "근로기준법/53/unnamed",
+  "근로기준법/55/unnamed",
+  "근로기준법/56/unnamed",
+  "근로기준법/71/unnamed",
+  "근로기준법/76-2/unnamed",
+  "근로기준법/77/named",
+  "근로기준법/77/unnamed",
+  "근로기준법/79/unnamed",
+  "근로기준법/93/unnamed",
+  "근로기준법/94/named",
+  "근로자퇴직급여 보장법/23-14/named",
+  "근로자퇴직급여 보장법/4/named",
+  "근로자퇴직급여 보장법/4/unnamed",
+  "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률/11/unnamed",
+  "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률/31/unnamed"
+ ],
+ "sample_size": 8,
+ "positions": [
+  0,
+  2,
+  5,
+  7,
+  10,
+  12,
+  15,
+  17
+ ],
+ "selected_ids": [
+  "근로기준법/104/unnamed",
+  "근로기준법/39/unnamed",
+  "근로기준법/53/unnamed",
+  "근로기준법/56/unnamed",
+  "근로기준법/77/named",
+  "근로기준법/79/unnamed",
+  "근로자퇴직급여 보장법/23-14/named",
+  "근로자퇴직급여 보장법/4/unnamed"
+ ],
+ "selected": [
+  {
+   "id": "근로기준법/104/unnamed",
+   "question": "감독 기관에 대한 신고 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로기준법",
+     "110"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  },
+  {
+   "id": "근로기준법/39/unnamed",
+   "question": "사용증명서 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로기준법",
+     "116"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ],
+    [
+     "근로기준법",
+     "116"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  },
+  {
+   "id": "근로기준법/53/unnamed",
+   "question": "연장 근로의 제한 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ],
+    [
+     "근로기준법",
+     "114"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로기준법",
+     "107"
+    ],
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  },
+  {
+   "id": "근로기준법/56/unnamed",
+   "question": "연장ㆍ야간 및 휴일 근로 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로기준법",
+     "107"
+    ],
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  },
+  {
+   "id": "근로기준법/77/named",
+   "question": "근로기준법의 기능 습득자의 보호 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로기준법",
+     "114"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로기준법",
+     "114"
+    ],
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  },
+  {
+   "id": "근로기준법/79/unnamed",
+   "question": "휴업보상 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로기준법",
+     "110"
+    ],
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  },
+  {
+   "id": "근로자퇴직급여 보장법/23-14/named",
+   "question": "근로자퇴직급여 보장법의 국가의 지원 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "46"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  },
+  {
+   "id": "근로자퇴직급여 보장법/4/unnamed",
+   "question": "퇴직급여제도의 설정 규정을 위반하면 어떤 처벌을 받나요?",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "45"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "46"
+    ]
+   ],
+   "per_seed_added": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "per_seed_added_non_gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "current_added": [],
+   "current_suppressed": true
+  }
+ ],
+ "dataset": [
+  {
+   "id": "근로기준법/104/unnamed",
+   "q": "감독 기관에 대한 신고 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "110"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  },
+  {
+   "id": "근로기준법/39/unnamed",
+   "q": "사용증명서 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "116"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  },
+  {
+   "id": "근로기준법/53/unnamed",
+   "q": "연장 근로의 제한 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "110"
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "114"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  },
+  {
+   "id": "근로기준법/56/unnamed",
+   "q": "연장ㆍ야간 및 휴일 근로 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "107"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  },
+  {
+   "id": "근로기준법/77/named",
+   "q": "근로기준법의 기능 습득자의 보호 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "114"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  },
+  {
+   "id": "근로기준법/79/unnamed",
+   "q": "휴업보상 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "110"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  },
+  {
+   "id": "근로자퇴직급여 보장법/23-14/named",
+   "q": "근로자퇴직급여 보장법의 국가의 지원 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "46"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  },
+  {
+   "id": "근로자퇴직급여 보장법/4/unnamed",
+   "q": "퇴직급여제도의 설정 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "gold_citations": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "45"
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "46"
+    }
+   ],
+   "expected_phrases": [],
+   "must_refuse": false
+  }
+ ]
+}
