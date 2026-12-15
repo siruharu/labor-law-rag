@@ -1,6 +1,6 @@
 ---
 phase: 15
-status: in_progress
+status: measured_apply_failed
 plan: docs/plan/16_phase15_per_seed_apply_decision.md
 ---
 
@@ -43,3 +43,19 @@ plan: docs/plan/16_phase15_per_seed_apply_decision.md
 ## 4. 실행한 테스트 (측정 전)
 
 - `make check`: ruff·mypy 통과, 379 passed, 3 skipped (건너뛴 3개는 `ALLOW_EXTERNAL_LLM` 이 꺼져 있어 실행하지 않는 Claude API 통합 테스트).
+
+## 5. 측정과 판정
+
+- 측정 지원 커밋 `3ceeef9`, 표본 선정 커밋 `8841078`. 측정은 `8841078` 의 깨끗한 작업 트리에서 했다 (시작·종료 시점 모두 `git status --porcelain` 0줄).
+- 측정 중 트리를 깨끗하게 두려고 출력은 저장소 밖 임시 폴더에 쓰고, 끝난 뒤 `eval/runs/phase15_*.json` 으로 복사했다. 표본 선정 파일은 Phase 14 원자료에서 결정적으로 나오므로 측정 전에 커밋했다.
+- 생성 190회, 서버 오류 없음.
+- `eval/phase15_judge.py` 판정: **fail**. 기준 1·2·3·5 통과, 기준 4 실패 (표본 3문항에서 비정답 제재 조문 인용 증가). 결과와 표는 `docs/evaluation/phase15_per_seed_apply_decision_2026-12-15.md`.
+- 계획 §6 의 8번에 따라 적용 변경을 하지 않았다. `config.py`, `.env.example`, `pgvector.py` 는 그대로다.
+
+## 6. 계획과 다르게 한 것·남은 것
+
+- 기준 3 의 생성 비교에 q041 을 포함했다 (§3). 결과에는 영향이 없었다 (근거가 같아 비교 대상이 아님).
+- 계획 §4 의 "seed, 변형별 dropped" 는 검색 비교 파일에 있고 생성 run 에는 없다. 판정에는 쓰이지 않는다.
+- 평가용 audit 행이 190개 늘었다. 정리는 이전 Phase 에서 이월된 과제 그대로다.
+- q055: `per_seed` 근거에 gold 가 5회 모두 있었지만 인용 0회. 후속 과제.
+- q046: 근거가 같은데 거절이 `per_seed` run 에서 1회. Phase 14 와 같은 방향이지만 원인은 확인 못 함.

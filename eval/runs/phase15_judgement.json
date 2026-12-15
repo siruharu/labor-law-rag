@@ -1,0 +1,2188 @@
+{
+ "inputs": {
+  "fixed_current": "eval/runs/phase15_fixed_current.json",
+  "fixed_per_seed": "eval/runs/phase15_fixed_per_seed.json",
+  "sample_current": "eval/runs/phase15_sample_current.json",
+  "sample_per_seed": "eval/runs/phase15_sample_per_seed.json",
+  "stage0_dataset": "eval/runs/phase15_stage0_dataset.json",
+  "stage0_generated": "eval/runs/phase15_stage0_generated.json",
+  "sample": "eval/runs/phase15_non_gold_sample.json"
+ },
+ "verdict": "fail",
+ "criteria": {
+  "1_reproducibility": {
+   "verdict": "pass",
+   "failures": [],
+   "git_commit": [
+    "884107815a748d8de934ec78aa19ffaf9585e379"
+   ]
+  },
+  "2_candidate_safety": {
+   "verdict": "pass",
+   "failures": []
+  },
+  "3_protected_items": {
+   "verdict": "pass",
+   "failures": []
+  },
+  "4_generation_safety": {
+   "verdict": "fail",
+   "failures": [
+    "근로기준법/104/unnamed: non-gold sanction citations 0 -> 2",
+    "근로기준법/53/unnamed: non-gold sanction citations 3 -> 5",
+    "근로기준법/79/unnamed: non-gold sanction citations 0 -> 4"
+   ]
+  },
+  "5_recovery_items": {
+   "verdict": "pass",
+   "failures": []
+  },
+  "6_control_item": {
+   "verdict": "reported",
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 4,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 1,
+    "cited_gold_attempts": 4,
+    "cited_non_gold_sanction_total": 0
+   }
+  }
+ },
+ "deferred": {
+  "q055": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0
+   }
+  }
+ },
+ "generation_variance": {
+  "q022": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   }
+  },
+  "q041": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   }
+  },
+  "q046": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 4,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 1,
+    "cited_gold_attempts": 4,
+    "cited_non_gold_sanction_total": 0
+   }
+  },
+  "q051": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   }
+  },
+  "q052": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   }
+  },
+  "q053": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   }
+  },
+  "q054": {
+   "current": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   },
+   "per_seed": {
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0
+   }
+  }
+ },
+ "questions": {
+  "q022": {
+   "group": "fixed",
+   "id": "q022",
+   "gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "evidence": "evidence_same_all_attempts",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q041": {
+   "group": "fixed",
+   "id": "q041",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "evidence": "evidence_same_all_attempts",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q046": {
+   "group": "fixed",
+   "id": "q046",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "2"
+    ]
+   ],
+   "evidence": "evidence_same_all_attempts",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 4,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [],
+    "refused_attempts": 1,
+    "cited_gold_attempts": 4,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q051": {
+   "group": "fixed",
+   "id": "q051",
+   "gold": [
+    [
+     "최저임금법",
+     "28"
+    ]
+   ],
+   "evidence": "evidence_same_all_attempts",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "최저임금법",
+      "31"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "최저임금법",
+      "31"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q052": {
+   "group": "fixed",
+   "id": "q052",
+   "gold": [
+    [
+     "최저임금법",
+     "31"
+    ]
+   ],
+   "evidence": "evidence_same_all_attempts",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "116"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "48"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "39"
+     ],
+     [
+      "최저임금법",
+      "28"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "116"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "48"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "39"
+     ],
+     [
+      "최저임금법",
+      "28"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q053": {
+   "group": "fixed",
+   "id": "q053",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "43"
+    ]
+   ],
+   "evidence": "evidence_same_all_attempts",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "44"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "46"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "44"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "46"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q054": {
+   "group": "fixed",
+   "id": "q054",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "evidence": "evidence_same_all_attempts",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q055": {
+   "group": "fixed",
+   "id": "q055",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q056": {
+   "group": "fixed",
+   "id": "q056",
+   "gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "116"
+     ]
+    ],
+    "refused_attempts": 4,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 1,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [
+      [
+       "근로기준법",
+       "116"
+      ]
+     ],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "116"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q057": {
+   "group": "fixed",
+   "id": "q057",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ]
+    ],
+    "refused_attempts": 3,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 2,
+    "cited_non_gold_sanction": [
+     [],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "45"
+      ]
+     ],
+     [],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "45"
+      ]
+     ],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 1,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "45"
+      ]
+     ],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "q058": {
+   "group": "fixed",
+   "id": "q058",
+   "gold": [
+    [
+     "최저임금법",
+     "31"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "107"
+     ],
+     [
+      "근로기준법",
+      "111"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "43"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 5,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "최저임금법",
+       "31"
+      ]
+     ],
+     [
+      [
+       "최저임금법",
+       "31"
+      ]
+     ],
+     [
+      [
+       "최저임금법",
+       "31"
+      ]
+     ],
+     [
+      [
+       "최저임금법",
+       "31"
+      ]
+     ],
+     [
+      [
+       "최저임금법",
+       "31"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "107"
+     ],
+     [
+      "근로기준법",
+      "111"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "43"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": []
+  },
+  "근로기준법/104/unnamed": {
+   "group": "sample",
+   "id": "근로기준법/104/unnamed",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "108"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 5,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "108"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "48"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 4,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 2,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "45"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ]
+  },
+  "근로기준법/39/unnamed": {
+   "group": "sample",
+   "id": "근로기준법/39/unnamed",
+   "gold": [
+    [
+     "근로기준법",
+     "116"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "107"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "46"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "39"
+     ]
+    ],
+    "refused_attempts": 2,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "116"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "116"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "116"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "116"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "116"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "107"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "46"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "48"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "39"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ]
+  },
+  "근로기준법/53/unnamed": {
+   "group": "sample",
+   "id": "근로기준법/53/unnamed",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ],
+    [
+     "근로기준법",
+     "114"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 2,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 3,
+    "cited_non_gold_sanction": [
+     [
+      [
+       "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+       "37"
+      ]
+     ],
+     [],
+     [
+      [
+       "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+       "37"
+      ]
+     ],
+     [],
+     [
+      [
+       "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+       "37"
+      ]
+     ]
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "107"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 5,
+    "cited_non_gold_sanction": [
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ]
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ]
+  },
+  "근로기준법/56/unnamed": {
+   "group": "sample",
+   "id": "근로기준법/56/unnamed",
+   "gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 1,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 4,
+    "cited_non_gold_sanction": [
+     [],
+     [
+      [
+       "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+       "37"
+      ]
+     ],
+     [
+      [
+       "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+       "37"
+      ]
+     ],
+     [
+      [
+       "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+       "37"
+      ]
+     ],
+     [
+      [
+       "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+       "37"
+      ]
+     ]
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "110"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ]
+  },
+  "근로기준법/77/named": {
+   "group": "sample",
+   "id": "근로기준법/77/named",
+   "gold": [
+    [
+     "근로기준법",
+     "114"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "108"
+     ]
+    ],
+    "refused_attempts": 4,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로기준법",
+       "114"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로기준법",
+       "114"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로기준법",
+       "114"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로기준법",
+       "114"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "110"
+      ],
+      [
+       "근로기준법",
+       "114"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "108"
+     ],
+     [
+      "근로기준법",
+      "110"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ]
+  },
+  "근로기준법/79/unnamed": {
+   "group": "sample",
+   "id": "근로기준법/79/unnamed",
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 0,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "43"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "46"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 2,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "110"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로기준법",
+      "107"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "43"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "46"
+     ],
+     [
+      "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "37"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 1,
+    "cited_non_gold_sanction_total": 4,
+    "cited_non_gold_sanction": [
+     [],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ],
+     [
+      [
+       "근로기준법",
+       "107"
+      ]
+     ]
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ]
+  },
+  "근로자퇴직급여 보장법/23-14/named": {
+   "group": "sample",
+   "id": "근로자퇴직급여 보장법/23-14/named",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "46"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "43"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "44"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ]
+    ],
+    "refused_attempts": 2,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "43"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "44"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "45"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "48"
+     ]
+    ],
+    "refused_attempts": 2,
+    "cited_gold_attempts": 0,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ]
+  },
+  "근로자퇴직급여 보장법/4/unnamed": {
+   "group": "sample",
+   "id": "근로자퇴직급여 보장법/4/unnamed",
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "45"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "46"
+    ]
+   ],
+   "evidence": "evidence_differs",
+   "attached_outside_none_candidates": [],
+   "current": {
+    "attached": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "44"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "per_seed": {
+    "attached": [
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ],
+     [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ]
+     ]
+    ],
+    "evidence_has_gold_attempts": 5,
+    "evidence_non_gold_sanction": [
+     [
+      "근로자퇴직급여 보장법",
+      "44"
+     ],
+     [
+      "근로자퇴직급여 보장법",
+      "48"
+     ]
+    ],
+    "refused_attempts": 0,
+    "cited_gold_attempts": 5,
+    "cited_non_gold_sanction_total": 0,
+    "cited_non_gold_sanction": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "new_non_gold_sanction_evidence": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ]
+  }
+ }
+}
