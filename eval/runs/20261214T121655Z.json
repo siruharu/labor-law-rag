@@ -1,0 +1,1033 @@
+{
+  "started_at": "2026-12-14T12:16:55.050658+00:00",
+  "finished_at": "2026-12-14T12:17:38.742501+00:00",
+  "environment": {
+    "git_commit": "40a0f8852bdd7071c63967e2d3bd6e55a71ed34a",
+    "git_dirty": true,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER, 6144 MiB",
+    "dataset": {
+      "path": "eval/dataset.jsonl",
+      "sha256": "84887c5c7806e4119225805353e1846aa953aa49a323d7e634fdab62021381d6"
+    },
+    "request": {
+      "k": 10
+    },
+    "settings": {
+      "llm_model": "qwen3:4b-instruct",
+      "llm_num_ctx": 4096,
+      "llm_max_output_tokens": 1024,
+      "llm_temperature": 0.7,
+      "llm_tokenizer": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554",
+      "context_seed_chunks": 5,
+      "query_embedding_keep_alive": null,
+      "context_max_chunks": 8,
+      "similarity_threshold": null,
+      "cross_article_evidence_enabled": true,
+      "cross_article_max_articles": 2,
+      "embedder_model_version": "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "system_prompt_sha256": "de0c1abdc79f57f029db3a6913b47486d9b6119aeff3b10b2920d6714945c777",
+    "ollama_version": "0.40.22",
+    "ollama_models": {
+      "bge-m3:latest": "790764642607",
+      "qwen3:4b-instruct": "0edcdef34593"
+    },
+    "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "pgvector_version": "1.0.0",
+    "ready_versions": [
+      {
+        "law_name": "근로기준법",
+        "version_id": 140,
+        "effective_date": "2026-12-10",
+        "end_date": "2027-06-10",
+        "active_chunks": 277
+      },
+      {
+        "law_name": "근로기준법",
+        "version_id": 141,
+        "effective_date": "2027-06-10",
+        "end_date": null,
+        "active_chunks": 286
+      },
+      {
+        "law_name": "최저임금법",
+        "version_id": 1623,
+        "effective_date": "2026-12-08",
+        "end_date": null,
+        "active_chunks": 82
+      },
+      {
+        "law_name": "근로자퇴직급여 보장법",
+        "version_id": 1625,
+        "effective_date": "2026-09-18",
+        "end_date": null,
+        "active_chunks": 192
+      },
+      {
+        "law_name": "근로자퇴직급여 보장법 시행령",
+        "version_id": 1632,
+        "effective_date": "2026-03-24",
+        "end_date": null,
+        "active_chunks": 169
+      },
+      {
+        "law_name": "근로자퇴직급여 보장법 시행규칙",
+        "version_id": 1633,
+        "effective_date": "2022-07-12",
+        "end_date": null,
+        "active_chunks": 42
+      },
+      {
+        "law_name": "근로기준법 시행령",
+        "version_id": 1626,
+        "effective_date": "2026-12-08",
+        "end_date": null,
+        "active_chunks": 129
+      },
+      {
+        "law_name": "최저임금법 시행령",
+        "version_id": 1628,
+        "effective_date": "2026-12-08",
+        "end_date": null,
+        "active_chunks": 35
+      },
+      {
+        "law_name": "근로기준법 시행규칙",
+        "version_id": 1627,
+        "effective_date": "2026-12-08",
+        "end_date": null,
+        "active_chunks": 40
+      },
+      {
+        "law_name": "최저임금법 시행규칙",
+        "version_id": 1629,
+        "effective_date": "2026-01-02",
+        "end_date": null,
+        "active_chunks": 11
+      },
+      {
+        "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+        "version_id": 1624,
+        "effective_date": "2026-11-27",
+        "end_date": null,
+        "active_chunks": 217
+      },
+      {
+        "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+        "version_id": 1630,
+        "effective_date": "2026-11-27",
+        "end_date": null,
+        "active_chunks": 102
+      },
+      {
+        "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행규칙",
+        "version_id": 1686,
+        "effective_date": "2026-09-18",
+        "end_date": null,
+        "active_chunks": 46
+      }
+    ],
+    "run": {
+      "repeats": 3,
+      "ids": [
+        "q055",
+        "q056",
+        "q057",
+        "q058"
+      ]
+    }
+  },
+  "metrics": {
+    "n_items": 4,
+    "n_answerable": 4,
+    "n_must_refuse": 0,
+    "outcomes": {
+      "answered": 2,
+      "refused": 2,
+      "rejected": 0,
+      "error": 0
+    },
+    "states": {
+      "no_match": 2,
+      "ok": 2
+    },
+    "retrieval": {
+      "k": 10,
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "gold_recall@k": 0.0,
+      "mean_reciprocal_rank": 0.0
+    },
+    "cross_article": {
+      "added_ids": [],
+      "gold_added_ids": []
+    },
+    "citation": {
+      "precision": 0.0,
+      "precision_n": 2,
+      "recall": 0.0,
+      "recall_n": 4
+    },
+    "expected_phrase": {
+      "all_phrases_hit": 0.0,
+      "n": 4,
+      "phrase_level_hit": 0.0
+    },
+    "refusal": {
+      "accuracy": 0.5,
+      "answerable_answered": 0.5,
+      "must_refuse_not_answered": null,
+      "wrongly_refused_ids": [
+        "q056",
+        "q058"
+      ],
+      "wrongly_answered_ids": []
+    },
+    "generation": {
+      "recorded_n": 4,
+      "regenerated_ids": []
+    },
+    "latency_seconds": {
+      "mean": 5.152,
+      "p50": 4.973,
+      "p95": 7.083,
+      "max": 7.35
+    }
+  },
+  "similarity": {
+    "answerable_top1": {
+      "n": 4,
+      "min": 0.5691,
+      "median": 0.6651,
+      "max": 0.7144
+    },
+    "answerable_gold_best": {
+      "n": 0
+    },
+    "must_refuse_top1": {
+      "n": 0
+    }
+  },
+  "threshold_candidates": [
+    {
+      "threshold": 0.3,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.35,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.4,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.45,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.5,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.55,
+      "answerable_with_top1_kept": 1.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.6,
+      "answerable_with_top1_kept": 0.75,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.65,
+      "answerable_with_top1_kept": 0.5,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.7,
+      "answerable_with_top1_kept": 0.5,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.75,
+      "answerable_with_top1_kept": 0.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    },
+    {
+      "threshold": 0.8,
+      "answerable_with_top1_kept": 0.0,
+      "answerable_with_gold_kept": 0.0,
+      "must_refuse_fully_blocked": null
+    }
+  ],
+  "items": [
+    {
+      "q": "해고의 예고 규정을 위반하면 어떤 처벌을 받나요?",
+      "as_of": "2026-12-12",
+      "id": "q055",
+      "must_refuse": false,
+      "http_status": 200,
+      "state": "ok",
+      "outcome": "answered",
+      "latency_seconds": 5.569,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "26",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.701650029715962,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법 시행령",
+          "article_no": "10",
+          "paragraph_no": "①",
+          "version_id": 1626,
+          "similarity": 0.635059996240144,
+          "origin": "dense"
+        },
+        {
+          "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+          "article_no": "37",
+          "paragraph_no": "①",
+          "version_id": 1624,
+          "similarity": 0.6284583295758465,
+          "origin": "dense"
+        },
+        {
+          "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+          "article_no": "37",
+          "paragraph_no": "②",
+          "version_id": 1624,
+          "similarity": 0.6128758749735739,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "27",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.6077948446396183,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법 시행규칙",
+          "article_no": "3",
+          "paragraph_no": null,
+          "version_id": 1627,
+          "similarity": 0.6064684860147893,
+          "origin": "dense"
+        },
+        {
+          "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+          "article_no": "37",
+          "paragraph_no": "④",
+          "version_id": 1624,
+          "similarity": 0.6037084471311386,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "24",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.603466163412987,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "104",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.6011781685482835,
+          "origin": "dense"
+        },
+        {
+          "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+          "article_no": "37",
+          "paragraph_no": "②",
+          "version_id": 1624,
+          "similarity": 0.5935227386382886,
+          "origin": "dense"
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": 0.0,
+      "top1_similarity": 0.701650029715962,
+      "gold_best_similarity": null,
+      "cross_article_count": 0,
+      "cross_article_gold": false,
+      "cited": [
+        [
+          "근로기준법",
+          "26"
+        ]
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "expected_phrase_hits": [
+        false
+      ],
+      "expected_phrase_all": false,
+      "answer": "해고의 예고 규정을 위반하면 사용자는 30일 이상의 통상임금을 지급해야 한다 [[1]]. 이는 근로기준법 제26조에 명시된 내용으로, 해고 예고를 30일 전에 하지 않으면 30일분 이상의 통상임금을 지급해야 한다고 규정하고 있으며, 이는 예고의 미이행에 대한 법적 책임을 포함한다.",
+      "request_id": "be9828e1-7235-474f-bc3b-62ca42156432",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "근로기준법의 폭행의 금지 규정을 위반하면 어떤 처벌을 받나요?",
+      "as_of": "2026-12-12",
+      "id": "q056",
+      "must_refuse": false,
+      "http_status": 200,
+      "state": "no_match",
+      "outcome": "refused",
+      "latency_seconds": 7.35,
+      "refusal_correct": false,
+      "retrieved": [
+        {
+          "law_name": "근로기준법",
+          "article_no": "7",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.628474511413275,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "8",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.6221520318260217,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-2",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5765695276616533,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "⑤",
+          "version_id": 140,
+          "similarity": 0.5710358450327289,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "116",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5583444833755652,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "③",
+          "version_id": 140,
+          "similarity": 0.5565856560264454,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "④",
+          "version_id": 140,
+          "similarity": 0.5469608520935452,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "76-3",
+          "paragraph_no": "⑥",
+          "version_id": 140,
+          "similarity": 0.5442560805663871,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "33",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5398089790799667,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "15",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.5309494807600341,
+          "origin": "dense"
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": 0.0,
+      "top1_similarity": 0.628474511413275,
+      "gold_best_similarity": null,
+      "cross_article_count": 0,
+      "cross_article_gold": false,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": 0.0,
+      "expected_phrase_hits": [
+        false
+      ],
+      "expected_phrase_all": false,
+      "answer": "제공된 자료에서 확인되지 않습니다.",
+      "request_id": "c843f457-9b60-4f7f-a3f5-21fe0e9364f9",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "근로자퇴직급여 보장법의 확정급여형퇴직연금제도의 설정 규정을 위반하면 어떤 처벌을 받나요?",
+      "as_of": "2026-12-12",
+      "id": "q057",
+      "must_refuse": false,
+      "http_status": 200,
+      "state": "ok",
+      "outcome": "answered",
+      "latency_seconds": 4.376,
+      "refusal_correct": true,
+      "retrieved": [
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "13",
+          "paragraph_no": null,
+          "version_id": 1625,
+          "similarity": 0.7144113864442827,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "32",
+          "paragraph_no": "⑤",
+          "version_id": 1625,
+          "similarity": 0.691603263962391,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "6",
+          "paragraph_no": "①",
+          "version_id": 1625,
+          "similarity": 0.6869260855361282,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "45",
+          "paragraph_no": null,
+          "version_id": 1625,
+          "similarity": 0.6710538864135933,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "19",
+          "paragraph_no": "①",
+          "version_id": 1625,
+          "similarity": 0.658941407768196,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "5",
+          "paragraph_no": null,
+          "version_id": 1625,
+          "similarity": 0.6560616140108632,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "16",
+          "paragraph_no": "①",
+          "version_id": 1625,
+          "similarity": 0.6474456594155673,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법 시행령",
+          "article_no": "32",
+          "paragraph_no": "①",
+          "version_id": 1632,
+          "similarity": 0.6474032856812233,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "32",
+          "paragraph_no": "②",
+          "version_id": 1625,
+          "similarity": 0.6409403941773428,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법 시행규칙",
+          "article_no": "2",
+          "paragraph_no": "①",
+          "version_id": 1633,
+          "similarity": 0.6386286451067201,
+          "origin": "dense"
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": 0.0,
+      "top1_similarity": 0.7144113864442827,
+      "gold_best_similarity": null,
+      "cross_article_count": 0,
+      "cross_article_gold": false,
+      "cited": [
+        [
+          "근로자퇴직급여 보장법",
+          "45"
+        ]
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "expected_phrase_hits": [
+        false
+      ],
+      "expected_phrase_all": false,
+      "answer": "근로자퇴직급여 보장법에서 확정급여형퇴직연금제도의 설정 규정을 위반하면, 해당 위반 행위가 제45조의 어느 하나에 해당하는 경우에 적용되는 벌칙이 발생합니다. 구체적으로, 제45조 제1호는 \"하나의 사업 안에 퇴직급여제도를 차등하여 설정한 자\"에 대해 2년 이하의 징역 또는 2천만원 이하의 벌금을 처하는 규정을 명시하고 있습니다. 이는 확정급여형퇴직연금제도의 설정에 있어 차등 적용을 허용하지 않으며, 근로자에게 공정한 대우를 보장해야 한다는 원칙을 반영한 조항입니다. 따라서 위반 시 2년 이하의 징역 또는 2천만원 이하의 벌금에 처할 수 있습니다 [[4]].",
+      "request_id": "68bf3ce9-5e92-4cfb-8687-0d28034a529f",
+      "generation_attempts": 1,
+      "detail": null
+    },
+    {
+      "q": "주지 의무 규정을 위반하면 어떤 처벌을 받나요?",
+      "as_of": "2026-12-12",
+      "id": "q058",
+      "must_refuse": false,
+      "http_status": 200,
+      "state": "no_match",
+      "outcome": "refused",
+      "latency_seconds": 3.312,
+      "refusal_correct": false,
+      "retrieved": [
+        {
+          "law_name": "최저임금법 시행령",
+          "article_no": "11",
+          "paragraph_no": "①",
+          "version_id": 1628,
+          "similarity": 0.5690978930230047,
+          "origin": "dense"
+        },
+        {
+          "law_name": "최저임금법 시행령",
+          "article_no": "11",
+          "paragraph_no": "②",
+          "version_id": 1628,
+          "similarity": 0.5472027558338229,
+          "origin": "dense"
+        },
+        {
+          "law_name": "최저임금법",
+          "article_no": "11",
+          "paragraph_no": null,
+          "version_id": 1623,
+          "similarity": 0.54582555740794,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "45",
+          "paragraph_no": null,
+          "version_id": 1625,
+          "similarity": 0.5134338784577448,
+          "origin": "dense"
+        },
+        {
+          "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+          "article_no": "37",
+          "paragraph_no": "④",
+          "version_id": 1624,
+          "similarity": 0.511025823431265,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "111",
+          "paragraph_no": null,
+          "version_id": 140,
+          "similarity": 0.5106847590616647,
+          "origin": "dense"
+        },
+        {
+          "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+          "article_no": "37",
+          "paragraph_no": "②",
+          "version_id": 1624,
+          "similarity": 0.5101664370398034,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "33",
+          "paragraph_no": "⑦",
+          "version_id": 140,
+          "similarity": 0.4967501469255414,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로자퇴직급여 보장법",
+          "article_no": "43",
+          "paragraph_no": null,
+          "version_id": 1625,
+          "similarity": 0.49587881589665295,
+          "origin": "dense"
+        },
+        {
+          "law_name": "근로기준법",
+          "article_no": "107",
+          "paragraph_no": "①",
+          "version_id": 140,
+          "similarity": 0.491090117822931,
+          "origin": "dense"
+        }
+      ],
+      "gold_rank": null,
+      "gold_recall_at_k": 0.0,
+      "top1_similarity": 0.5690978930230047,
+      "gold_best_similarity": null,
+      "cross_article_count": 0,
+      "cross_article_gold": false,
+      "cited": [],
+      "citation_precision": null,
+      "citation_recall": 0.0,
+      "expected_phrase_hits": [
+        false
+      ],
+      "expected_phrase_all": false,
+      "answer": "제공된 자료에서 확인되지 않습니다.",
+      "request_id": "aec8536b-98dd-4c27-b8f8-4d84b4faedd1",
+      "generation_attempts": 1,
+      "detail": null
+    }
+  ],
+  "repeats": {
+    "n": 3,
+    "items": {
+      "q055": {
+        "must_refuse": false,
+        "n": 3,
+        "outcomes": {
+          "answered": 3
+        },
+        "states": {
+          "ok": 3
+        },
+        "refusal_accuracy": 1.0,
+        "expected_phrase_all": {
+          "False": 3
+        },
+        "citation_recall_mean": 0.0,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "be9828e1-7235-474f-bc3b-62ca42156432",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "26"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 5.569,
+            "answer": "해고의 예고 규정을 위반하면 사용자는 30일 이상의 통상임금을 지급해야 한다 [[1]]. 이는 근로기준법 제26조에 명시된 내용으로, 해고 예고를 30일 전에 하지 않으면 30일분 이상의 통상임금을 지급해야 한다고 규정하고 있으며, 이는 예고의 미이행에 대한 법적 책임을 포함한다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "a58ce7c1-5e6c-4fbf-8d78-b06a6a59a667",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "26"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 3.457,
+            "answer": "해고의 예고 규정을 위반하면 근로자에게 30일분 이상의 통상임금을 지급해야 한다[[1]]. 이는 근로기준법 제26조에 따른 규정으로, 사용자가 해고를 하려면 적어도 30일 전에 예고를 하여야 하며, 예고를 하지 않으면 30일분 이상의 통상임금을 지급해야 한다고 명시하고 있다. 다만, 제1호, 제2호, 제3호의 경우를 제외한 다른 경우에 대해서는 이 규정이 적용되지 않는다[[1]]. 따라서 해고의 예고를 위반한 경우의 처벌은 통상임금의 지급이 되며, 이는 근로자에게 직접적인 금전적 보상으로 적용된다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "cde35be6-c32c-4e52-b367-98b8df02bae1",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "26"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 2.157,
+            "answer": "해고의 예고 규정을 위반하면 근로자에게 30일분 이상의 통상임금을 지급해야 한다[[1]]. 이는 근로기준법 제26조에 명시된 내용으로, 사용자가 해고를 원할 때 최소 30일 전에 예고를 하지 않으면 해당 기간의 임금을 지급할 의무가 있다는 점에서, 예고의 위반에 대한 직접적인 처벌로 볼 수 있다."
+          }
+        ]
+      },
+      "q056": {
+        "must_refuse": false,
+        "n": 3,
+        "outcomes": {
+          "answered": 2,
+          "refused": 1
+        },
+        "states": {
+          "no_match": 1,
+          "ok": 2
+        },
+        "refusal_accuracy": 0.6667,
+        "expected_phrase_all": {
+          "False": 3
+        },
+        "citation_recall_mean": 0.0,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "c843f457-9b60-4f7f-a3f5-21fe0e9364f9",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": false,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 7.35,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "84a4ef2f-3e83-4c8a-a7df-795e73907265",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "116"
+              ],
+              [
+                "근로기준법",
+                "76-3"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 3.555,
+            "answer": "근로기준법의 폭행 금지 규정을 위반한 경우, 해당 위반 행위에 대해 과태료가 부과될 수 있습니다. 다만, 폭행 행위 자체에 대한 처벌은 근로기준법에서 명시되어 있지 않으며, 폭행은 근로기준법 제8조에 따라 금지되어 있지만, 그 위반에 대한 처벌은 제116조에 따라 과태료가 부과될 수 있는 범위에 한정됩니다. 따라서 폭행을 한 사용자의 처벌은 근로기준법상 과태료 부과에 한정됩니다. [[8]] 이에 따라, 폭행의 금지 위반 시 처벌은 근로기준법 제116조 제1항에 따른 과태료(1천만원 이하)가 적용될 수 있습니다. [[5]]"
+          },
+          {
+            "attempt": 3,
+            "request_id": "328883f2-3ced-487c-90fe-0cd5b7c20ffe",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [
+              [
+                "근로기준법",
+                "76-3"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 3.606,
+            "answer": "근로기준법에서 폭행의 금지 규정을 위반한 경우, 해당 위반 행위에 대한 처벌은 근로기준법 제8조에 명시되어 있으며, 이에 따라 사용자는 사고의 발생이나 그 밖의 어떠한 이유로도 근로자에게 폭행을 하지 못한다. 그러나 이 조문은 위반 시에 구체적인 처벌을 명시하지 않으며, 폭행 행위가 발생한 경우에 대한 처벌은 근로기준법 제116조①의 과태료 부과 조항을 적용할 수 있으나, 이는 직장 내 괴롭힘에 해당하는 경우에 한정되어 있으며, 폭행 자체에 대한 처벌은 명시되어 있지 않다. 따라서 폭행의 금지 규정 위반에 대한 처벌은 법령에서 명시되지 않았다. [[8]]"
+          }
+        ]
+      },
+      "q057": {
+        "must_refuse": false,
+        "n": 3,
+        "outcomes": {
+          "answered": 2,
+          "refused": 1
+        },
+        "states": {
+          "no_match": 1,
+          "ok": 2
+        },
+        "refusal_accuracy": 0.6667,
+        "expected_phrase_all": {
+          "False": 3
+        },
+        "citation_recall_mean": 0.0,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "68bf3ce9-5e92-4cfb-8687-0d28034a529f",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [
+              [
+                "근로자퇴직급여 보장법",
+                "45"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 4.376,
+            "answer": "근로자퇴직급여 보장법에서 확정급여형퇴직연금제도의 설정 규정을 위반하면, 해당 위반 행위가 제45조의 어느 하나에 해당하는 경우에 적용되는 벌칙이 발생합니다. 구체적으로, 제45조 제1호는 \"하나의 사업 안에 퇴직급여제도를 차등하여 설정한 자\"에 대해 2년 이하의 징역 또는 2천만원 이하의 벌금을 처하는 규정을 명시하고 있습니다. 이는 확정급여형퇴직연금제도의 설정에 있어 차등 적용을 허용하지 않으며, 근로자에게 공정한 대우를 보장해야 한다는 원칙을 반영한 조항입니다. 따라서 위반 시 2년 이하의 징역 또는 2천만원 이하의 벌금에 처할 수 있습니다 [[4]]."
+          },
+          {
+            "attempt": 2,
+            "request_id": "092287c8-f5b5-4291-8f16-3f751f4cba78",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": false,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 3.187,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "b8e59931-c880-4593-9804-17078188252b",
+            "http_status": 200,
+            "state": "ok",
+            "outcome": "answered",
+            "refusal_correct": true,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [
+              [
+                "근로자퇴직급여 보장법",
+                "45"
+              ]
+            ],
+            "generation_attempts": 1,
+            "latency_seconds": 1.491,
+            "answer": "근로자퇴직급여 보장법의 확정급여형퇴직연금제도의 설정 규정을 위반하면, 해당 위반 사항이 제45조의 4호에 해당할 경우 2년 이하의 징역 또는 2천만원 이하의 벌금에 처받는다. [[4]]"
+          }
+        ]
+      },
+      "q058": {
+        "must_refuse": false,
+        "n": 3,
+        "outcomes": {
+          "refused": 3
+        },
+        "states": {
+          "no_match": 3
+        },
+        "refusal_accuracy": 0.0,
+        "expected_phrase_all": {
+          "False": 3
+        },
+        "citation_recall_mean": 0.0,
+        "regenerated_n": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_id": "aec8536b-98dd-4c27-b8f8-4d84b4faedd1",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": false,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 3.312,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 2,
+            "request_id": "8e4ce9be-d6cf-467a-aaab-4991070e2825",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": false,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 1.944,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          },
+          {
+            "attempt": 3,
+            "request_id": "d52d9924-3ab6-4884-93a9-f37ecd9d594c",
+            "http_status": 200,
+            "state": "no_match",
+            "outcome": "refused",
+            "refusal_correct": false,
+            "expected_phrase_hits": [
+              false
+            ],
+            "cited": [],
+            "generation_attempts": 1,
+            "latency_seconds": 2.732,
+            "answer": "제공된 자료에서 확인되지 않습니다."
+          }
+        ]
+      }
+    }
+  }
+}

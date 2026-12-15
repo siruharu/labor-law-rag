@@ -1,0 +1,255 @@
+{
+ "environment": {
+  "db": "labor_ai_test",
+  "postgres": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "pgvector": "1.0.0",
+  "hnsw.iterative_scan": "strict_order",
+  "hnsw.ef_search": "40",
+  "hnsw.max_scan_tuples": "20000"
+ },
+ "requested_k": 3,
+ "rounds": [
+  {
+   "dead_rows_added_on_axis": 0,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 0,
+    "index_bytes": 106496
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 20,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 0,
+    "index_bytes": 278528
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 37,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 0,
+    "index_bytes": 278528
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 45,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 0,
+    "index_bytes": 278528
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 100,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 0,
+    "index_bytes": 278528
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 500,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 1
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 0
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 0,
+    "index_bytes": 606208
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 2000,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 1
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 0,
+    "index_bytes": 4653056
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 10000,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 1
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 10084,
+    "index_bytes": 66273280
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 19000,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 1
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 19096,
+    "index_bytes": 135208960
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 21000,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 1
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 3
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 21108,
+    "index_bytes": 150413312
+   }
+  },
+  {
+   "dead_rows_added_on_axis": 30000,
+   "near": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 1
+   },
+   "far": {
+    "planner_choice": "exact",
+    "returned": 3,
+    "forced_plan": "hnsw",
+    "forced_returned": 0
+   },
+   "stats": {
+    "n_live_tup": 0,
+    "n_dead_tup": 30120,
+    "index_bytes": 218603520
+   }
+  }
+ ],
+ "before_vacuum_stats": {
+  "n_live_tup": 0,
+  "n_dead_tup": 30120,
+  "index_bytes": 218603520
+ },
+ "after_vacuum": {
+  "near": [
+   3,
+   "exact"
+  ],
+  "near_forced": [
+   3,
+   "hnsw"
+  ],
+  "far_forced": [
+   3,
+   "hnsw"
+  ],
+  "n_live_tup": 0,
+  "n_dead_tup": 15,
+  "index_bytes": 218603520
+ }
+}

@@ -97,4 +97,8 @@ def test_golden_set_sanction_questions() -> None:
         "q052",
         "q053",
         "q054",
+        "q055",
+        "q056",
+        "q057",
+        "q058",
     ]

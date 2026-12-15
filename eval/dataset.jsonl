@@ -52,3 +52,7 @@
 {"id":"q052","q":"최저임금을 사업장에 게시하거나 근로자에게 알리지 않으면 어떤 과태료를 받나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"최저임금법","article_no":"31"}],"expected_phrases":["100만원 이하의 과태료"],"must_refuse":false}
 {"id":"q053","q":"근로자퇴직급여 보장법에 따라 퇴직한 근로자에게 14일 이내 퇴직금을 지급하지 않으면 어떤 처벌을 받나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법","article_no":"43"}],"expected_phrases":["5년 이하의 징역"],"must_refuse":false}
 {"id":"q054","q":"퇴직연금제도 운영 상황에 관한 교육을 매년 하지 않으면 어떤 과태료를 받나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법","article_no":"48"}],"expected_phrases":["1천만원 이하의 과태료"],"must_refuse":false}
+{"id":"q055","q":"해고의 예고 규정을 위반하면 어떤 처벌을 받나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"110"}],"expected_phrases":["2년 이하의 징역"],"must_refuse":false}
+{"id":"q056","q":"근로기준법의 폭행의 금지 규정을 위반하면 어떤 처벌을 받나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로기준법","article_no":"107"}],"expected_phrases":["5년 이하의 징역"],"must_refuse":false}
+{"id":"q057","q":"근로자퇴직급여 보장법의 확정급여형퇴직연금제도의 설정 규정을 위반하면 어떤 처벌을 받나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"근로자퇴직급여 보장법","article_no":"48"}],"expected_phrases":["500만원 이하의 과태료"],"must_refuse":false}
+{"id":"q058","q":"주지 의무 규정을 위반하면 어떤 처벌을 받나요?","as_of":"2026-12-12","gold_citations":[{"law_name":"최저임금법","article_no":"31"}],"expected_phrases":["100만원 이하의 과태료"],"must_refuse":false}

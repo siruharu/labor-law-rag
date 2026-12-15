@@ -425,7 +425,7 @@ Phase 9·10 은 전체 질문셋을 3번 따로 실행했고, 이 계획은 한 
 
 ### 5. q046 조사에 쓸 원자료는 계획이 가정한 것보다 많다
 
-- `answer_audit` 에 q046 질문의 행이 28개 있다 (같은 주제 표현으로 조회, 2026-12-14). 행마다 `retrieved_refs`, `retrieval_params`, `citations_resolved`, `answer`, `generation_attempts`, `failed_generations` (인용 검증에 실패한 생성의 원문) 가 있다.
+- `answer_audit` 에 q046 질문의 행이 28개 있다 (같은 주제 표현으로 조회, 2026-12-14). **정정 (2026-12-14, 구현 중):** 조회 조건이 잘못돼 다른 질문이 섞인 값이었다. 질문 문자열 일치로 조회한 값은 21개다 (`docs/05_implementation/13_phase12.md` §4). 행마다 `retrieved_refs`, `retrieval_params`, `citations_resolved`, `answer`, `generation_attempts`, `failed_generations` (인용 검증에 실패한 생성의 원문) 가 있다.
 - 프롬프트 원문은 저장되지 않고 `prompt_hash` 만 있다. 다만 프롬프트는 검색 결과로부터 결정적으로 만들어지므로 생성 호출 없이 다시 구성해 hash 로 대조할 수 있다.
 - 계획 §3.4 의 "원자료 부재" 분류는 이 자료를 확인한 뒤에 적용해야 한다.
 

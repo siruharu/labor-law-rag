@@ -95,6 +95,8 @@ def test_golden_set_statute_names() -> None:
         "q038": ["고용보험법"],
         "q051": ["최저임금법"],
         "q053": ["근로자퇴직급여 보장법"],
+        "q056": ["근로기준법"],
+        "q057": ["근로자퇴직급여 보장법"],
     }
     # Every answerable item names no statute, or only statutes of the indexed MVP set, and
     # its gold citations fall inside the search scope its own wording produces.

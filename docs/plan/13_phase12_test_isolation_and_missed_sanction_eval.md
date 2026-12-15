@@ -1,12 +1,14 @@
 ---
 phase: 12
 owner: claude
-status: draft
+status: final_pass_user_decision_complete
+review: docs/review/2026-12-14_phase12_codex_review.md
+decision: 최종 합격; 사용자 결정 완료 (2026-12-15): 다음 Phase에서 좁은 규칙 측정 후 적용, 다음 Phase 착수는 사용자 승인 대기
 estimated: 1~2일
 entry_criteria:
   - Phase 11 커밋 63a74f8가 완료되고 PR #8이 열렸으며, Phase 11 결과에 사용자 승인이 있다.
   - Phase 11의 테스트 간헐 실패 관찰, q046 분포, 과억제 미측정 한계를 선행 문서에서 확인한다.
-  - 이 계획을 사용자 승인 전에는 `ready_for_implementation`으로 바꾸지 않는다.
+  - Phase 12 범위가 사용자 승인되었다(테스트 DB 별도 데이터베이스, 과억제 문항 추가 및 `--repeats 3` 포함, q046 조사만).
 exit_criteria:
   - 테스트가 개발 DB와 분리된 테스트 전용 DB를 사용하고, 평가 DB 분리는 이번 Phase의 범위에서 제외한다는 결정과 평가 audit 행의 식별·정리 절차가 문서화된다.
   - 전용 테스트 DB에서 autovacuum을 끈 통제 실험을 수행하고, 롤백 반복 횟수·검색 반환 건수·VACUUM 후 재측정 결과를 기록한다. 결과는 HNSW 원인의 지지·기각·미결정으로만 판정한다.
@@ -108,7 +110,7 @@ learning_notes:
 2. 6개 테스트 하위 `conftest.py`와 `tests/api/` connection fixture를 점검·통합하고, 전용 테스트 DB 연결과 fixture lifecycle을 추가한다. 개발 DB fallback은 명시적으로 실패시킨다. 첫 빈 DB 실행에서 드러난 실제 데이터 의존은 구현 노트에 기록한다.
 3. 평가 DB 분리는 구현하지 않는다. 기존 평가 audit 행은 run 파일의 `request_id`로 식별·정리할 수 있는지 확인하고, 이 범위 제외 결정을 구현 노트에 남긴다.
 4. 전용 테스트 DB에서 autovacuum을 끄고 롤백 N회 통제 실험을 실행한다. 각 조건의 반환 건수를 기록한 뒤 VACUUM 후 같은 검색을 재측정하고, 결과를 지지·기각·미결정으로 분류한다.
-5. 과억제 후보 0단계를 **생성 모델 호출 없이, 임베딩 호출만** 수행하여 실행하고 후보 승격 여부를 결정한다. 승격 전에는 production 검색 규칙과 dataset을 수정하지 않는다. 확인된 후보가 있을 때만 `eval/dataset.jsonl` 독립 문항과 `--repeats 3` 생성 평가를 이번 Phase에 포함할지 사용자 승인에 따른다.
+5. 과억제 후보 0단계를 **생성 모델 호출 없이, 임베딩 호출만** 수행하여 실행하고 후보 승격 여부를 결정한다. 확인된 후보는 `eval/dataset.jsonl`에 독립 문항으로 추가하고, 이번 Phase에서 `--repeats 3` 생성 평가까지 수행한다. q046은 원자료 조사만 한다.
 6. q046 `answer_audit` 원자료를 조사하고, 프롬프트 재구성과 `prompt_hash` 대조 결과를 남긴다. 생성 재호출·prompt/model 변경은 하지 않는다.
 7. Claude가 구현 파일·명령·결과를 `docs/05_implementation/13_phase12.md`에 기록하고, Codex가 리뷰할 상태로 넘긴다.
 
@@ -149,9 +151,9 @@ learning_notes:
 
 | 남은 결정 | Claude 권고 | Codex 권고 | 현재 계획의 기본값 |
 |---|---|---|---|
-| Phase 12 범위 승인 | 테스트 DB 격리, HNSW 통제 실험, 과억제 0단계, q046 조사 | 동일 범위로 승인 | 사용자 승인 필요 |
+| Phase 12 범위 승인 | 테스트 DB 격리, HNSW 통제 실험, 과억제 0단계, q046 조사 | 동일 범위로 승인 | 사용자 승인 완료·구현 중 |
 | 테스트 DB 경계 | 같은 서버의 별도 데이터베이스 | 별도 데이터베이스를 기본값으로 하되, 실제 권한·연결 경로 확인 후 확정 | 별도 DB, 구현 전 검증 |
-| 과억제 후보 확인 시 문항·반복 평가 | 이번 Phase에 독립 문항 추가와 `--repeats 3` 진행 | 후보가 실제 확인된 경우에만 `eval/dataset.jsonl`을 별도 변경하고, 생성 반복 평가는 사용자 승인 후 진행 | 사용자 결정 필요 |
+| 과억제 후보 확인 시 문항·반복 평가 | 이번 Phase에 독립 문항 추가와 `--repeats 3` 진행 | 후보 확인 시 `eval/dataset.jsonl`을 별도 변경하고 생성 반복 평가까지 진행 | 사용자 승인 완료·이번 Phase에 포함 |
 | q046 생성 재호출·prompt/model 실험 | 조사 후 별도 승인 | 이번 Phase에서는 하지 않고 별도 Phase/승인으로 분리 | 조사만, 재호출 금지 |
 
 평가 DB 분리는 제외하기로 반영했으므로 별도 선택 항목으로 남기지 않는다. `answer_audit` hard failure 또는 별도 평가 저장소 redirect도 이번 Phase의 결정 대상에서 제외하고, run의 `request_id` 기반 식별·정리 절차만 문서화한다.
@@ -177,4 +179,8 @@ learning_notes:
 - §5는 q046 `answer_audit` 원자료, 프롬프트 재구성, `prompt_hash` 대조를 필수 측정으로 고쳤다.
 - §6은 전용 테스트 DB에서 autovacuum off, 롤백 N회, 반환 건수 기록, VACUUM 후 재측정을 하는 통제 실험으로 고쳤다.
 - §7은 Claude 권고와 Codex 권고를 병기하고, 평가 DB 분리 등 제외된 항목을 사용자 결정에서 제거했다.
+
+## 0단계 결과와 문항 추가 — 2026-12-14
+
+Claude가 생성 모델 호출 없이 임베딩 호출만으로 과억제 후보를 측정했다. 확인된 후보에서 named·unnamed 질문을 각각 2개씩 골라 기존 문항 뒤에 q055~q058을 추가했으며, 각 문항의 gold 제재 조문과 형량·금액 표현은 조문 본문으로 대조했다. 후보 측정 수치와 이후 `--repeats 3` 결과는 Claude가 평가 문서에 기록한다. q046은 원자료 조사만 수행한다.
 
