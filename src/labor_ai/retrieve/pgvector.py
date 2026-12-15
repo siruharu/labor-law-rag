@@ -135,8 +135,9 @@ class RetrievalOutcome:
     # Penalty articles appended after the dense results, and candidates left out by the cap.
     cross_article_added: int = 0
     cross_article_dropped: int = 0
-    # True when penalty articles were asked for but none were looked up because a context
-    # seed was already a penalty article. Distinguishes that case from "none refers to it".
+    # True when penalty articles were asked for but none were attached because of a context
+    # seed that was already a penalty article (which seeds count depends on
+    # cross_article_suppression). Distinguishes that case from "none refers to it".
     cross_article_suppressed: bool = False
 
 
@@ -252,7 +253,7 @@ class Retriever:
         finds nothing: a scope must never turn an answerable question into a refusal.
 
         cross_article appends, after the k dense results, the penalty articles of the same
-        statute versions that refer to a retrieved article by number (see _sanction_chunks).
+        statute versions that refer to a retrieved article by number (see sanction_chunks).
         """
         if k < 1:
             raise ValueError("k must be positive")
@@ -324,7 +325,7 @@ class Retriever:
             and self.settings.cross_article_evidence_enabled
             and self.settings.cross_article_max_articles > 0
         ):
-            added, dropped, suppressed = self._sanction_chunks(results)
+            added, dropped, suppressed = self.sanction_chunks(results)
         return RetrievalOutcome(
             [*results, *added],
             status,
@@ -335,8 +336,8 @@ class Retriever:
             suppressed,
         )
 
-    def _sanction_chunks(
-        self, dense: Sequence[RetrievedChunk]
+    def sanction_chunks(
+        self, dense: Sequence[RetrievedChunk], suppression: str | None = None
     ) -> tuple[list[RetrievedChunk], int, bool]:
         """Penalty articles that refer to a dense result's article, how many the cap cut,
         and whether the lookup was suppressed.
@@ -346,9 +347,19 @@ class Retriever:
         per penalty article: the first chunk of the first such provision. Candidates are
         ordered by the rank of the dense result they come from, then by article number,
         and capped at cross_article_max_articles. Only the first context_seed_chunks dense
-        results are followed, and nothing is added when one of them is itself a penalty
-        article.
+        results (the seeds) are followed.
+
+        suppression (default: settings.cross_article_suppression) decides what a penalty
+        article among the seeds does:
+        - "current": nothing is added.
+        - "narrow": nothing is added when that penalty article refers to another seed of
+          the same version that is not a penalty article. Otherwise it is a penalty for
+          some other conduct and the seeds are followed as usual.
+        - "none": the seeds are always followed.
         """
+        mode = suppression or self.settings.cross_article_suppression
+        if mode not in ("current", "narrow", "none"):
+            raise ValueError(f"unknown cross_article_suppression: {mode}")
         limit = self.settings.cross_article_max_articles
         # Only the articles that can become context seeds are followed. A penalty article
         # reached from a low-ranked result is mostly unrelated to the question.
@@ -371,21 +382,40 @@ class Retriever:
         ).all()
         # (version_id, referenced article) -> penalty articles -> first referring provision
         referring: dict[tuple[int, str], dict[str, int]] = {}
-        seeds = set(sources)
+        # (version_id, penalty article) -> articles it refers to. An article can be stored
+        # as several provisions (one per paragraph); they are read as one article.
+        penalties: dict[tuple[int, str], set[str]] = {}
         for provision_id, version_id, article_no, title, text in provisions:
             if not is_sanction_title(title):
                 continue
+            targets = penalties.setdefault((version_id, article_no), set())
+            for target in referenced_articles(text):
+                if target != article_no:
+                    targets.add(target)
+                    referring.setdefault((version_id, target), {}).setdefault(
+                        article_no, provision_id
+                    )
+
+        penalty_seeds = [key for key in sources if key in penalties]
+        conduct_seeds = {key for key in sources if key not in penalties}
+        if mode == "current":
             # Vector search already put a penalty article among the seeds: the question is
             # answered from there. Following the other seeds then mostly attaches penalty
             # articles for different conduct (docs/evaluation/
             # phase10_cross_article_evidence_2026-12-14.md section 6.2), so nothing is added.
-            if (version_id, article_no) in seeds:
-                return [], 0, True
-            for target in referenced_articles(text):
-                if target != article_no:
-                    referring.setdefault((version_id, target), {}).setdefault(
-                        article_no, provision_id
-                    )
+            suppressed = bool(penalty_seeds)
+        elif mode == "narrow":
+            # A penalty seed for unrelated conduct (often another statute's) must not turn
+            # the lookup off (docs/evaluation/phase12_test_isolation_2026-12-14.md section 3).
+            suppressed = any(
+                (version_id, target) in conduct_seeds
+                for version_id, article_no in penalty_seeds
+                for target in penalties[(version_id, article_no)]
+            )
+        else:
+            suppressed = False
+        if suppressed:
+            return [], 0, True
 
         present = {(item.version_id, item.article_no) for item in dense}
         candidates: list[tuple[int, str]] = []  # referring provision, source article

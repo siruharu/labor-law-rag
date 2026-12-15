@@ -702,6 +702,7 @@ def test_sanction_question_requests_cross_article_evidence_and_audits_it(db_sess
     assert params["cross_article_added"] == 1
     assert params["cross_article_dropped_count"] == 3
     assert params["cross_article_suppressed"] is False
+    assert params["cross_article_suppression"] == "current"
     assert [(ref["article_no"], ref["retrieval_origin"]) for ref in audit.retrieved_refs] == [
         ("26", "dense"),
         ("110", "cross_article"),

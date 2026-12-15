@@ -1,8 +1,8 @@
 # Labor AI — 단계별 구현 계획 (MVP)
 
-> 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과, Phase 1 리뷰 통과, Phase 2·3·4 통과, **Phase 5 사용자 승인 (2026-12-12)**. **Phase 10 최종 합격 (2026-12-14, 사용자 승인 대기)**. **Phase 11 최종 합격·사용자 승인 (2026-12-14, 63a74f8, PR #8)**. **Phase 12 최종 합격·사용자 결정 완료 (2026-12-15): 다음 Phase에서 좁은 규칙 측정 후 적용, 다음 Phase 착수는 사용자 승인 대기**.
+> 상태: **v1 (2026-12-12, Codex MF 반영)** · Phase 0 완료, **Phase 1 사용자 승인 (2026-12-12)**. MF-02 PoC 통과, Phase 1 리뷰 통과, Phase 2·3·4 통과, **Phase 5 사용자 승인 (2026-12-12)**. **Phase 10 최종 합격 (2026-12-14, 사용자 승인 대기)**. **Phase 11 최종 합격·사용자 승인 (2026-12-14, 63a74f8, PR #8)**. **Phase 12 최종 합격·사용자 결정 완료 (2026-12-15): 다음 Phase에서 좁은 규칙 측정 후 적용, 다음 Phase 착수는 사용자 승인 대기**. **Phase 13 최종 판정·사용자 결정 완료 (2026-12-15): current 유지·narrow 적용 실패로 미적용, seed별 규칙은 다음 Phase의 네 번째 변형으로 측정, 후속 과제 이월**.
 > 전체 Phase 계획은 아래 개별 파일에 YAML frontmatter + 내용을 가진다 (AGENTS.md §4.1). Phase 7은 2026-12-14 종료 재리뷰에서 합격 처리했고, Phase 8은 2026-12-14 종료 판정에서 합격 처리했다.
-> `status: ready_for_implementation` 은 **사용자 승인 후** 전환. Phase 11은 재리뷰에서 최종 합격했으며 사용자 승인 대기다. Phase 12는 **최종 합격·사용자 결정 완료 (2026-12-15)**이며, 다음 Phase에서 좁은 규칙을 측정 후 적용하고 다음 Phase 착수는 사용자 승인 대기다.
+> `status: ready_for_implementation` 은 **사용자 승인 후** 전환. Phase 11은 재리뷰에서 최종 합격했으며 사용자 승인 대기다. Phase 12는 **최종 합격·사용자 결정 완료 (2026-12-15)**이며, 다음 Phase에서 좁은 규칙을 측정 후 적용하고 다음 Phase 착수는 사용자 승인 대기다. **Phase 13은 최종 판정·사용자 결정 완료 (2026-12-15)이며, current 유지·narrow 적용 실패로 미적용한다. seed별 규칙은 다음 Phase의 네 번째 변형으로 측정하고 후속 과제는 이월한다.**
 
 ## Phase 인덱스
 
@@ -21,6 +21,7 @@
 | 10 | [`11_phase10_cross_article_evidence.md`](11_phase10_cross_article_evidence.md) | 조문 간 참조를 이용한 벌칙 근거 확장 실험 | **최종 합격 (2026-12-14, 사용자 승인 대기)** |
 | 11 | [`12_phase11_sanction_candidate_control_and_repeat_eval.md`](12_phase11_sanction_candidate_control_and_repeat_eval.md) | 제재 후보 억제 + 질문셋 표현 정비 + 반복 평가 | **최종 합격·사용자 승인 (2026-12-14, 63a74f8, PR #8)** |
 | 12 | [`13_phase12_test_isolation_and_missed_sanction_eval.md`](13_phase12_test_isolation_and_missed_sanction_eval.md) | 테스트 DB 격리, 평가 DB 분리 제외, HNSW 통제 실험, 과억제 dense-only 0단계, q046 조사 | **최종 합격·사용자 결정 완료 (2026-12-15): 다음 Phase에서 좁은 규칙 측정 후 적용, 착수는 사용자 승인 대기** |
+| 13 | [`14_phase13_narrow_sanction_suppression_measurement.md`](14_phase13_narrow_sanction_suppression_measurement.md) | 현재·좁은·억제 없음 제재 보강 규칙의 측정 후 적용 | **최종 판정·사용자 결정 완료 (2026-12-15): current 유지·narrow 적용 실패로 미적용, 네 번째 변형·후속 과제 다음 Phase 이월** |
 
 ## 전체 흐름
 

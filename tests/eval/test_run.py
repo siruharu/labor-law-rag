@@ -281,6 +281,68 @@ def test_repeat_summary_keeps_distribution_separate_from_single_run() -> None:
     ]
 
 
+def test_audit_details_are_kept_per_attempt() -> None:
+    item = run.parse_item(GOOD, 1)
+    body = ok_body("적어도 30 일 전에 예고해야 한다 [[1]]", ["26"], ["26"])
+    attempts = [
+        [
+            run.score_item(item, 200, {**body, "request_id": "a1"}, 1.0),
+            run.score_item(item, 200, {**body, "request_id": "a2"}, 1.0),
+            run.score_item(item, 422, {"detail": "bad"}, 0.1),
+        ]
+    ]
+    ref = {"law_name": "근로기준법", "article_no": "26", "paragraph_no": None, "version_id": 1}
+    added = {
+        **ref,
+        "article_no": "110",
+        "chunk_id": 9,
+        "retrieval_origin": "cross_article",
+        "cross_article_from": {"law_name": "근로기준법", "article_no": "26"},
+        "source_url": "https://example.test",
+    }
+    recorded = run.audit_details(
+        {"cross_article_suppression": "narrow", "cross_article_suppressed": False, "k": 10},
+        [{**ref, "chunk_id": 3, "similarity": 0.7, "retrieval_origin": "dense"}, added],
+        [{**ref, "chunk_id": 3, "label": 1, "시행일": "2019-01-15"}],
+    )
+    asked: list[list[str]] = []
+
+    def lookup(request_ids: list[str]) -> dict[str, dict[str, object]]:
+        asked.append(request_ids)
+        return {"a1": recorded}
+
+    run.attach_audit_details(attempts[0], lookup)
+
+    assert asked == [["a1", "a2"]]
+    first, missing, rejected = attempts[0]
+    assert first.audit is not None
+    assert first.audit["cross_article_suppression"] == "narrow"
+    assert first.audit["cross_article_suppressed"] is False
+    assert [(r["article_no"], r["origin"]) for r in first.audit["retrieved_refs"]] == [
+        ("26", "dense"),
+        ("110", "cross_article"),
+    ]
+    assert first.audit["retrieved_refs"][1]["cross_article_from"]["article_no"] == "26"
+    assert "source_url" not in first.audit["retrieved_refs"][1]
+    assert first.audit["citations_resolved"] == [{"label": 1, **ref, "chunk_id": 3}]
+    # No audit row, or no request_id: recorded as absent, not as an empty result.
+    assert missing.audit is None and rejected.audit is None
+
+    report = run.build_report([item], [first], {}, 10, run.datetime.now(run.UTC), attempts)
+    saved = report["repeats"]["items"][item.id]["attempts"]
+    assert saved[0]["audit"] == recorded and saved[1]["audit"] is None
+    assert [r["article_no"] for r in saved[0]["retrieved"]] == ["26"]
+    assert report["items"][0]["audit"] == recorded
+
+
+def test_audit_details_of_a_row_written_before_the_setting_have_no_rule_name() -> None:
+    details = run.audit_details({"cross_article_suppressed": True}, [], [])
+
+    assert details["cross_article_suppression"] is None
+    assert details["cross_article_suppressed"] is True
+    assert details["retrieved_refs"] == [] and details["citations_resolved"] == []
+
+
 def test_single_run_report_has_no_repeats_field() -> None:
     item = run.parse_item(GOOD, 1)
     result = run.score_item(item, 200, ok_body("30일 [[1]]", ["26"], ["26"]), 1.0)
