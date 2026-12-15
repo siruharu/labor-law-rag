@@ -29,3 +29,31 @@ _OWN_CASE_RULING = re.compile(rf"{_OWN}[^.?!\n]*?{_LEGALITY}[^.?!\n]*?{_RULING}"
 def is_legal_advice_request(question: str) -> bool:
     """Return True for an explicit advice request or an own-case legality ruling request."""
     return bool(_ADVICE_REQUEST.search(question) or _OWN_CASE_RULING.search(question))
+
+
+# Wording that asks what the sanction for something is. A fixed list, matched literally:
+# spacing variants count only when listed, and general words such as "제재" alone do not.
+SANCTION_TERMS: tuple[str, ...] = (
+    "처벌",
+    "벌칙",
+    "벌금",
+    "과태료",
+    "과징금",
+    "징역",
+    "금고",
+    "형사처벌",
+    "형사 처벌",
+    "처벌받",
+    "처벌 받",
+    "처벌될",
+    "처벌 될",
+    "어떤 제재",
+    "제재를 받",
+    "위반하면 어떻게 되",
+    "위반 시 어떻게 되",
+)
+
+
+def asks_about_sanction(question: str) -> bool:
+    """Return True when the question literally contains one of SANCTION_TERMS."""
+    return any(term in question for term in SANCTION_TERMS)

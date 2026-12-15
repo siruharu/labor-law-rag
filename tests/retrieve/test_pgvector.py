@@ -20,6 +20,8 @@ from labor_ai.retrieve.pgvector import (
     ModelVersionMismatchError,
     RetrievedChunk,
     Retriever,
+    is_sanction_title,
+    referenced_articles,
 )
 
 
@@ -505,3 +507,538 @@ def test_scoped_hits_below_the_threshold_do_not_fall_back(db_session) -> None:
     assert scoped.law_scope == ("근로기준법",)
     # The same threshold lets the closer statutes through when nothing limits the search.
     assert unscoped.status == "ok" and "근로기준법" not in _laws(unscoped)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("제64조를 위반한 자", {"64"}),
+        ("제51조의2를 위반한 자", {"51-2"}),
+        ("제64조제1항, 제51조의2제2항", {"64", "51-2"}),
+        ("제53조제1항ㆍ제2항, 같은 조 제4항 본문ㆍ제7항", {"53"}),
+        ("제60조제1항ㆍ제2항ㆍ제4항 및 제5항", {"60"}),
+        # A paragraph range stays inside its article.
+        ("제74조제1항부터 제5항까지", {"74"}),
+        # An article range includes the numbers that are not written out.
+        ("제78조부터 제80조까지, 제82조", {"78", "79", "80", "82"}),
+        ("제109조부터 제111조까지", {"109", "110", "111"}),
+        # A range with a branch-numbered end point is unsupported: nothing is collected.
+        ("제78조의2부터 제80조까지, 제82조", {"82"}),
+        ("제78조부터 제80조의2까지", set()),
+        # Numbers that belong to another statute are not references of this one.
+        ("「민법」 제767조에 따른 친족이 제76조의2를 위반", {"76-2"}),
+        ("「민법」제767조", set()),
+        ("법 제116조제1항에 따른 과태료", set()),
+        ("영 제7조 및 규칙 제3조", set()),
+        ("시행령 제7조, 시행규칙 제3조", set()),
+        ("같은 법 제9조를 위반", set()),
+        # The other statute's list and range stay the other statute's.
+        ("법 제39조 및 제42조를 위반한 자", set()),
+        ("법 제39조제1항ㆍ제2항, 제42조 또는 제43조", set()),
+        ("법 제78조부터 제80조까지", set()),
+        ("「민법」 제5조부터 제7조까지의 규정", set()),
+        # ... but only up to the end of that list.
+        ("법 제39조를 위반한 자와 제64조를 위반한 자", {"64"}),
+        # After another statute's range the next reference is this statute's again.
+        ("「민법」 제5조부터 제7조까지, 제64조", {"64"}),
+        ("법 제78조부터 제80조까지 및 제82조", {"82"}),
+        ("제9999조부터 제1조까지", set()),
+        ("제1조부터 제9999조까지", set()),
+        # A range expands to at most 200 articles.
+        ("제1조부터 제201조까지", set()),
+        ("위반한 자는 벌금에 처한다", set()),
+    ],
+)
+def test_referenced_articles(text: str, expected: set[str]) -> None:
+    assert referenced_articles(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("벌칙", True),
+        ("과태료", True),
+        ("과태료의 부과기준", True),
+        # Joint liability says who else is punished, not what the sanction is.
+        ("양벌규정", False),
+        ("최저 연령과 취직인허증", False),
+        ("", False),
+        (None, False),
+    ],
+)
+def test_is_sanction_title(title: str | None, expected: bool) -> None:
+    assert is_sanction_title(title) is expected
+
+
+SANCTION_AS_OF = date(2003, 6, 1)
+SANCTION_LAW = "제재 시험법"
+
+
+# These fixtures live on their own pair of axes. Rolled-back test rows stay in the HNSW index
+# as dead entries until autovacuum, and the other fixtures of this file all sit on axis 0:
+# sharing it let their dead entries crowd these results out of the index scan (seen as an
+# intermittent failure after many runs, gone after autovacuum).
+_AXIS = 500
+SANCTION_QUERY = [0.0] * _AXIS + [1.0] + [0.0] * (1023 - _AXIS)
+
+
+def _unit(first: float) -> list[float]:
+    """A unit vector whose cosine similarity to SANCTION_QUERY is `first`."""
+    vector = [0.0] * 1024
+    vector[_AXIS], vector[_AXIS + 1] = first, (1 - first * first) ** 0.5
+    return vector
+
+
+def _seed_sanction_law(
+    db_session, law_name: str, provisions: list[tuple[str, str | None, str | None, str, float]]
+) -> None:
+    """A ready statute in force during 2003.
+
+    provisions: (article_no, paragraph_no, title, text, similarity to the query vector).
+    """
+    model_version = _model_version()
+    source = Source(
+        name=f"sanction-{law_name}", base_url="https://example.test", created_at=datetime.now(UTC)
+    )
+    document = LegalDocument(source=source, law_id=f"sanction-{law_name}", law_name_kr=law_name)
+    version = DocumentVersion(
+        document=document,
+        mst=f"sanction-{law_name}",
+        promulgated_date=date(2003, 1, 1),
+        effective_date=date(2003, 1, 1),
+        end_date=date(2004, 1, 1),
+        source_url="https://example.test/sanction",
+        raw_source_hash="a" * 64,
+        norm_source_hash="b" * 64,
+        fetched_at=datetime.now(UTC),
+        index_state="ready",
+    )
+    db_session.add(version)
+    db_session.flush()
+    for article_no, paragraph_no, title, body, similarity in provisions:
+        provision = Provision(
+            version_id=version.id,
+            article_no=article_no,
+            paragraph_no=paragraph_no,
+            title=title,
+            text=body,
+        )
+        db_session.add(provision)
+        db_session.flush()
+        chunk = Chunk(provision_id=provision.id, version_id=version.id, text=body, token_count=5)
+        embedding = Embedding(
+            model_version=model_version,
+            dim=1024,
+            vector=_unit(similarity),
+            created_at=datetime.now(UTC),
+        )
+        db_session.add_all([chunk, embedding])
+        db_session.flush()
+        db_session.add(
+            ChunkEmbedding(
+                chunk_id=chunk.id,
+                embedding_id=embedding.id,
+                model_version=model_version,
+                active=True,
+                created_at=datetime.now(UTC),
+            )
+        )
+    db_session.flush()
+
+
+def _seed_sanction_corpus(db_session) -> list[float]:
+    """Conduct articles near the query; the articles that punish them far from it."""
+    _seed_sanction_law(
+        db_session,
+        SANCTION_LAW,
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("79", None, "휴업보상", "요양 중에 있는 근로자에게 휴업보상을 하여야 한다.", 0.9),
+            ("70", None, "준용", "제64조를 준용한다.", 0.5),
+            ("109", None, "벌칙", "제36조를 위반한 자는 3년 이하의 징역에 처한다.", 0.0),
+            (
+                "110",
+                None,
+                "벌칙",
+                "제10조, 제64조제1항, 제78조부터 제80조까지를 위반한 자는 징역에 처한다.",
+                0.0,
+            ),
+            ("111", None, "벌칙", "「민법」 제64조에 따른 명령을 위반한 자는 벌금에 처한다.", 0.0),
+            ("115", None, "양벌규정", "제109조, 제110조의 위반행위를 하면 법인도 벌한다.", 0.0),
+            ("116", "①", "과태료", "제10조를 위반한 자에게는 과태료를 부과한다.", 0.0),
+            (
+                "116",
+                "②",
+                "과태료",
+                "제79조를 위반한 자에게는 500만원 이하의 과태료를 부과한다.",
+                0.0,
+            ),
+        ],
+    )
+    # Another statute punishes its own article 64. It must never be attached to the first.
+    _seed_sanction_law(
+        db_session,
+        "제재 다른법",
+        [
+            ("64", None, "신고", "사업주는 신고하여야 한다.", 0.1),
+            ("90", None, "벌칙", "제64조를 위반한 자는 벌금에 처한다.", 0.0),
+        ],
+    )
+    return SANCTION_QUERY
+
+
+def _articles(outcome) -> list[tuple[str, str | None, str]]:
+    return [(item.article_no, item.paragraph_no, item.origin) for item in outcome.results]
+
+
+@pytest.mark.db
+def test_cross_article_appends_the_penalty_articles_that_refer_to_the_results(db_session) -> None:
+    query = _seed_sanction_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=True)
+
+    # Dense order first. Then, by the rank of the article referred to: 110 names 64 with a
+    # paragraph and 79 through a range; 116 names 79 in its second paragraph.
+    assert _articles(outcome) == [
+        ("64", None, "dense"),
+        ("79", None, "dense"),
+        ("110", None, "cross_article"),
+        ("116", "②", "cross_article"),
+    ]
+    penalty, fine = outcome.results[2:]
+    assert penalty.similarity is None and penalty.distance is None
+    assert penalty.referenced_from == (SANCTION_LAW, "64")
+    assert fine.referenced_from == (SANCTION_LAW, "79")
+    assert {item.law_name for item in outcome.results} == {SANCTION_LAW}
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (2, 0)
+    assert all(item.referenced_from is None for item in outcome.results[:2])
+
+
+def test_article_range_expands_to_exactly_the_cap() -> None:
+    assert len(referenced_articles("제1조부터 제200조까지")) == 200
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    "settings",
+    [
+        None,
+        Settings(cross_article_evidence_enabled=False),
+        # Zero articles means off for a direct call too: nothing added, nothing dropped.
+        Settings(cross_article_max_articles=0),
+    ],
+)
+def test_cross_article_is_off_unless_requested_and_enabled(db_session, settings) -> None:
+    query = _seed_sanction_corpus(db_session)
+    requested = settings is not None
+    retriever = Retriever(db_session, settings or Settings(), _model_version())
+
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=requested)
+
+    assert _articles(outcome) == [("64", None, "dense"), ("79", None, "dense")]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (0, 0)
+
+
+@pytest.mark.db
+def test_cross_article_leaves_the_dense_results_untouched(db_session) -> None:
+    query = _seed_sanction_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    plain = retriever.search(query, SANCTION_AS_OF, 3)
+    expanded = retriever.search(query, SANCTION_AS_OF, 3, cross_article=True)
+
+    assert expanded.results[: len(plain.results)] == plain.results
+    # Article 70 refers to 64 but states no sanction; 111 names article 64 of another act.
+    assert [item.article_no for item in expanded.results[3:]] == ["110", "116"]
+
+
+@pytest.mark.db
+def test_cross_article_follows_only_the_results_that_can_seed_the_context(db_session) -> None:
+    query = _seed_sanction_corpus(db_session)
+    retriever = Retriever(db_session, Settings(context_seed_chunks=1), _model_version())
+
+    # Article 79 is retrieved (rank 2) but is outside the single seed, so the fine that
+    # refers to it is neither added nor counted as dropped.
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert [item.article_no for item in outcome.results] == ["64", "79", "110"]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
+
+
+def _seed_suppression_law(db_session) -> list[float]:
+    """Conduct article 64, a penalty article that ranks right below it, and the penalty
+    article and joint-liability rule that refer to article 64 by number."""
+    _seed_sanction_law(
+        db_session,
+        "제재 억제법",
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("107", None, "벌칙", "제36조를 위반한 자는 5년 이하의 징역에 처한다.", 0.9),
+            ("110", None, "벌칙", "제64조를 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+            ("115", None, "양벌규정", "제64조의 위반행위를 하면 법인도 벌한다.", 0.0),
+        ],
+    )
+    return SANCTION_QUERY
+
+
+@pytest.mark.db
+def test_cross_article_adds_nothing_when_a_seed_is_already_a_penalty_article(db_session) -> None:
+    query = _seed_suppression_law(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    # Article 107 is a dense result among the seeds, so article 110 is not attached even
+    # though it refers to the top result. Nothing counts as dropped either.
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert _articles(outcome) == [("64", None, "dense"), ("107", None, "dense")]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (0, 0)
+    assert outcome.cross_article_suppressed is True
+
+    # Not requested at all is a different state from suppressed.
+    assert retriever.search(query, SANCTION_AS_OF, 2).cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_penalty_article_outside_the_seeds_does_not_suppress(db_session) -> None:
+    query = _seed_suppression_law(db_session)
+    retriever = Retriever(db_session, Settings(context_seed_chunks=1), _model_version())
+
+    # With one seed, article 107 is retrieved but is not a seed: article 64 is followed.
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert _articles(outcome) == [
+        ("64", None, "dense"),
+        ("107", None, "dense"),
+        ("110", None, "cross_article"),
+    ]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
+    assert outcome.cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_seed_without_any_referring_penalty_article_is_not_reported_as_suppressed(
+    db_session,
+) -> None:
+    _seed_sanction_law(
+        db_session,
+        "제재 없는법",
+        [
+            # No title at all, and an article nothing refers to.
+            ("1", None, None, "이 법은 근로조건의 기준을 정한다.", 1.0),
+            ("2", None, "정의", "근로자란 임금을 목적으로 근로를 제공하는 사람을 말한다.", 0.9),
+            ("90", None, "벌칙", "제50조를 위반한 자는 벌금에 처한다.", 0.0),
+        ],
+    )
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert _articles(outcome) == [("1", None, "dense"), ("2", None, "dense")]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (0, 0)
+    assert outcome.cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_penalty_seed_of_one_statute_suppresses_the_lookup_for_every_statute(db_session) -> None:
+    # Two statutes share the seeds: one contributes a conduct article with a penalty
+    # article that refers to it, the other a penalty article. The rule is per question.
+    _seed_sanction_law(
+        db_session,
+        "제재 갑법",
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("110", None, "벌칙", "제64조를 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+    _seed_sanction_law(
+        db_session,
+        "제재 을법",
+        [("28", None, "벌칙", "제6조를 위반한 자는 3년 이하의 징역에 처한다.", 0.9)],
+    )
+    query = SANCTION_QUERY
+
+    both = Retriever(db_session, Settings(), _model_version()).search(
+        query, SANCTION_AS_OF, 2, cross_article=True
+    )
+    assert [(item.law_name, item.article_no) for item in both.results] == [
+        ("제재 갑법", "64"),
+        ("제재 을법", "28"),
+    ]
+    assert both.cross_article_suppressed is True and both.cross_article_added == 0
+
+    # Limited to the first statute (and to its top result, so that article 110 is not
+    # itself retrieved), its penalty article is attached as before.
+    scoped = Retriever(db_session, Settings(), _model_version()).search(
+        query, SANCTION_AS_OF, 1, law_names=["제재 갑법"], cross_article=True
+    )
+    assert [item.article_no for item in scoped.results if item.origin != "dense"] == ["110"]
+    assert scoped.cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_several_chunks_of_one_seed_article_count_as_one_source(db_session) -> None:
+    _seed_sanction_law(
+        db_session,
+        "제재 다항법",
+        [
+            ("64", "①", "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("64", "②", "최저 연령", "취직인허증은 본인의 신청에 따라 발급한다.", 0.95),
+            ("64", "③", "최저 연령", "고용노동부장관은 인허를 취소하여야 한다.", 0.9),
+            ("110", None, "벌칙", "제64조제1항을 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    outcome = retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 3, cross_article=True)
+
+    # Three paragraphs of article 64 are seeds; article 110 is attached exactly once.
+    assert [(item.article_no, item.origin) for item in outcome.results] == [
+        ("64", "dense"),
+        ("64", "dense"),
+        ("64", "dense"),
+        ("110", "cross_article"),
+    ]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
+
+
+@pytest.mark.db
+def test_cross_article_never_adds_a_joint_liability_article(db_session) -> None:
+    query = _seed_suppression_law(db_session)
+    settings = Settings(cross_article_max_articles=5)
+    retriever = Retriever(db_session, settings, _model_version())
+
+    # Only article 64 is retrieved. Articles 110 and 115 both refer to it; the joint
+    # liability rule (115) is not a sanction article and is neither added nor dropped.
+    outcome = retriever.search(query, SANCTION_AS_OF, 1, cross_article=True)
+
+    assert [item.article_no for item in outcome.results] == ["64", "110"]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 0)
+
+
+@pytest.mark.db
+def test_cross_article_cap_counts_what_it_leaves_out(db_session) -> None:
+    query = _seed_sanction_corpus(db_session)
+    retriever = Retriever(db_session, Settings(cross_article_max_articles=1), _model_version())
+
+    outcome = retriever.search(query, SANCTION_AS_OF, 2, cross_article=True)
+
+    assert [item.article_no for item in outcome.results] == ["64", "79", "110"]
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (1, 1)
+
+
+@pytest.mark.db
+def test_cross_article_skips_articles_already_retrieved(db_session) -> None:
+    query = _seed_sanction_corpus(db_session)
+    retriever = Retriever(db_session, Settings(cross_article_max_articles=5), _model_version())
+
+    # k covers the whole statute, so every penalty article is already a dense result. The
+    # only article left to add would be one that is not there yet: none.
+    outcome = retriever.search(query, SANCTION_AS_OF, 50, cross_article=True)
+
+    assert all(item.origin == "dense" for item in outcome.results)
+    assert len({item.chunk_id for item in outcome.results}) == len(outcome.results)
+    assert (outcome.cross_article_added, outcome.cross_article_dropped) == (0, 0)
+
+
+@pytest.mark.db
+def test_cross_article_follows_only_results_that_passed_the_threshold(db_session) -> None:
+    query = _seed_sanction_corpus(db_session)
+
+    # Article 79 (similarity 0.9) is filtered out, so the fine that refers to it is not added.
+    kept = Retriever(db_session, Settings(similarity_threshold=0.95), _model_version()).search(
+        query, SANCTION_AS_OF, 2, cross_article=True
+    )
+    assert [item.article_no for item in kept.results] == ["64", "110"]
+    assert kept.status == "ok"
+
+    # Nothing passes (this query is orthogonal to every chunk): no added chunk stands in
+    # for the filtered results.
+    strict = Retriever(db_session, Settings(similarity_threshold=0.5), _model_version())
+    below = strict.search([0.0, 0.0, 1.0] + [0.0] * 1021, SANCTION_AS_OF, 2, cross_article=True)
+    assert below.results == [] and below.status == "below_threshold"
+    assert below.cross_article_added == 0
+
+
+@pytest.mark.db
+def test_cross_article_stays_inside_the_statute_version_of_the_result(db_session) -> None:
+    query = _seed_sanction_corpus(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+
+    # Limited to the other statute: its article 64 is followed to its own penalty article,
+    # never to article 110 of the first statute.
+    outcome = retriever.search(
+        query, SANCTION_AS_OF, 1, law_names=["제재 다른법"], cross_article=True
+    )
+
+    assert [(item.law_name, item.article_no, item.origin) for item in outcome.results] == [
+        ("제재 다른법", "64", "dense"),
+        ("제재 다른법", "90", "cross_article"),
+    ]
+    assert outcome.law_scope == ("제재 다른법",)
+
+
+def _added(chunk_id: int, article_no: str, tokens: int = 1) -> RetrievedChunk:
+    return dataclasses.replace(
+        _chunk(1, article_no, tokens),
+        chunk_id=chunk_id,
+        distance=None,
+        similarity=None,
+        origin="cross_article",
+        referenced_from=("테스트법", "1"),
+    )
+
+
+def test_packer_adds_reference_chunks_after_the_seeds_without_displacing_any() -> None:
+    dense = [_paragraph(index, str(index), None) for index in range(1, 8)]
+    results = [*dense, _added(100, "110"), _added(101, "116")]
+    packer = ContextPacker(_packer_settings(seed=5, max_chunks=8), _OneTokenCounter())
+
+    packed = packer.pack(results)
+
+    assert [item.chunk_id for item in packed] == [1, 2, 3, 4, 5, 100, 101]
+
+
+def test_packer_never_uses_a_reference_chunk_as_a_seed() -> None:
+    results = [_paragraph(1, "1", None), _added(100, "110"), _added(101, "116")]
+    packer = ContextPacker(_packer_settings(seed=1, max_chunks=2), _OneTokenCounter())
+
+    # One seed slot and one more chunk: the dense result keeps the seed, one reference fits.
+    assert [item.chunk_id for item in packer.pack(results)] == [1, 100]
+
+
+def test_packer_drops_a_reference_chunk_that_does_not_fit_the_budget() -> None:
+    long_text = " ".join(["벌칙"] * 500)
+    results = [
+        _paragraph(1, "1", None),
+        dataclasses.replace(_added(100, "110"), text=long_text),
+        _added(101, "116"),
+    ]
+    # Budget is 400 - 2 - 4 = 394 words: the 500-word chunk is left out, the next one fits.
+    packer = ContextPacker(_packer_settings(), _WordCounter())
+
+    assert [item.chunk_id for item in packer.pack(results)] == [1, 101]
+
+
+def test_packer_keeps_siblings_working_next_to_reference_chunks() -> None:
+    results = [
+        _paragraph(1, "26", "①"),
+        _paragraph(2, "27", None),
+        _paragraph(3, "26", "②"),
+        _added(100, "110"),
+    ]
+    packer = ContextPacker(_packer_settings(seed=2, max_chunks=4), _OneTokenCounter())
+
+    # Seeds 1 and 2, then the reference chunk, then the sibling paragraph of article 26.
+    # The final order is rank order, where reference chunks come after every dense result.
+    assert [item.chunk_id for item in packer.pack(results)] == [1, 2, 3, 100]
+
+
+class _OneTokenCounter:
+    def count(self, value: str) -> int:
+        return 1
+
+
+class _WordCounter:
+    def count(self, value: str) -> int:
+        return len(value.split())

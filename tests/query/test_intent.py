@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from labor_ai.query.intent import is_legal_advice_request
+from labor_ai.query.intent import SANCTION_TERMS, asks_about_sanction, is_legal_advice_request
 
 DATASET = Path(__file__).resolve().parents[2] / "eval" / "dataset.jsonl"
 
@@ -49,3 +49,56 @@ def test_golden_set_only_q032_is_matched() -> None:
     items = [json.loads(line) for line in DATASET.read_text(encoding="utf-8").splitlines() if line]
     matched = [item["id"] for item in items if is_legal_advice_request(item["q"])]
     assert matched == ["q032"]
+
+
+@pytest.mark.parametrize("term", SANCTION_TERMS)
+def test_every_listed_sanction_term_triggers(term: str) -> None:
+    assert asks_about_sanction(f"퇴직금을 주지 않으면 {term} 수 있나요?")
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "15세 미만인 사람을 취직시키면 어떤 처벌을 받을 수 있나요?",
+        "최저임금을 게시하지 않으면 어떤 과태료를 받나요?",
+        "임금을 체불하면 징역형이 가능한가요?",
+        "취업규칙을 신고하지 않고 위반하면 어떻게 되나요?",
+    ],
+)
+def test_sanction_questions_are_matched(question: str) -> None:
+    assert asks_about_sanction(question)
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "해고하려면 며칠 전에 예고해야 하나요?",
+        "퇴직금은 언제까지 지급해야 하나요?",
+        "15세 미만인 사람을 근로자로 사용할 수 있나요?",
+        # General words alone, and spacing variants that are not listed, do not trigger.
+        "사용자에게 어떤 제한이 있나요?",
+        "제재 규정이 있나요?",
+        "위반하면 어떻게되나요?",
+        "최저임금을 위반한 경우 효력은 어떻게 되나요?",
+    ],
+)
+def test_other_questions_are_not_matched(question: str) -> None:
+    assert not asks_about_sanction(question)
+
+
+def test_golden_set_sanction_questions() -> None:
+    """Exactly the sanction items of the golden set trigger; no other item does."""
+    items = [json.loads(line) for line in DATASET.read_text(encoding="utf-8").splitlines()]
+
+    assert [item["id"] for item in items if asks_about_sanction(item["q"])] == [
+        "q022",
+        "q041",
+        "q051",
+        "q052",
+        "q053",
+        "q054",
+        "q055",
+        "q056",
+        "q057",
+        "q058",
+    ]

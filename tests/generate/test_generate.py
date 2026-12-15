@@ -184,3 +184,31 @@ def test_short_answer_with_text_keeps_grounding(answer: str) -> None:
 
     assert report.has_content is True
     assert report.grounding_ok is True
+
+
+def test_chunk_added_by_reference_is_formatted_and_citable() -> None:
+    # A penalty article appended by article reference has no similarity. It still gets a
+    # label in the prompt and a citation of that label passes verification.
+    penalty = dataclasses.replace(
+        chunk(),
+        chunk_id=11,
+        article_no="110",
+        text="제26조를 위반한 자는 2년 이하의 징역 또는 2천만원 이하의 벌금에 처한다.",
+        distance=None,
+        similarity=None,
+        origin="cross_article",
+        referenced_from=("근로기준법", "26"),
+    )
+    prompter = Prompter(Settings(), Counter())
+
+    messages = prompter.build("해고 예고를 하지 않으면 어떤 처벌을 받나요?", [chunk(), penalty])
+    report = CitationVerifier().verify(
+        "2년 이하의 징역 또는 2천만원 이하의 벌금에 처한다 [[2]]",
+        prompter.last_packed,
+        date(2026, 2, 1),
+    )
+
+    assert [item.article_no for item in prompter.last_packed] == ["26", "110"]
+    assert "2년 이하의 징역" in messages[-1]["content"]
+    assert report.grounding_ok is True
+    assert [item["article_no"] for item in report.citations_resolved] == ["110"]

@@ -5,6 +5,7 @@ import json
 import logging
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
+from typing import Any
 from uuid import uuid4
 
 from sqlalchemy.orm import Session
@@ -20,8 +21,14 @@ from labor_ai.generate.provider import (
     Reply,
 )
 from labor_ai.query.coverage import search_scope
-from labor_ai.query.intent import LEGAL_ADVICE_ANSWER
-from labor_ai.retrieve.pgvector import RetrievalOutcome, Retriever
+from labor_ai.query.intent import LEGAL_ADVICE_ANSWER, asks_about_sanction
+from labor_ai.retrieve.pgvector import (
+    CROSS_ARTICLE,
+    CROSS_ARTICLE_REASON,
+    RetrievalOutcome,
+    RetrievedChunk,
+    Retriever,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -73,6 +80,7 @@ class QueryService:
         self.verifier = verifier or CitationVerifier()
         self._attempts = 0
         self._failed_generations: list[dict[str, object]] = []
+        self._cross_article = False
 
     def refuse_legal_advice(
         self,
@@ -123,6 +131,7 @@ class QueryService:
     ) -> QueryResponse:
         self._attempts = 0
         self._failed_generations = []
+        self._cross_article = False
         return self._finish(
             request_id or str(uuid4()),
             question,
@@ -148,12 +157,19 @@ class QueryService:
         self._attempts = 0
         self._failed_generations = []
         scope = search_scope(question)
-        # Passed only when the question names a statute, so the common path is unchanged.
-        retrieval = (
-            self.retriever.search(vector, as_of, k, law_names=scope)
-            if scope
-            else self.retriever.search(vector, as_of, k)
+        # Decided from the wording alone, before retrieval: no model classifies the intent.
+        self._cross_article = (
+            self.settings.cross_article_evidence_enabled
+            and self.settings.cross_article_max_articles > 0
+            and asks_about_sanction(question)
         )
+        # Each option is passed only when it applies, so the common path is unchanged.
+        options: dict[str, Any] = {}
+        if scope:
+            options["law_names"] = scope
+        if self._cross_article:
+            options["cross_article"] = True
+        retrieval = self.retriever.search(vector, as_of, k, **options)
         if retrieval.status == "no_eligible_versions":
             return self._finish(
                 request_id,
@@ -243,6 +259,17 @@ class QueryService:
                 k=k,
                 prompt_messages=messages,
             )
+
+    @staticmethod
+    def _origin_fields(item: RetrievedChunk) -> dict[str, object]:
+        """How a chunk came to be retrieved. Added chunks also name the article they follow."""
+        origin = getattr(item, "origin", "dense")
+        fields: dict[str, object] = {"retrieval_origin": origin}
+        if origin == CROSS_ARTICLE and item.referenced_from is not None:
+            law_name, article_no = item.referenced_from
+            fields["cross_article_from"] = {"law_name": law_name, "article_no": article_no}
+            fields["cross_article_reason"] = CROSS_ARTICLE_REASON
+        return fields
 
     def _generate(self, messages: list[dict[str, str]]) -> Reply:
         # Counted before the call so a request that fails mid-generation is still recorded.
@@ -336,9 +363,13 @@ class QueryService:
             {
                 "chunk_id": item.chunk_id,
                 "version_id": item.version_id,
+                "law_name": item.law_name,
                 "article_no": item.article_no,
+                "paragraph_no": item.paragraph_no,
                 "distance": item.distance,
+                "similarity": item.similarity,
                 "source_url": item.source_url,
+                **self._origin_fields(item),
             }
             for item in retrieval.results
         ]
@@ -362,6 +393,12 @@ class QueryService:
                 "similarity_threshold": self.settings.similarity_threshold,
                 "state": state,
                 "law_scope": list(getattr(retrieval, "law_scope", ())),
+                "cross_article_enabled": self.settings.cross_article_evidence_enabled,
+                "cross_article_triggered": self._cross_article,
+                "cross_article_max": self.settings.cross_article_max_articles,
+                "cross_article_added": getattr(retrieval, "cross_article_added", 0),
+                "cross_article_dropped_count": getattr(retrieval, "cross_article_dropped", 0),
+                "cross_article_suppressed": getattr(retrieval, "cross_article_suppressed", False),
                 **(audit_params or {}),
             },
             retrieved_refs=refs,
@@ -386,8 +423,10 @@ class QueryService:
                 "paragraph_no": item.paragraph_no,
                 "effective_date": item.effective_date.isoformat(),
                 "시행일": item.effective_date.isoformat(),
+                "distance": item.distance,
                 "similarity": item.similarity,
                 "source_url": item.source_url,
+                **self._origin_fields(item),
             }
             for item in retrieval.results
         ]

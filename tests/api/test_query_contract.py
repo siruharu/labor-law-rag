@@ -4,9 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, func, select
+from sqlalchemy import Engine, func, select
 from sqlalchemy.engine import Connection
-from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from labor_ai.api import routes
@@ -94,20 +93,14 @@ class MismatchRetriever(FakeRetriever):
 
 
 @pytest.fixture
-def connection() -> Generator[Connection, None, None]:
-    engine = create_engine(Settings().database_url, connect_args={"connect_timeout": 3})
-    try:
-        conn = engine.connect()
-    except OperationalError as error:
-        engine.dispose()
-        pytest.skip(f"PostgreSQL unavailable for db test: {error}")
+def connection(db_engine: Engine) -> Generator[Connection, None, None]:
+    conn = db_engine.connect()
     transaction = conn.begin()
     try:
         yield conn
     finally:
         transaction.rollback()
         conn.close()
-        engine.dispose()
 
 
 @pytest.fixture
@@ -173,8 +166,10 @@ def test_query_response_contract(query_client: TestClient, connection: Connectio
             "paragraph_no": "①",
             "effective_date": "2026-01-01",
             "시행일": "2026-01-01",
+            "distance": 0.25,
             "similarity": 0.75,
             "source_url": "https://example.test/law",
+            "retrieval_origin": "dense",
         }
     ]
     audits = connection.scalar(
