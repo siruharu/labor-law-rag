@@ -11,7 +11,7 @@ Labor AI 는 **국가법령정보센터 데이터를 기반으로 한국 고용�
 
 ## 2. 현재 단계
 
-- 단계: **Phase 12 최종 합격·사용자 결정 완료 (2026-12-15)**. Phase 11은 커밋 63a74f8로 마무리됐고 사용자 승인 후 PR #8이 열렸다. Phase 12 재리뷰에서 테스트 DB admin 오류 구분·병렬 실행 거부·세션 내 rollback 한계를 확인했다. 다음 Phase에서 좁은 규칙을 측정한 뒤 적용하며, 다음 Phase 착수는 사용자 승인 대기다. 상태 정본은 `docs/plan/00_phases.md`.
+- 단계: **Phase 13 사용자 승인 (2026-12-15), 구현 중**. Phase 12는 2026-12-15에 최종 합격·사용자 결정 완료되었고, 다음 Phase에서 현재·좁은·억제 없음 규칙을 측정한 뒤 적용 여부를 판정한다. 상태 정본은 `docs/plan/00_phases.md`.
 - **Phase 11 재리뷰에서 audit 억제 원인 기록과 경계 테스트 보강을 확인했다.** `cross_article_suppressed`는 audit 전용으로 수용하고, 롤백 행/HNSW 관찰은 테스트 전용 DB·vacuum/reindex 후속 과제로 이관한다. Phase 10의 q054 비정답 후보 감소를 확인했으며, 공개 저장소 정비는 제외했다.
 - 작업 흐름: Research → Analysis → Plan → Review → Approval → Implementation → Test → Evaluation → Learning.
 
