@@ -356,9 +356,13 @@ class Retriever:
           the same version that is not a penalty article. Otherwise it is a penalty for
           some other conduct and the seeds are followed as usual.
         - "none": the seeds are always followed.
+        - "per_seed": decided seed by seed. A seed that a penalty seed refers to is not
+          followed (its penalty article is already a seed), and neither is a penalty seed.
+          The remaining seeds are followed. Suppressed only when that leaves none of the
+          seeds that are not penalty articles.
         """
         mode = suppression or self.settings.cross_article_suppression
-        if mode not in ("current", "narrow", "none"):
+        if mode not in ("current", "narrow", "none", "per_seed"):
             raise ValueError(f"unknown cross_article_suppression: {mode}")
         limit = self.settings.cross_article_max_articles
         # Only the articles that can become context seeds are followed. A penalty article
@@ -412,6 +416,18 @@ class Retriever:
                 for version_id, article_no in penalty_seeds
                 for target in penalties[(version_id, article_no)]
             )
+        elif mode == "per_seed":
+            # A penalty seed speaks for the seeds it refers to and for nothing else: with
+            # the narrow rule one such pair still turned the lookup off for a seed about
+            # other conduct (docs/evaluation/phase13_narrow_suppression_2026-12-15.md
+            # section 1).
+            covered = {
+                (version_id, target)
+                for version_id, article_no in penalty_seeds
+                for target in penalties[(version_id, article_no)]
+            }
+            sources = [key for key in sources if key in conduct_seeds and key not in covered]
+            suppressed = bool(conduct_seeds) and not sources
         else:
             suppressed = False
         if suppressed:

@@ -508,3 +508,25 @@ Phase 9·10 은 전체 질문셋을 3번 따로 실행했고, 이 계획은 한 
 | 4. q055 | `confirmed` 로 예상. dataset 변경이 필요해지면 그때 따로 승인 |
 | 5. q046·VACUUM 제외 | 동의 |
 | 추가: `none` 의 노출 | 설정값으로 두되 기본값은 `current`, `.env.example` 에 "측정용" 으로 표시 |
+
+## Phase 14 계획 사전 검토 (Claude, 2026-12-15)
+
+대상: `docs/plan/15_phase14_per_seed_sanction_suppression_measurement.md`. 코드를 확인한 결과다.
+
+### 1. touches 에 설정 파일이 없다 — 이대로는 `per_seed` 를 고를 수 없다
+
+- 변형은 설정 `cross_article_suppression` 으로 고르고, 허용 값은 `src/labor_ai/core/config.py` 의 `Literal["current", "narrow", "none"]` 이다. `per_seed` 를 추가하려면 이 파일을 고쳐야 한다. `eval/run.py` 의 생성 측정은 환경 변수로 이 설정을 바꾸는 방식이라 다른 길이 없다.
+- `.env.example` 의 설명도 값 목록을 적고 있다.
+- touches 에 `src/labor_ai/core/config.py`, `.env.example` 추가가 필요하다.
+
+### 2. "`per_seed` 의 조문 ⊆ `none` 의 조문" 검사는 상한 때문에 깨질 수 있다
+
+- 계획 §2 는 `per_seed` 가 `none` 보다 새 후보를 만들면 계약 위반으로 보고 측정을 중단한다고 한다.
+- 붙는 조문은 `cross_article_max_articles` (2개) 로 잘린다. `none` 에서 앞 순위 seed 의 후보가 상한을 채우면 뒤 순위 seed 의 후보는 잘린다. `per_seed` 가 그 앞 순위 seed 를 건너뛰면 뒤 순위 seed 의 후보가 상한 안으로 들어온다. 이 조문은 `none` 이 **붙인** 조문에는 없지만 `none` 의 **후보** 에는 있다.
+- 따라서 부분집합 검사는 "붙은 조문" 이 아니라 "상한을 적용하기 전의 후보" 로 해야 한다. 권고: 검색 비교 스크립트가 `none` 의 상한 전 후보를 함께 기록하고, 검사를 `per_seed 가 붙인 조문 ⊆ none 의 상한 전 후보` 로 정한다. `narrow` 도 같은 식으로 다시 확인한다.
+- Phase 13 에서 `narrow` 는 "붙은 조문" 기준으로도 부분집합이었다 (`narrow` 는 seed 를 건너뛰지 않으므로 억제되지 않으면 `none` 과 같다).
+
+### 3. 그 밖
+
+- 변형 정의, 억제 flag 의 뜻 (따라갈 seed 가 하나도 남지 않았을 때만 true), 생성 측정을 `current`·`per_seed` 두 변형으로 하는 것, 적용 기준을 그대로 두는 것에 동의한다.
+- 억제 flag 는 "일부 seed 만 건너뛴 경우" 를 구분하지 못한다. audit 필드를 늘리지 않는다면 검색 비교 원자료에 건너뛴 seed 를 기록하는 것으로 충분하다.

@@ -1007,8 +1007,128 @@ def test_variants_can_be_computed_from_one_dense_result(db_session) -> None:
     assert by_mode["current"] == ([], 0, True)
     assert [item.article_no for item in by_mode["narrow"][0]] == ["110"]
     assert by_mode["narrow"][0] == by_mode["none"][0]
+    assert retriever.sanction_chunks(dense, "per_seed") == by_mode["none"]
     with pytest.raises(ValueError, match="cross_article_suppression"):
         retriever.sanction_chunks(dense, "wide")
+
+
+def _seed_mixed_conduct_law(db_session) -> None:
+    """Seeds: the conduct asked about (8), other conduct (76) and the fine for that other
+    conduct (116). The penalty articles for 8 and one more for 76 are far from the query."""
+    _seed_sanction_law(
+        db_session,
+        "제재 혼합법",
+        [
+            ("8", None, "폭행의 금지", "사용자는 근로자를 폭행하지 못한다.", 1.0),
+            ("76", None, "괴롭힘의 금지", "직장 내 괴롭힘을 하여서는 아니 된다.", 0.9),
+            ("116", None, "과태료", "제76조를 위반한 자에게는 과태료를 부과한다.", 0.8),
+            ("107", None, "벌칙", "제8조를 위반한 자는 5년 이하의 징역에 처한다.", 0.0),
+            ("109", None, "벌칙", "제76조를 위반한 자는 3년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    ("mode", "added", "suppressed"),
+    [
+        ("current", [], True),
+        ("narrow", [], True),
+        ("none", ["107", "109"], False),
+        ("per_seed", ["107"], False),
+    ],
+)
+def test_per_seed_rule_follows_the_seed_that_no_penalty_seed_refers_to(
+    db_session, mode: str, added: list[str], suppressed: bool
+) -> None:
+    _seed_mixed_conduct_law(db_session)
+    retriever = Retriever(db_session, Settings(cross_article_suppression=mode), _model_version())
+
+    outcome = retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 3, cross_article=True)
+
+    assert [item.article_no for item in outcome.results if item.origin != "dense"] == added
+    assert outcome.cross_article_suppressed is suppressed
+    if mode == "per_seed":
+        assert outcome.results[-1].referenced_from == ("제재 혼합법", "8")
+
+
+@pytest.mark.db
+def test_per_seed_rule_is_suppressed_only_when_no_conduct_seed_is_left(db_session) -> None:
+    # 107 refers to the only conduct seed (in a paragraph that is not the retrieved chunk).
+    _seed_sanction_law(
+        db_session,
+        "제재 좁은법",
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("107", "①", "벌칙", "제36조를 위반한 자는 5년 이하의 징역에 처한다.", 0.9),
+            ("107", "②", "벌칙", "제64조를 위반한 자는 벌금에 처한다.", 0.0),
+            ("110", None, "벌칙", "제64조를 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+
+    outcome = _suppression(db_session, "per_seed")
+
+    assert outcome.cross_article_suppressed is True and outcome.cross_article_added == 0
+
+
+@pytest.mark.db
+def test_per_seed_rule_follows_a_seed_next_to_a_penalty_seed_for_other_conduct(
+    db_session,
+) -> None:
+    # 107 punishes article 36, which is not a seed: article 64 is still followed.
+    _seed_suppression_law(db_session)
+
+    outcome = _suppression(db_session, "per_seed")
+
+    assert [item.article_no for item in outcome.results[2:]] == ["110"]
+    assert outcome.cross_article_suppressed is False
+
+
+@pytest.mark.db
+def test_per_seed_rule_does_not_follow_penalty_seeds(db_session) -> None:
+    # Both seeds are penalty articles. Without suppression 112 is attached through 109;
+    # per seed nothing is followed, and that is not reported as suppressed.
+    _seed_sanction_law(
+        db_session,
+        "제재 자기참조법",
+        [
+            ("107", None, "벌칙", "제107조 및 제109조의 죄는 가중한다.", 1.0),
+            ("109", None, "벌칙", "제36조를 위반한 자는 징역에 처한다.", 0.9),
+            ("112", None, "벌칙", "제109조의 미수범은 처벌한다.", 0.0),
+        ],
+    )
+
+    outcome = _suppression(db_session, "per_seed")
+
+    assert (outcome.cross_article_added, outcome.cross_article_suppressed) == (0, False)
+
+
+@pytest.mark.db
+def test_per_seed_rule_can_attach_what_the_cap_cut_without_suppression(db_session) -> None:
+    # Without suppression the two penalty articles of the first seed fill the cap and 203
+    # is cut. Per seed the first seed is skipped (penalty seed 200 refers to it), so 203 is
+    # attached: a candidate of "none", not one of the articles "none" attached.
+    _seed_sanction_law(
+        db_session,
+        "제재 상한법",
+        [
+            ("10", None, "보장", "공민권 행사를 보장하여야 한다.", 1.0),
+            ("20", None, "신고", "사업주는 신고하여야 한다.", 0.9),
+            ("200", None, "벌칙", "제10조를 위반한 자는 징역에 처한다.", 0.8),
+            ("201", None, "벌칙", "제10조를 위반한 자는 벌금에 처한다.", 0.0),
+            ("202", None, "과태료", "제10조를 위반한 자에게는 과태료를 부과한다.", 0.0),
+            ("203", None, "과태료", "제20조를 위반한 자에게는 과태료를 부과한다.", 0.0),
+        ],
+    )
+    retriever = Retriever(db_session, Settings(), _model_version())
+    dense = retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 3).results
+
+    unsuppressed, dropped, _ = retriever.sanction_chunks(dense, "none")
+    per_seed, per_seed_dropped, suppressed = retriever.sanction_chunks(dense, "per_seed")
+
+    assert ([item.article_no for item in unsuppressed], dropped) == (["201", "202"], 1)
+    assert ([item.article_no for item in per_seed], per_seed_dropped) == (["203"], 0)
+    assert suppressed is False
 
 
 def test_suppression_setting_defaults_to_the_current_rule_and_rejects_other_values() -> None:

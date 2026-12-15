@@ -34,8 +34,9 @@ class Settings(BaseSettings):
     # When a context seed is itself a penalty article, whether the penalty articles of the
     # other seeds are still attached. "current": never. "narrow": not when that penalty
     # article refers to another seed (the question is answered from the seeds). "none":
-    # always attached; kept for measurement, not meant as a default.
-    cross_article_suppression: Literal["current", "narrow", "none"] = "current"
+    # always attached; kept for measurement, not meant as a default. "per_seed": only the
+    # seeds that such a penalty article refers to are left out; the other seeds are followed.
+    cross_article_suppression: Literal["current", "narrow", "none", "per_seed"] = "current"
     audit_retention_days: int = Field(default=90, ge=1)
     # What the retention CLI does with expired answer_audit rows: delete them, or keep the
     # row and blank the question and answer text.
