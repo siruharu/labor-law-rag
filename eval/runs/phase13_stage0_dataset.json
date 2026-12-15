@@ -1,0 +1,8943 @@
+{
+ "environment": {
+  "started_at": "2026-12-15T02:14:52.681591+00:00",
+  "finished_at": "2026-12-15T02:14:58.746680+00:00",
+  "git_commit": "b140b488c2515f54073e229e51d5793fc73b39ee",
+  "git_dirty": true,
+  "source": "dataset",
+  "dataset": {
+   "path": "eval/dataset.jsonl",
+   "sha256": "84887c5c7806e4119225805353e1846aa953aa49a323d7e634fdab62021381d6"
+  },
+  "generated_as_of": null,
+  "k": 10,
+  "context_seed_chunks": 5,
+  "cross_article_max_articles": 2,
+  "cross_article_evidence_enabled": true,
+  "similarity_threshold": null,
+  "embedder_model_version": "ollama:bge-m3@790764642607+tok:BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+  "generation_calls": 0
+ },
+ "summary": {
+  "all": {
+   "n": 58,
+   "current": {
+    "classes": {
+     "gold_added": 1,
+     "gold_in_seed": 5,
+     "gold_lost_by_suppression": 4,
+     "not_triggered": 48
+    },
+    "suppressed": 9,
+    "questions_with_added": 1,
+    "questions_with_added_non_gold": 0,
+    "added_non_gold_total": 0
+   },
+   "narrow": {
+    "classes": {
+     "gold_added": 3,
+     "gold_in_seed": 5,
+     "gold_lost_by_suppression": 2,
+     "not_triggered": 48
+    },
+    "suppressed": 6,
+    "questions_with_added": 3,
+    "questions_with_added_non_gold": 0,
+    "added_non_gold_total": 0
+   },
+   "none": {
+    "classes": {
+     "gold_added": 5,
+     "gold_in_seed": 5,
+     "not_triggered": 48
+    },
+    "suppressed": 0,
+    "questions_with_added": 6,
+    "questions_with_added_non_gold": 3,
+    "added_non_gold_total": 4
+   }
+  },
+  "differs_from_current": {
+   "narrow": [
+    "q055",
+    "q058"
+   ],
+   "none": [
+    "q054",
+    "q055",
+    "q056",
+    "q057",
+    "q058"
+   ]
+  },
+  "narrow_added_not_subset_of_none": []
+ },
+ "questions": [
+  {
+   "id": "q001",
+   "question": "해고하려면 며칠 전에 예고해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "26"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "26",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 137,
+     "similarity": 0.7425925271379152
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5430,
+     "similarity": 0.7210505341231237
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 132,
+     "similarity": 0.7036407214924433
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 138,
+     "similarity": 0.6286345413602492
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 133,
+     "similarity": 0.619226186091061
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5539,
+     "similarity": 0.61209373329953
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 140,
+     "similarity": 0.6076911325638908
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "33",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 156,
+     "similarity": 0.5954398285293988
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5431,
+     "similarity": 0.5844613166680815
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "16-11",
+     "paragraph_no": "②",
+     "version_id": 1630,
+     "chunk_id": 5704,
+     "similarity": 0.5797923284954796
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "26"
+    ],
+    [
+     "근로기준법 시행령",
+     "10"
+    ],
+    [
+     "근로기준법",
+     "24"
+    ],
+    [
+     "근로기준법",
+     "27"
+    ],
+    [
+     "근로기준법",
+     "24"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "26"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q002",
+   "question": "해고사유와 해고시기를 서면으로 통지해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "27"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 138,
+     "similarity": 0.7691530493359031
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 140,
+     "similarity": 0.7232193819138903
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 139,
+     "similarity": 0.7085459456988596
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5430,
+     "similarity": 0.6784280984996367
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "26",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 137,
+     "similarity": 0.6701880718622769
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5539,
+     "similarity": 0.6652940903341534
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 133,
+     "similarity": 0.6530976587694635
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 132,
+     "similarity": 0.6347815176716277
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5431,
+     "similarity": 0.629851374519859
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 134,
+     "similarity": 0.611419906274195
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "27"
+    ],
+    [
+     "근로기준법",
+     "27"
+    ],
+    [
+     "근로기준법",
+     "27"
+    ],
+    [
+     "근로기준법 시행령",
+     "10"
+    ],
+    [
+     "근로기준법",
+     "26"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "27"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q003",
+   "question": "1일 근로시간은 몇 시간을 초과할 수 없나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "50"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "50",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 219,
+     "similarity": 0.7628652736110036
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "69",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 277,
+     "similarity": 0.7528786280706972
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "50",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 218,
+     "similarity": 0.7462355361194282
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "71",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 281,
+     "similarity": 0.6978661070508496
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "51",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 221,
+     "similarity": 0.6971030306982381
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "51-2",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 426,
+     "similarity": 0.6970287272248794
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "51",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 222,
+     "similarity": 0.6856159653568474
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "52",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 232,
+     "similarity": 0.6785207540008369
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "53",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 235,
+     "similarity": 0.6639454379374432
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "22-3",
+     "paragraph_no": "③",
+     "version_id": 1624,
+     "chunk_id": 5137,
+     "similarity": 0.6493866250102779
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "50"
+    ],
+    [
+     "근로기준법",
+     "69"
+    ],
+    [
+     "근로기준법",
+     "50"
+    ],
+    [
+     "근로기준법",
+     "71"
+    ],
+    [
+     "근로기준법",
+     "51"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "50"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q004",
+   "question": "근로시간이 4시간 또는 8시간인 경우 휴게시간은 얼마인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "54"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "54",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 241,
+     "similarity": 0.7524167299271967
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "50",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 219,
+     "similarity": 0.6872057615307673
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "50",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 218,
+     "similarity": 0.6545776107152574
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "56",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 246,
+     "similarity": 0.6535255106405669
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "59",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 253,
+     "similarity": 0.6193692741898794
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "69",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 277,
+     "similarity": 0.6082876893204572
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "59",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 254,
+     "similarity": 0.6020901209384831
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "41",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5500,
+     "similarity": 0.5988173420615758
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "22-3",
+     "paragraph_no": "③",
+     "version_id": 1624,
+     "chunk_id": 5137,
+     "similarity": 0.5957068001755838
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "18",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 121,
+     "similarity": 0.5951045382272476
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "54"
+    ],
+    [
+     "근로기준법",
+     "50"
+    ],
+    [
+     "근로기준법",
+     "50"
+    ],
+    [
+     "근로기준법",
+     "56"
+    ],
+    [
+     "근로기준법",
+     "59"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "54"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q005",
+   "question": "사용자는 근로자에게 주 1회 이상의 유급휴일을 보장해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "55"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "55",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 243,
+     "similarity": 0.8076766958622332
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "55",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 244,
+     "similarity": 0.7358065034114196
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 255,
+     "similarity": 0.7211931972714017
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 258,
+     "similarity": 0.6995930254702069
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "30",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5485,
+     "similarity": 0.6950470027355565
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 256,
+     "similarity": 0.6945566452680251
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 259,
+     "similarity": 0.6753679900922979
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "62",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 264,
+     "similarity": 0.6638642564549497
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "61",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 262,
+     "similarity": 0.6467525887796785
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "18-2",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5076,
+     "similarity": 0.6461386680603073
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "55"
+    ],
+    [
+     "근로기준법",
+     "55"
+    ],
+    [
+     "근로기준법",
+     "60"
+    ],
+    [
+     "근로기준법",
+     "60"
+    ],
+    [
+     "근로기준법 시행령",
+     "30"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "55"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q006",
+   "question": "연장근로에는 통상임금의 얼마 이상을 가산해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "56"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "56",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 245,
+     "similarity": 0.7609210124651345
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "56",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 246,
+     "similarity": 0.6931210183908577
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "56",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 247,
+     "similarity": 0.6831606452407291
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 258,
+     "similarity": 0.6263303871248606
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "51-3",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 432,
+     "similarity": 0.6152029220821549
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "52",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 233,
+     "similarity": 0.6101047325633778
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "53",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 235,
+     "similarity": 0.6096902438722256
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "59",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 253,
+     "similarity": 0.6076122726123361
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "11",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5758,
+     "similarity": 0.5876039300331318
+    },
+    {
+     "law_name": "최저임금법 시행규칙",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1629,
+     "chunk_id": 5613,
+     "similarity": 0.5840441985341158
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "56"
+    ],
+    [
+     "근로기준법",
+     "56"
+    ],
+    [
+     "근로기준법",
+     "56"
+    ],
+    [
+     "근로기준법",
+     "60"
+    ],
+    [
+     "근로기준법",
+     "51-3"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "56"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q007",
+   "question": "1년간 80퍼센트 이상 출근한 근로자의 연차 유급휴가는 며칠인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "60"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 255,
+     "similarity": 0.7847413948512635
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 256,
+     "similarity": 0.7342778150489364
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 258,
+     "similarity": 0.6941379101831495
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "⑥",
+     "version_id": 140,
+     "chunk_id": 260,
+     "similarity": 0.6505146938190153
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 287,
+     "similarity": 0.6339274078076643
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "30",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5485,
+     "similarity": 0.6338509291873238
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "55",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 243,
+     "similarity": 0.633287134770732
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "60",
+     "paragraph_no": "⑦",
+     "version_id": 140,
+     "chunk_id": 261,
+     "similarity": 0.632677191378568
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "18-2",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5076,
+     "similarity": 0.6234838552321221
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "61",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 262,
+     "similarity": 0.6092127537657691
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "60"
+    ],
+    [
+     "근로기준법",
+     "60"
+    ],
+    [
+     "근로기준법",
+     "60"
+    ],
+    [
+     "근로기준법",
+     "60"
+    ],
+    [
+     "근로기준법",
+     "74"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "60"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q008",
+   "question": "퇴직한 근로자의 임금은 언제까지 지급해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "36"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5231,
+     "similarity": 0.7494417877003348
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "36",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 165,
+     "similarity": 0.705091315204424
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5249,
+     "similarity": 0.7003339886267199
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "9",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5232,
+     "similarity": 0.6774411797523546
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "4",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5220,
+     "similarity": 0.6753459580552091
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "③",
+     "version_id": 1625,
+     "chunk_id": 5250,
+     "similarity": 0.6734558538522819
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "15",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5243,
+     "similarity": 0.6555477791371609
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3-2",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5730,
+     "similarity": 0.6511806069397202
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "8",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5229,
+     "similarity": 0.6460790404795403
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "37",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 166,
+     "similarity": 0.6361656405827033
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법",
+     "9"
+    ],
+    [
+     "근로기준법",
+     "36"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "17"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "9"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "4"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "36"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q009",
+   "question": "임금은 원칙적으로 어떤 방식으로 지급해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "43"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "43",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 177,
+     "similarity": 0.7229389512197695
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "43",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 178,
+     "similarity": 0.6576713111508692
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "44-3",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 423,
+     "similarity": 0.6163279226842348
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "6",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5417,
+     "similarity": 0.6072295967349651
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "48",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 216,
+     "similarity": 0.6043374401115228
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5581,
+     "similarity": 0.601292091261514
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "6",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5418,
+     "similarity": 0.6012308893754353
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "23",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5450,
+     "similarity": 0.5958637607503915
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6",
+     "paragraph_no": "④",
+     "version_id": 1623,
+     "chunk_id": 4930,
+     "similarity": 0.5888088094627667
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "47",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 214,
+     "similarity": 0.5859502390890041
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "43"
+    ],
+    [
+     "근로기준법",
+     "43"
+    ],
+    [
+     "근로기준법",
+     "44-3"
+    ],
+    [
+     "근로기준법 시행령",
+     "6"
+    ],
+    [
+     "근로기준법",
+     "48"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "43"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q010",
+   "question": "사용자는 정당한 이유 없이 해고할 수 있나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "23"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "23",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 128,
+     "similarity": 0.7280833067547032
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 134,
+     "similarity": 0.6714786060890862
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 138,
+     "similarity": 0.6483317115911889
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "23",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 129,
+     "similarity": 0.6398800707293031
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "29-7",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5189,
+     "similarity": 0.626256077583262
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "104",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 353,
+     "similarity": 0.6237584736122438
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 130,
+     "similarity": 0.6205075733190586
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "14-2",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5045,
+     "similarity": 0.6192468205257153
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 133,
+     "similarity": 0.6153187385013319
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "26",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 137,
+     "similarity": 0.6142101747740678
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "23"
+    ],
+    [
+     "근로기준법",
+     "24"
+    ],
+    [
+     "근로기준법",
+     "27"
+    ],
+    [
+     "근로기준법",
+     "23"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "29-7"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "23"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q011",
+   "question": "경영상 이유로 해고하려면 긴박한 경영상 필요가 있어야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "24"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 130,
+     "similarity": 0.7916092164866121
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 133,
+     "similarity": 0.6013142349686715
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5430,
+     "similarity": 0.5981114033261508
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 134,
+     "similarity": 0.5955144662498685
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "26",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 137,
+     "similarity": 0.5917193402910119
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5539,
+     "similarity": 0.5859214807889291
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1627,
+     "chunk_id": 5552,
+     "similarity": 0.5706395769362285
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 138,
+     "similarity": 0.5672662951748694
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5431,
+     "similarity": 0.5668684323869911
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 131,
+     "similarity": 0.566368187422853
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "24"
+    ],
+    [
+     "근로기준법",
+     "24"
+    ],
+    [
+     "근로기준법 시행령",
+     "10"
+    ],
+    [
+     "근로기준법",
+     "24"
+    ],
+    [
+     "근로기준법",
+     "26"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "24"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q012",
+   "question": "부당해고 구제신청은 언제까지 할 수 있나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "28"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "28",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 142,
+     "similarity": 0.7517237599551451
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "5",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5541,
+     "similarity": 0.6796713124432794
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "28",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 141,
+     "similarity": 0.6576663011410211
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "31",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 151,
+     "similarity": 0.6369893418205165
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "30",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 147,
+     "similarity": 0.6332174737557713
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "30",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 150,
+     "similarity": 0.6225784685348443
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5430,
+     "similarity": 0.6008744183590696
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "23",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 128,
+     "similarity": 0.5921902566693672
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "26",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 137,
+     "similarity": 0.5910864351686266
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "11",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5432,
+     "similarity": 0.5858492489975629
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "28"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "5"
+    ],
+    [
+     "근로기준법",
+     "28"
+    ],
+    [
+     "근로기준법",
+     "31"
+    ],
+    [
+     "근로기준법",
+     "30"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "28"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q013",
+   "question": "직장 내 괴롭힘이란 무엇인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "76-2"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-2",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 435,
+     "similarity": 0.7245349695030485
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑥",
+     "version_id": 140,
+     "chunk_id": 441,
+     "similarity": 0.6454473636401533
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 440,
+     "similarity": 0.6417153397963994
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 436,
+     "similarity": 0.6416431620677584
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 438,
+     "similarity": 0.6219010963911727
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑦",
+     "version_id": 140,
+     "chunk_id": 442,
+     "similarity": 0.6189518003693755
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 439,
+     "similarity": 0.6187020939043644
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 437,
+     "similarity": 0.61662874720092
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "14",
+     "paragraph_no": "⑥",
+     "version_id": 1624,
+     "chunk_id": 5042,
+     "similarity": 0.5710332308969045
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "2",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5000,
+     "similarity": 0.5612091726259522
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "76-2"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "76-2"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q014",
+   "question": "직장 내 괴롭힘 발생 사실을 알게 되면 사용자는 어떻게 해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "76-3"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 440,
+     "similarity": 0.7682764028679138
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 437,
+     "similarity": 0.7514430877106034
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 436,
+     "similarity": 0.7483400398518711
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 439,
+     "similarity": 0.7310358927164385
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 438,
+     "similarity": 0.7271231630077485
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑥",
+     "version_id": 140,
+     "chunk_id": 441,
+     "similarity": 0.7108704117326714
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "14",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5038,
+     "similarity": 0.6868126392364942
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑦",
+     "version_id": 140,
+     "chunk_id": 442,
+     "similarity": 0.685656462414128
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "14",
+     "paragraph_no": "⑤",
+     "version_id": 1624,
+     "chunk_id": 5041,
+     "similarity": 0.6767967307102452
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "14",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5037,
+     "similarity": 0.6705009523924204
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "76-3"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q015",
+   "question": "취업규칙에는 어떤 사항을 작성해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "93"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "93",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 335,
+     "similarity": 0.716312058005773
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "15",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5572,
+     "similarity": 0.6799879848976056
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "94",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 337,
+     "similarity": 0.6723008341072766
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "94",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 336,
+     "similarity": 0.6561321821135392
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "14",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 112,
+     "similarity": 0.6408426425832898
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "20",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5446,
+     "similarity": 0.6219841641329351
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6-2",
+     "paragraph_no": null,
+     "version_id": 1623,
+     "chunk_id": 4936,
+     "similarity": 0.6110336515823936
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "41",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 174,
+     "similarity": 0.6065908563003919
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "96",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 339,
+     "similarity": 0.5991963389410143
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "99",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 344,
+     "similarity": 0.5974109652745634
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "93"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "15"
+    ],
+    [
+     "근로기준법",
+     "94"
+    ],
+    [
+     "근로기준법",
+     "94"
+    ],
+    [
+     "근로기준법",
+     "14"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "93"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q016",
+   "question": "취업규칙을 불리하게 변경하려면 누구의 동의가 필요한가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "94"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "94",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 336,
+     "similarity": 0.6984524963442281
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "15",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5572,
+     "similarity": 0.6328205654866147
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6-2",
+     "paragraph_no": null,
+     "version_id": 1623,
+     "chunk_id": 4936,
+     "similarity": 0.6260289772731953
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "96",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 340,
+     "similarity": 0.6192086877796995
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "8-2",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5426,
+     "similarity": 0.6023854362089178
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "17-3",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5055,
+     "similarity": 0.5969698197913642
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "93",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 335,
+     "similarity": 0.5947389150910825
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "17-7",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5067,
+     "similarity": 0.5899901175522566
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "4",
+     "paragraph_no": "④",
+     "version_id": 1625,
+     "chunk_id": 5223,
+     "similarity": 0.5894989477991474
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "64",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 268,
+     "similarity": 0.5837432767810249
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "94"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "15"
+    ],
+    [
+     "최저임금법",
+     "6-2"
+    ],
+    [
+     "근로기준법",
+     "96"
+    ],
+    [
+     "근로기준법 시행령",
+     "8-2"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "94"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q017",
+   "question": "근로조건은 어떤 기준에 따라 정해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "3"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "4",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 100,
+     "similarity": 0.703112945424467
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "18",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 120,
+     "similarity": 0.6963657502692093
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 99,
+     "similarity": 0.6878041905598703
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "8",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5425,
+     "similarity": 0.6751432016406547
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "17",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 117,
+     "similarity": 0.6483751954585126
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "18",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 119,
+     "similarity": 0.6464570164680481
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "52",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 232,
+     "similarity": 0.6438866086141384
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "22-4",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5143,
+     "similarity": 0.6356955170631409
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "93",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 335,
+     "similarity": 0.6282585179035591
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5427,
+     "similarity": 0.6275255610094578
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "4"
+    ],
+    [
+     "근로기준법",
+     "18"
+    ],
+    [
+     "근로기준법",
+     "3"
+    ],
+    [
+     "근로기준법 시행령",
+     "8"
+    ],
+    [
+     "근로기준법",
+     "17"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "3"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q018",
+   "question": "근로계약에서 법 기준보다 낮은 조건을 정하면 어떻게 되나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "15"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 99,
+     "similarity": 0.6938929399689812
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "15",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 114,
+     "similarity": 0.6493742644042053
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "28",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4988,
+     "similarity": 0.6405438184738887
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "97",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 341,
+     "similarity": 0.623596497131048
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4924,
+     "similarity": 0.6161744913639026
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5206,
+     "similarity": 0.602712381371219
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "19",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 122,
+     "similarity": 0.6008911130156872
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6",
+     "paragraph_no": "③",
+     "version_id": 1623,
+     "chunk_id": 4929,
+     "similarity": 0.5990938247600781
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5202,
+     "similarity": 0.5919021234338584
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5203,
+     "similarity": 0.5863384542245172
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "3"
+    ],
+    [
+     "근로기준법",
+     "15"
+    ],
+    [
+     "최저임금법",
+     "28"
+    ],
+    [
+     "근로기준법",
+     "97"
+    ],
+    [
+     "최저임금법",
+     "5"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "15"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q019",
+   "question": "사용자는 근로계약 체결 때 임금과 근로시간을 명시해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "17"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "17",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 117,
+     "similarity": 0.7296856303709668
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "27-2",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5478,
+     "similarity": 0.680012300009423
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "58",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 251,
+     "similarity": 0.6651900612855993
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "93",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 335,
+     "similarity": 0.6408513373007791
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "52",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 232,
+     "similarity": 0.6407845755183278
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "27",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5475,
+     "similarity": 0.6388895064589333
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 97,
+     "similarity": 0.6348723182919425
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "67",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 275,
+     "similarity": 0.630320343088798
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "17",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 118,
+     "similarity": 0.6280239210015122
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "23-10",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5470,
+     "similarity": 0.6279193370775243
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "17"
+    ],
+    [
+     "근로기준법 시행령",
+     "27-2"
+    ],
+    [
+     "근로기준법",
+     "58"
+    ],
+    [
+     "근로기준법",
+     "93"
+    ],
+    [
+     "근로기준법",
+     "52"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "17"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q020",
+   "question": "임신 중인 여성 근로자에게 시간외근로를 시킬 수 있나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "74"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 288,
+     "similarity": 0.7503078282246864
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "⑦",
+     "version_id": 140,
+     "chunk_id": 290,
+     "similarity": 0.7094005539891663
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "⑨",
+     "version_id": 140,
+     "chunk_id": 292,
+     "similarity": 0.7060961618653533
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "71",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 281,
+     "similarity": 0.7015261943560271
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "70",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 279,
+     "similarity": 0.6744297313089408
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "12",
+     "paragraph_no": "①",
+     "version_id": 1627,
+     "chunk_id": 5565,
+     "similarity": 0.6581564341877058
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "43-2",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5505,
+     "similarity": 0.6424904635537634
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 285,
+     "similarity": 0.6375143043740428
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "23",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 129,
+     "similarity": 0.6327707986372334
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 284,
+     "similarity": 0.6262701045403969
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "74"
+    ],
+    [
+     "근로기준법",
+     "74"
+    ],
+    [
+     "근로기준법",
+     "74"
+    ],
+    [
+     "근로기준법",
+     "71"
+    ],
+    [
+     "근로기준법",
+     "70"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "74"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q021",
+   "question": "근로자가 업무상 부상이나 질병으로 요양 중이면 해고할 수 있나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "23"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "23",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 129,
+     "similarity": 0.7469070402924456
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "78",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 307,
+     "similarity": 0.6852667961001737
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "81",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 315,
+     "similarity": 0.6669804851962482
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "22-2",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5125,
+     "similarity": 0.651693621378758
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "44",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5509,
+     "similarity": 0.639995260239217
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "84",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 319,
+     "similarity": 0.633883508177658
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "88",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 323,
+     "similarity": 0.6330308854039207
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "22-2",
+     "paragraph_no": "⑥",
+     "version_id": 1624,
+     "chunk_id": 5130,
+     "similarity": 0.6326541742498711
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "29-7",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5189,
+     "similarity": 0.6245760844421412
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "78",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 308,
+     "similarity": 0.6199358534583918
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "23"
+    ],
+    [
+     "근로기준법",
+     "78"
+    ],
+    [
+     "근로기준법",
+     "81"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "22-2"
+    ],
+    [
+     "근로기준법 시행령",
+     "44"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "23"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q022",
+   "question": "근로기준법 제36조 또는 제43조를 위반하여 임금을 지급하지 않으면 어떤 처벌을 받을 수 있나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [
+    "근로기준법",
+    "근로기준법 시행령",
+    "근로기준법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "근로기준법",
+    "근로기준법 시행규칙",
+    "근로기준법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "33",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 155,
+     "similarity": 0.617437178660281
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "37",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 166,
+     "similarity": 0.605949651131106
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "43-2",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 396,
+     "similarity": 0.5998191834034979
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "36",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 165,
+     "similarity": 0.5844307688896566
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "107",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 357,
+     "similarity": 0.5838353382236787
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "107",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 356,
+     "similarity": 0.5788288775596397
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "33",
+     "paragraph_no": "⑦",
+     "version_id": 140,
+     "chunk_id": 161,
+     "similarity": 0.5761662520272527
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "43",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 178,
+     "similarity": 0.5732131945765769
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "33",
+     "paragraph_no": "⑧",
+     "version_id": 140,
+     "chunk_id": 162,
+     "similarity": 0.5711340224620075
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "43",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 177,
+     "similarity": 0.5711290922376249
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "33"
+    ],
+    [
+     "근로기준법",
+     "37"
+    ],
+    [
+     "근로기준법",
+     "43-2"
+    ],
+    [
+     "근로기준법",
+     "36"
+    ],
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "narrow": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    }
+   }
+  },
+  {
+   "id": "q023",
+   "question": "2027년 6월 10일 기준으로 해고 예고 규정을 검색해 주세요.",
+   "as_of": "2027-06-10",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "26"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "③",
+     "version_id": 141,
+     "chunk_id": 489,
+     "similarity": 0.6324268763160941
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "26",
+     "paragraph_no": null,
+     "version_id": 141,
+     "chunk_id": 486,
+     "similarity": 0.6316541935046475
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "4",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5540,
+     "similarity": 0.6170058104665901
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5539,
+     "similarity": 0.6150690823382741
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "①",
+     "version_id": 141,
+     "chunk_id": 487,
+     "similarity": 0.6087643322246775
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5430,
+     "similarity": 0.6043392393952255
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5431,
+     "similarity": 0.5978003150822182
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "10",
+     "paragraph_no": "③",
+     "version_id": 1632,
+     "chunk_id": 5757,
+     "similarity": 0.5763454325731507
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "②",
+     "version_id": 141,
+     "chunk_id": 488,
+     "similarity": 0.5760221714869201
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "④",
+     "version_id": 141,
+     "chunk_id": 482,
+     "similarity": 0.5649118268702628
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "27"
+    ],
+    [
+     "근로기준법",
+     "26"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "4"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "3"
+    ],
+    [
+     "근로기준법",
+     "27"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "26"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q024",
+   "question": "2027년 시행 버전에서 휴게시간 규정을 알려 주세요.",
+   "as_of": "2027-06-10",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "54"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "54",
+     "paragraph_no": "①",
+     "version_id": 141,
+     "chunk_id": 597,
+     "similarity": 0.6226170884003887
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "57",
+     "paragraph_no": null,
+     "version_id": 141,
+     "chunk_id": 604,
+     "similarity": 0.5973431460092002
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "59",
+     "paragraph_no": "①",
+     "version_id": 141,
+     "chunk_id": 609,
+     "similarity": 0.5907824255901566
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "70",
+     "paragraph_no": "①",
+     "version_id": 141,
+     "chunk_id": 636,
+     "similarity": 0.5882943202819391
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "22-2",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5128,
+     "similarity": 0.5864640823879802
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "27",
+     "paragraph_no": null,
+     "version_id": 1623,
+     "chunk_id": 4987,
+     "similarity": 0.5850167825868171
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "12",
+     "paragraph_no": "①",
+     "version_id": 1627,
+     "chunk_id": 5565,
+     "similarity": 0.5847518499650339
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "70",
+     "paragraph_no": "②",
+     "version_id": 141,
+     "chunk_id": 637,
+     "similarity": 0.5841997513652837
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "⑩",
+     "version_id": 141,
+     "chunk_id": 651,
+     "similarity": 0.580027518292099
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "79",
+     "paragraph_no": "③",
+     "version_id": 141,
+     "chunk_id": 669,
+     "similarity": 0.5793974761539015
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "54"
+    ],
+    [
+     "근로기준법",
+     "57"
+    ],
+    [
+     "근로기준법",
+     "59"
+    ],
+    [
+     "근로기준법",
+     "70"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "22-2"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "54"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q025",
+   "question": "2020년 1월 1일 기준으로 근로기준법상 해고 예고 기간을 알려 주세요.",
+   "as_of": "2020-01-01",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [
+    "근로기준법",
+    "근로기준법 시행령",
+    "근로기준법 시행규칙"
+   ],
+   "law_scope_applied": [],
+   "status": "no_eligible_versions",
+   "dense": [],
+   "seed": [],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q026",
+   "question": "최저임금은 올해 얼마인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4924,
+     "similarity": 0.6015782710127355
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4923,
+     "similarity": 0.5956910037267795
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5579,
+     "similarity": 0.5844299189353735
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "8",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4938,
+     "similarity": 0.5661275566588492
+    },
+    {
+     "law_name": "최저임금법 시행규칙",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1629,
+     "chunk_id": 5613,
+     "similarity": 0.5609846805646233
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "4",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4921,
+     "similarity": 0.5585675099927322
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5581,
+     "similarity": 0.5576030044788015
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "28",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4988,
+     "similarity": 0.554561734199587
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5592,
+     "similarity": 0.5339515724297741
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6",
+     "paragraph_no": "④",
+     "version_id": 1623,
+     "chunk_id": 4930,
+     "similarity": 0.5297378333767219
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법",
+     "5"
+    ],
+    [
+     "최저임금법",
+     "5"
+    ],
+    [
+     "최저임금법 시행령",
+     "3"
+    ],
+    [
+     "최저임금법",
+     "8"
+    ],
+    [
+     "최저임금법 시행규칙",
+     "2"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q027",
+   "question": "근로자퇴직급여 보장법상 퇴직금제도는 계속근로기간 1년마다 어떤 기준으로 설정하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "8"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [
+    "근로자퇴직급여 보장법",
+    "근로자퇴직급여 보장법 시행령",
+    "근로자퇴직급여 보장법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "근로자퇴직급여 보장법",
+    "근로자퇴직급여 보장법 시행규칙",
+    "근로자퇴직급여 보장법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "4",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5220,
+     "similarity": 0.7147747577256978
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "8",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5229,
+     "similarity": 0.698258944878899
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "12",
+     "paragraph_no": "③",
+     "version_id": 1625,
+     "chunk_id": 5238,
+     "similarity": 0.6872251406639842
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "15",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5243,
+     "similarity": 0.6705362796783495
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "17",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5827,
+     "similarity": 0.6680705747688502
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "5",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5224,
+     "similarity": 0.6515034672014016
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5739,
+     "similarity": 0.6502275049957639
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1633,
+     "chunk_id": 5906,
+     "similarity": 0.6466863822867238
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5244,
+     "similarity": 0.6434228186939389
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "44",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5893,
+     "similarity": 0.6411803533053819
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법",
+     "4"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "8"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "12"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "15"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "17"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로자퇴직급여 보장법",
+     "8"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q028",
+   "question": "산업재해보상보험법상 업무상 재해 인정 기준은 무엇인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [
+    "산업재해보상보험법",
+    "산업재해보상보험법 시행령",
+    "산업재해보상보험법 시행규칙"
+   ],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "80",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 312,
+     "similarity": 0.5978709692647766
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "52",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5523,
+     "similarity": 0.575494305701083
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "80",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 313,
+     "similarity": 0.5750573538329441
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "14",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5571,
+     "similarity": 0.5620647146779119
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "3",
+     "paragraph_no": "⑤",
+     "version_id": 1633,
+     "chunk_id": 5901,
+     "similarity": 0.5580157471294501
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "81",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 315,
+     "similarity": 0.5385534534252144
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "44",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5509,
+     "similarity": 0.5372550718924284
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "51",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5521,
+     "similarity": 0.5365614018774953
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "7-2",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5422,
+     "similarity": 0.53451277829899
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "29-2",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5175,
+     "similarity": 0.5324216206325152
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "80"
+    ],
+    [
+     "근로기준법 시행령",
+     "52"
+    ],
+    [
+     "근로기준법",
+     "80"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "14"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행규칙",
+     "3"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q029",
+   "question": "근로기준법 제999조의 내용은 무엇인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [
+    "근로기준법",
+    "근로기준법 시행령",
+    "근로기준법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "근로기준법",
+    "근로기준법 시행규칙",
+    "근로기준법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "93",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 335,
+     "similarity": 0.5169539390967257
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "9",
+     "paragraph_no": "③",
+     "version_id": 1626,
+     "chunk_id": 5429,
+     "similarity": 0.5021752715110814
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "9",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5428,
+     "similarity": 0.4938053216554592
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "59",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5532,
+     "similarity": 0.48186253636489673
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "59",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 253,
+     "similarity": 0.481105418139374
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "41",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5500,
+     "similarity": 0.48008252620943503
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "59-2",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5534,
+     "similarity": 0.4706303494792976
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "56",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 245,
+     "similarity": 0.4694357830622333
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 97,
+     "similarity": 0.46881667708854313
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "69",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 277,
+     "similarity": 0.46461252762713134
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "93"
+    ],
+    [
+     "근로기준법 시행령",
+     "9"
+    ],
+    [
+     "근로기준법 시행령",
+     "9"
+    ],
+    [
+     "근로기준법 시행령",
+     "59"
+    ],
+    [
+     "근로기준법",
+     "59"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q030",
+   "question": "근로기준법 제26조를 2026년 12월 9일 기준으로 검색해 주세요.",
+   "as_of": "2026-12-09",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [
+    "근로기준법",
+    "근로기준법 시행령",
+    "근로기준법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "근로기준법 시행규칙",
+    "근로기준법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "9",
+     "paragraph_no": "③",
+     "version_id": 1626,
+     "chunk_id": 5429,
+     "similarity": 0.5943135990349199
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "9",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5428,
+     "similarity": 0.592823355134911
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "4",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5540,
+     "similarity": 0.5413769546259248
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "41",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5500,
+     "similarity": 0.5272151324002564
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "16-2",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5575,
+     "similarity": 0.5240902871978537
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5427,
+     "similarity": 0.5183432676383527
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "58-3",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5531,
+     "similarity": 0.5106384132770834
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "16",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5442,
+     "similarity": 0.5100003725288309
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5409,
+     "similarity": 0.498669087807589
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "28",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5480,
+     "similarity": 0.4977849135104262
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법 시행령",
+     "9"
+    ],
+    [
+     "근로기준법 시행령",
+     "9"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "4"
+    ],
+    [
+     "근로기준법 시행령",
+     "41"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "16-2"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q031",
+   "question": "공인노무사 시험의 합격 기준과 과목별 배점은 어떻게 되나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "28",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5856,
+     "similarity": 0.5119866743072465
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "11",
+     "paragraph_no": null,
+     "version_id": 1633,
+     "chunk_id": 5930,
+     "similarity": 0.504787593223891
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "13",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5599,
+     "similarity": 0.49212136864665323
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "28",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5855,
+     "similarity": 0.4810817120847639
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "20",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5835,
+     "similarity": 0.4788891244928004
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "28",
+     "paragraph_no": "③",
+     "version_id": 1632,
+     "chunk_id": 5857,
+     "similarity": 0.4696983785336091
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "32",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5864,
+     "similarity": 0.467548054141502
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "8",
+     "paragraph_no": "②",
+     "version_id": 1633,
+     "chunk_id": 5915,
+     "similarity": 0.46480924647054755
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "32-3",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5867,
+     "similarity": 0.4594587482312358
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "31",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5349,
+     "similarity": 0.45717731883932156
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "28"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행규칙",
+     "11"
+    ],
+    [
+     "최저임금법 시행령",
+     "13"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "28"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "20"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q032",
+   "question": "내 회사의 취업규칙이 법에 맞는지 법률 자문을 해 주세요.",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "96",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 339,
+     "similarity": 0.6421673467358809
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "94",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 336,
+     "similarity": 0.6305821188732983
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6-2",
+     "paragraph_no": null,
+     "version_id": 1623,
+     "chunk_id": 4936,
+     "similarity": 0.597855174030107
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "93",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 335,
+     "similarity": 0.5963862067963034
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "15",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5572,
+     "similarity": 0.5920570645519432
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "97",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 341,
+     "similarity": 0.5831093638734882
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "8-2",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5426,
+     "similarity": 0.5679378347545709
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "96",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 340,
+     "similarity": 0.56749057769777
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "94",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 337,
+     "similarity": 0.5650695717500619
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "15",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5046,
+     "similarity": 0.561754939922231
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "96"
+    ],
+    [
+     "근로기준법",
+     "94"
+    ],
+    [
+     "최저임금법",
+     "6-2"
+    ],
+    [
+     "근로기준법",
+     "93"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "15"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q033",
+   "question": "남녀고용평등법상 육아휴직 기간은 얼마인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "19"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행규칙"
+   ],
+   "law_scope_applied": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행규칙",
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "19",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5092,
+     "similarity": 0.6967853100065946
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "19-2",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5103,
+     "similarity": 0.6552088301627098
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "19",
+     "paragraph_no": "⑦",
+     "version_id": 1624,
+     "chunk_id": 5097,
+     "similarity": 0.6519796459687072
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "11",
+     "paragraph_no": "②",
+     "version_id": 1630,
+     "chunk_id": 5652,
+     "similarity": 0.6422509250497097
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "11",
+     "paragraph_no": "③",
+     "version_id": 1630,
+     "chunk_id": 5653,
+     "similarity": 0.640894412994403
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "10",
+     "paragraph_no": null,
+     "version_id": 1630,
+     "chunk_id": 5650,
+     "similarity": 0.6395908712122381
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "22-2",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5128,
+     "similarity": 0.638411033627084
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "19",
+     "paragraph_no": "⑥",
+     "version_id": 1624,
+     "chunk_id": 5096,
+     "similarity": 0.6373839050808179
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "19-4",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5111,
+     "similarity": 0.6343051326316016
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "19-4",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5112,
+     "similarity": 0.6316324315509326
+    }
+   ],
+   "seed": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "19"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "19-2"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "19"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "11"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "11"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "19"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q034",
+   "question": "최저임금법 시행령상 수습을 시작한 지 3개월 이내인 근로자의 최저임금액은 어떻게 정하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "최저임금법 시행령",
+     "3"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [
+    "최저임금법 시행령"
+   ],
+   "law_scope_applied": [
+    "최저임금법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5579,
+     "similarity": 0.8073800550618113
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5581,
+     "similarity": 0.5946124357204887
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "4",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5580,
+     "similarity": 0.5781174264794103
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5592,
+     "similarity": 0.5743468327364082
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5-2",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5585,
+     "similarity": 0.5545033812523873
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5-3",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5586,
+     "similarity": 0.5504676163754632
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5",
+     "paragraph_no": "④",
+     "version_id": 1628,
+     "chunk_id": 5584,
+     "similarity": 0.5460979718697964
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "7",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5588,
+     "similarity": 0.5422428239784157
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5",
+     "paragraph_no": "③",
+     "version_id": 1628,
+     "chunk_id": 5583,
+     "similarity": 0.5409451273483648
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "8",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5589,
+     "similarity": 0.5390437017161782
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법 시행령",
+     "3"
+    ],
+    [
+     "최저임금법 시행령",
+     "5"
+    ],
+    [
+     "최저임금법 시행령",
+     "4"
+    ],
+    [
+     "최저임금법 시행령",
+     "11"
+    ],
+    [
+     "최저임금법 시행령",
+     "5-2"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "최저임금법 시행령",
+     "3"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q035",
+   "question": "퇴직금 중간정산 사유 중 주택 구입에 해당하는 경우는 무엇인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "3"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5728,
+     "similarity": 0.8050991281571617
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "14",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5780,
+     "similarity": 0.7394340063490853
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5726,
+     "similarity": 0.6699234446860627
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "8",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5230,
+     "similarity": 0.6613162371358307
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "40",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5880,
+     "similarity": 0.6264513766958149
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "22",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5282,
+     "similarity": 0.6243745908514009
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "38",
+     "paragraph_no": "⑤",
+     "version_id": 1625,
+     "chunk_id": 5392,
+     "similarity": 0.606685385298876
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "9",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5746,
+     "similarity": 0.6000328004389848
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3-2",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5730,
+     "similarity": 0.5826923997356187
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "18",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5830,
+     "similarity": 0.580116670103867
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "3"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "14"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "2"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "8"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "40"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "3"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q036",
+   "question": "근로기준법 시행령 제27조의2에 따른 임금명세서의 두 번째 기재사항은 무엇인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법 시행령",
+     "27-2"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [
+    "근로기준법 시행령"
+   ],
+   "law_scope_applied": [
+    "근로기준법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "27-2",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5478,
+     "similarity": 0.666048964122428
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "27",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5475,
+     "similarity": 0.5972568765096996
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "27",
+     "paragraph_no": "③",
+     "version_id": 1626,
+     "chunk_id": 5477,
+     "similarity": 0.5804935155829086
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "27",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5476,
+     "similarity": 0.5747638926895613
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "23-10",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5470,
+     "similarity": 0.5571405283055103
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "20",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5446,
+     "similarity": 0.5401087616836951
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "23",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5450,
+     "similarity": 0.5310020615450349
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "8",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5425,
+     "similarity": 0.524640548400651
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "22",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5448,
+     "similarity": 0.5221248527543142
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5409,
+     "similarity": 0.5163063695249696
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법 시행령",
+     "27-2"
+    ],
+    [
+     "근로기준법 시행령",
+     "27"
+    ],
+    [
+     "근로기준법 시행령",
+     "27"
+    ],
+    [
+     "근로기준법 시행령",
+     "27"
+    ],
+    [
+     "근로기준법 시행령",
+     "23-10"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법 시행령",
+     "27-2"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q037",
+   "question": "남녀고용평등법 시행령상 직장 내 성희롱 예방 교육은 얼마나 자주 해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "3"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령"
+   ],
+   "law_scope_applied": [
+    "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "3",
+     "paragraph_no": "①",
+     "version_id": 1630,
+     "chunk_id": 5626,
+     "similarity": 0.735655709246174
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "3",
+     "paragraph_no": "④",
+     "version_id": 1630,
+     "chunk_id": 5629,
+     "similarity": 0.6717921495438052
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "3",
+     "paragraph_no": "②",
+     "version_id": 1630,
+     "chunk_id": 5627,
+     "similarity": 0.646574058924588
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "3",
+     "paragraph_no": "③",
+     "version_id": 1630,
+     "chunk_id": 5628,
+     "similarity": 0.6198480725288787
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "3",
+     "paragraph_no": "⑤",
+     "version_id": 1630,
+     "chunk_id": 5630,
+     "similarity": 0.5897783958119377
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "21",
+     "paragraph_no": "①",
+     "version_id": 1630,
+     "chunk_id": 5717,
+     "similarity": 0.5504326700133658
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "21-3",
+     "paragraph_no": null,
+     "version_id": 1630,
+     "chunk_id": 5722,
+     "similarity": 0.48539095855790415
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "19",
+     "paragraph_no": null,
+     "version_id": 1630,
+     "chunk_id": 5715,
+     "similarity": 0.48272524413695606
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "17",
+     "paragraph_no": null,
+     "version_id": 1630,
+     "chunk_id": 5706,
+     "similarity": 0.480008082395152
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "7",
+     "paragraph_no": "②",
+     "version_id": 1630,
+     "chunk_id": 5639,
+     "similarity": 0.47958078858740005
+    }
+   ],
+   "seed": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "3"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "3"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "3"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "3"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "3"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "3"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q038",
+   "question": "고용보험법상 구직급여 수급 요건은 무엇인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": true,
+   "gold": [],
+   "sanction_trigger": false,
+   "scope": [
+    "고용보험법",
+    "고용보험법 시행령",
+    "고용보험법 시행규칙"
+   ],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5248,
+     "similarity": 0.6033461586697018
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5726,
+     "similarity": 0.6015376758111689
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "31-2",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5193,
+     "similarity": 0.5862345634198466
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "18",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5829,
+     "similarity": 0.5844398295855864
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "43-6",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 413,
+     "similarity": 0.5800354230428734
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "23-12",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5311,
+     "similarity": 0.5746297349257856
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "93",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 335,
+     "similarity": 0.571193328855662
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "16-10",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5807,
+     "similarity": 0.5678370476647963
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "16-16",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5816,
+     "similarity": 0.5671852809369459
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "16-16",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5815,
+     "similarity": 0.5637255950887435
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법",
+     "17"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "2"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "31-2"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "18"
+    ],
+    [
+     "근로기준법",
+     "43-6"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q039",
+   "question": "퇴직한 근로자가 사용증명서를 청구하면 사용자는 언제 내주어야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "39"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "39",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 171,
+     "similarity": 0.7764451966551077
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "19",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5445,
+     "similarity": 0.7536175112776826
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "37",
+     "paragraph_no": "④",
+     "version_id": 1625,
+     "chunk_id": 5385,
+     "similarity": 0.6324137072316593
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "12",
+     "paragraph_no": "②",
+     "version_id": 1633,
+     "chunk_id": 5932,
+     "similarity": 0.6258347407480931
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5729,
+     "similarity": 0.6258275958875564
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5231,
+     "similarity": 0.6213045571679449
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "37",
+     "paragraph_no": "⑤",
+     "version_id": 1625,
+     "chunk_id": 5386,
+     "similarity": 0.6208144200333618
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "13",
+     "paragraph_no": null,
+     "version_id": 1633,
+     "chunk_id": 5934,
+     "similarity": 0.618264395542872
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1633,
+     "chunk_id": 5895,
+     "similarity": 0.6125923991203308
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "2",
+     "paragraph_no": "②",
+     "version_id": 1633,
+     "chunk_id": 5896,
+     "similarity": 0.609311388813096
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "39"
+    ],
+    [
+     "근로기준법 시행령",
+     "19"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "37"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행규칙",
+     "12"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "3"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "39"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q040",
+   "question": "근로자 명부와 근로계약에 관한 중요한 서류는 얼마나 보존해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "42"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "42",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 176,
+     "similarity": 0.7756148272911827
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "22",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5449,
+     "similarity": 0.7452692307933022
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "22",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5448,
+     "similarity": 0.6462412614349413
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "33",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5196,
+     "similarity": 0.6229635213261132
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "37",
+     "paragraph_no": "⑤",
+     "version_id": 1625,
+     "chunk_id": 5386,
+     "similarity": 0.60457963998075
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "18",
+     "paragraph_no": "③",
+     "version_id": 1630,
+     "chunk_id": 5709,
+     "similarity": 0.5874576397468663
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "91",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 333,
+     "similarity": 0.5844773897840242
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "20",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5446,
+     "similarity": 0.5839581089220565
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "21-3",
+     "paragraph_no": null,
+     "version_id": 1630,
+     "chunk_id": 5722,
+     "similarity": 0.574032996537269
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5729,
+     "similarity": 0.5730094916264337
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "42"
+    ],
+    [
+     "근로기준법 시행령",
+     "22"
+    ],
+    [
+     "근로기준법 시행령",
+     "22"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "33"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "37"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로기준법",
+     "42"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q041",
+   "question": "15세 미만인 사람을 취직시키면 어떤 처벌을 받을 수 있나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "64",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 266,
+     "similarity": 0.6851460834554582
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "11",
+     "paragraph_no": "③",
+     "version_id": 1627,
+     "chunk_id": 5562,
+     "similarity": 0.6374969206764158
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1627,
+     "chunk_id": 5560,
+     "similarity": 0.6368236811583047
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "36",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5495,
+     "similarity": 0.6347391530392893
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "35",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5491,
+     "similarity": 0.6314449122876855
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "11",
+     "paragraph_no": "②",
+     "version_id": 1627,
+     "chunk_id": 5561,
+     "similarity": 0.6282688210792817
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "39",
+     "paragraph_no": null,
+     "version_id": 1626,
+     "chunk_id": 5498,
+     "similarity": 0.5877466272344435
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "69",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 277,
+     "similarity": 0.5808754100985167
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "67",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 275,
+     "similarity": 0.5767153961988485
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "72",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 282,
+     "similarity": 0.574637870728007
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "64"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "11"
+    ],
+    [
+     "근로기준법 시행규칙",
+     "11"
+    ],
+    [
+     "근로기준법 시행령",
+     "36"
+    ],
+    [
+     "근로기준법 시행령",
+     "35"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     "added_from": [
+      "64"
+     ],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_added"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     "added_from": [
+      "64"
+     ],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_added"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     "added_from": [
+      "64"
+     ],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_added"
+    }
+   }
+  },
+  {
+   "id": "q042",
+   "question": "최저임금은 매년 언제까지 결정해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "최저임금법",
+     "8"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법",
+     "article_no": "8",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4938,
+     "similarity": 0.7200688219193511
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "7",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5588,
+     "similarity": 0.6460211047561648
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "10",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4948,
+     "similarity": 0.6415595794653745
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4923,
+     "similarity": 0.6325573386149947
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "8",
+     "paragraph_no": "③",
+     "version_id": 1623,
+     "chunk_id": 4940,
+     "similarity": 0.6321354699942695
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "8",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4939,
+     "similarity": 0.6216475142030525
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "44",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5893,
+     "similarity": 0.6197807705010372
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4947,
+     "similarity": 0.6154259626854601
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4924,
+     "similarity": 0.6128107443822361
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "4",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4921,
+     "similarity": 0.6085813770987288
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법",
+     "8"
+    ],
+    [
+     "최저임금법 시행령",
+     "7"
+    ],
+    [
+     "최저임금법",
+     "10"
+    ],
+    [
+     "최저임금법",
+     "5"
+    ],
+    [
+     "최저임금법",
+     "8"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "최저임금법",
+     "8"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q043",
+   "question": "고시된 최저임금은 언제부터 효력이 발생하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "최저임금법",
+     "10"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법",
+     "article_no": "10",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4948,
+     "similarity": 0.7881621483516085
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4947,
+     "similarity": 0.6279213102798215
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4924,
+     "similarity": 0.6244367547165383
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "8",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4938,
+     "similarity": 0.6154566361418342
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4923,
+     "similarity": 0.6027276091412486
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "9",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4944,
+     "similarity": 0.6012508810684876
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5579,
+     "similarity": 0.5987608140286913
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6",
+     "paragraph_no": "④",
+     "version_id": 1623,
+     "chunk_id": 4930,
+     "similarity": 0.5918168297961723
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5581,
+     "similarity": 0.5888699048083964
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5592,
+     "similarity": 0.5847339804391262
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법",
+     "10"
+    ],
+    [
+     "최저임금법",
+     "10"
+    ],
+    [
+     "최저임금법",
+     "5"
+    ],
+    [
+     "최저임금법",
+     "8"
+    ],
+    [
+     "최저임금법",
+     "5"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "최저임금법",
+     "10"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q044",
+   "question": "최저임금을 근로자에게 알리기 위해 사업주는 어디에 게시해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "최저임금법",
+     "11"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법",
+     "article_no": "11",
+     "paragraph_no": null,
+     "version_id": 1623,
+     "chunk_id": 4949,
+     "similarity": 0.7313906884114394
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "13",
+     "paragraph_no": "③",
+     "version_id": 1624,
+     "chunk_id": 5028,
+     "similarity": 0.6317710311617752
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "14",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 112,
+     "similarity": 0.6194962363384265
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "8",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5589,
+     "similarity": 0.6055453835265356
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5592,
+     "similarity": 0.6043369118276481
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "②",
+     "version_id": 1628,
+     "chunk_id": 5593,
+     "similarity": 0.5851105232833262
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4947,
+     "similarity": 0.5848716379204905
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4943,
+     "similarity": 0.5842702361974066
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "43-2",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 396,
+     "similarity": 0.5807328647156822
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "3",
+     "paragraph_no": "④",
+     "version_id": 1630,
+     "chunk_id": 5629,
+     "similarity": 0.5656094045392415
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법",
+     "11"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "13"
+    ],
+    [
+     "근로기준법",
+     "14"
+    ],
+    [
+     "최저임금법 시행령",
+     "8"
+    ],
+    [
+     "최저임금법 시행령",
+     "11"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "최저임금법",
+     "11"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q045",
+   "question": "근로자가 퇴직하면 퇴직금은 언제까지 지급해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "9"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5231,
+     "similarity": 0.7804191839445248
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "36",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 165,
+     "similarity": 0.7254183724771973
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5249,
+     "similarity": 0.7248338460922292
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "9",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5232,
+     "similarity": 0.7010266424449256
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "4",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5220,
+     "similarity": 0.6947453279262003
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "③",
+     "version_id": 1625,
+     "chunk_id": 5250,
+     "similarity": 0.6889098101204533
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3-2",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5730,
+     "similarity": 0.6732513904571581
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "8",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5229,
+     "similarity": 0.6691207296278124
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "8",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5230,
+     "similarity": 0.6632232866750295
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5245,
+     "similarity": 0.6600806319665637
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법",
+     "9"
+    ],
+    [
+     "근로기준법",
+     "36"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "17"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "9"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "4"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로자퇴직급여 보장법",
+     "9"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q046",
+   "question": "퇴직연금 급여를 담보로 제공할 수 있는 주택 구입 요건은 무엇인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "2"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5726,
+     "similarity": 0.7495889590539448
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "7",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5228,
+     "similarity": 0.7272766178289313
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "14",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5780,
+     "similarity": 0.6090010350936832
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5728,
+     "similarity": 0.6048106162001892
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "9",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5746,
+     "similarity": 0.5739056716815674
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "7",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5227,
+     "similarity": 0.5619817228362275
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "12",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5236,
+     "similarity": 0.557886703077593
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "12",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5237,
+     "similarity": 0.5566030335881628
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "20",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5835,
+     "similarity": 0.5528915170554296
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5244,
+     "similarity": 0.5500654235229627
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "2"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "7"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "14"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "3"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "9"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "2"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q047",
+   "question": "퇴직연금 적립금이 기준에 미달하면 부족분은 언제까지 얼마나 해소해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "7"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "7",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5744,
+     "similarity": 0.7398172960814271
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5245,
+     "similarity": 0.6732517504401511
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5244,
+     "similarity": 0.6701228240828319
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "2",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5727,
+     "similarity": 0.652815351497658
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5739,
+     "similarity": 0.6508305583879933
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "③",
+     "version_id": 1625,
+     "chunk_id": 5246,
+     "similarity": 0.6433587799546849
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "③",
+     "version_id": 1625,
+     "chunk_id": 5250,
+     "similarity": 0.6423685037463459
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "6",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5740,
+     "similarity": 0.6400996184588207
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5249,
+     "similarity": 0.6346078182611621
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "④",
+     "version_id": 1625,
+     "chunk_id": 5247,
+     "similarity": 0.6326174736025826
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "7"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "16"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "16"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "2"
+    ],
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "5"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로자퇴직급여 보장법 시행령",
+     "7"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q048",
+   "question": "배우자의 임신과 출산을 이유로 신청할 수 있는 휴가는 며칠인가요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "18-2"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "18-2",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5076,
+     "similarity": 0.7467341279862904
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 285,
+     "similarity": 0.7356672691308332
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "18-4",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5086,
+     "similarity": 0.7237723696910247
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 284,
+     "similarity": 0.7228265555334721
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "74",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 287,
+     "similarity": 0.7177412755068329
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "43",
+     "paragraph_no": "③",
+     "version_id": 1626,
+     "chunk_id": 5504,
+     "similarity": 0.6844364796746976
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "18-2",
+     "paragraph_no": "③",
+     "version_id": 1624,
+     "chunk_id": 5078,
+     "similarity": 0.679110680050545
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "18-3",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5082,
+     "similarity": 0.6655133762231039
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "12-2",
+     "paragraph_no": "②",
+     "version_id": 1627,
+     "chunk_id": 5568,
+     "similarity": 0.6579636743112045
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "9-2",
+     "paragraph_no": "①",
+     "version_id": 1630,
+     "chunk_id": 5644,
+     "similarity": 0.6539008456764097
+    }
+   ],
+   "seed": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "18-2"
+    ],
+    [
+     "근로기준법",
+     "74"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "18-4"
+    ],
+    [
+     "근로기준법",
+     "74"
+    ],
+    [
+     "근로기준법",
+     "74"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "18-2"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q049",
+   "question": "직장 내 고충 신고를 접수하면 사업주는 며칠 이내에 처리하거나 노사협의회에 맡겨야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "18"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "18",
+     "paragraph_no": "②",
+     "version_id": 1630,
+     "chunk_id": 5708,
+     "similarity": 0.7591192435168803
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "25",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5155,
+     "similarity": 0.6638714075089256
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "14",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5038,
+     "similarity": 0.5899778681901154
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "14",
+     "paragraph_no": "⑤",
+     "version_id": 1624,
+     "chunk_id": 5041,
+     "similarity": 0.5866269222872126
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 437,
+     "similarity": 0.5863059615444136
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "28",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5167,
+     "similarity": 0.581289601152713
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5430,
+     "similarity": 0.5756086291333908
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "88",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 324,
+     "similarity": 0.5715220315561444
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "9",
+     "paragraph_no": "③",
+     "version_id": 1627,
+     "chunk_id": 5554,
+     "similarity": 0.5704638697928761
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "16-7",
+     "paragraph_no": "③",
+     "version_id": 1630,
+     "chunk_id": 5693,
+     "similarity": 0.569849311646533
+    }
+   ],
+   "seed": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "18"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "25"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "14"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "14"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "18"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q050",
+   "question": "고용에서의 평등과 일ㆍ가정 양립 지원에 관한 사항의 서류는 얼마 동안 보존해야 하나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "33"
+    ]
+   ],
+   "sanction_trigger": false,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "22",
+     "paragraph_no": "②",
+     "version_id": 1626,
+     "chunk_id": 5449,
+     "similarity": 0.6712368722644506
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "42",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 176,
+     "similarity": 0.6651759345882419
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "33",
+     "paragraph_no": null,
+     "version_id": 1624,
+     "chunk_id": 5196,
+     "similarity": 0.6485713736500341
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "21-3",
+     "paragraph_no": null,
+     "version_id": 1630,
+     "chunk_id": 5722,
+     "similarity": 0.6421481414768545
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "19",
+     "paragraph_no": null,
+     "version_id": 1630,
+     "chunk_id": 5715,
+     "similarity": 0.6051402382343785
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "article_no": "18",
+     "paragraph_no": "③",
+     "version_id": 1630,
+     "chunk_id": 5709,
+     "similarity": 0.5975851554509313
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "37",
+     "paragraph_no": "⑤",
+     "version_id": 1625,
+     "chunk_id": 5386,
+     "similarity": 0.5951387768818576
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행규칙",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1686,
+     "chunk_id": 5943,
+     "similarity": 0.5939031857540661
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "22",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5448,
+     "similarity": 0.5904774421738568
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "3",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5729,
+     "similarity": 0.5862641190763577
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법 시행령",
+     "22"
+    ],
+    [
+     "근로기준법",
+     "42"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "33"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "21-3"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+     "19"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "33"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "not_triggered"
+    }
+   }
+  },
+  {
+   "id": "q051",
+   "question": "최저임금법에 따라 최저임금보다 적은 임금을 지급하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "최저임금법",
+     "28"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [
+    "최저임금법",
+    "최저임금법 시행령",
+    "최저임금법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "최저임금법",
+    "최저임금법 시행규칙",
+    "최저임금법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법",
+     "article_no": "28",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4988,
+     "similarity": 0.7495983836162663
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "31",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4994,
+     "similarity": 0.6511469427873848
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "②",
+     "version_id": 1623,
+     "chunk_id": 4924,
+     "similarity": 0.6343604370882933
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1628,
+     "chunk_id": 5579,
+     "similarity": 0.6319808959963812
+    },
+    {
+     "law_name": "최저임금법 시행규칙",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1629,
+     "chunk_id": 5613,
+     "similarity": 0.6203772135949911
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5592,
+     "similarity": 0.6166923602545296
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4923,
+     "similarity": 0.6059560071153088
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4927,
+     "similarity": 0.6042454851406577
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "6",
+     "paragraph_no": "③",
+     "version_id": 1623,
+     "chunk_id": 4929,
+     "similarity": 0.603041573101026
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "5",
+     "paragraph_no": "③",
+     "version_id": 1623,
+     "chunk_id": 4925,
+     "similarity": 0.6017473819998012
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법",
+     "28"
+    ],
+    [
+     "최저임금법",
+     "31"
+    ],
+    [
+     "최저임금법",
+     "5"
+    ],
+    [
+     "최저임금법 시행령",
+     "3"
+    ],
+    [
+     "최저임금법 시행규칙",
+     "2"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "최저임금법",
+     "28"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    }
+   }
+  },
+  {
+   "id": "q052",
+   "question": "최저임금을 사업장에 게시하거나 근로자에게 알리지 않으면 어떤 과태료를 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "최저임금법",
+     "31"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법",
+     "article_no": "31",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4994,
+     "similarity": 0.6953797314721664
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "39",
+     "paragraph_no": "③",
+     "version_id": 1624,
+     "chunk_id": 5210,
+     "similarity": 0.6513631953570442
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "11",
+     "paragraph_no": null,
+     "version_id": 1623,
+     "chunk_id": 4949,
+     "similarity": 0.6435832148169327
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "116",
+     "paragraph_no": "②",
+     "version_id": 140,
+     "chunk_id": 369,
+     "similarity": 0.6290641955848134
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "48",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5405,
+     "similarity": 0.6222584618484057
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "39",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5212,
+     "similarity": 0.6127898606798564
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5203,
+     "similarity": 0.6107270999659582
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5592,
+     "similarity": 0.6094416561556358
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "28",
+     "paragraph_no": "①",
+     "version_id": 1623,
+     "chunk_id": 4988,
+     "similarity": 0.605599148583197
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5206,
+     "similarity": 0.6022745679056655
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법",
+     "31"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "39"
+    ],
+    [
+     "최저임금법",
+     "11"
+    ],
+    [
+     "근로기준법",
+     "116"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "최저임금법",
+     "31"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "narrow": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    }
+   }
+  },
+  {
+   "id": "q053",
+   "question": "근로자퇴직급여 보장법에 따라 퇴직한 근로자에게 14일 이내 퇴직금을 지급하지 않으면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "43"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [
+    "근로자퇴직급여 보장법",
+    "근로자퇴직급여 보장법 시행령",
+    "근로자퇴직급여 보장법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "근로자퇴직급여 보장법",
+    "근로자퇴직급여 보장법 시행규칙",
+    "근로자퇴직급여 보장법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "9",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5231,
+     "similarity": 0.6849411113612927
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5249,
+     "similarity": 0.6664707462051315
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "17",
+     "paragraph_no": "③",
+     "version_id": 1625,
+     "chunk_id": 5250,
+     "similarity": 0.6629418332261396
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "4",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5220,
+     "similarity": 0.6408618642440838
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "43",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5400,
+     "similarity": 0.635088392621446
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "25",
+     "paragraph_no": "③",
+     "version_id": 1625,
+     "chunk_id": 5333,
+     "similarity": 0.6335152139537381
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "46",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5403,
+     "similarity": 0.6290883575783214
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "23-7",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5303,
+     "similarity": 0.6233535447698711
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "45",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5402,
+     "similarity": 0.622386727092675
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "44",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5401,
+     "similarity": 0.6162547327182549
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법",
+     "9"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "17"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "17"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "4"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "43"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로자퇴직급여 보장법",
+     "43"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "narrow": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    }
+   }
+  },
+  {
+   "id": "q054",
+   "question": "퇴직연금제도 운영 상황에 관한 교육을 매년 하지 않으면 어떤 과태료를 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "33",
+     "paragraph_no": "⑤",
+     "version_id": 1625,
+     "chunk_id": 5368,
+     "similarity": 0.657257752793695
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "23-15",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5321,
+     "similarity": 0.6466688652843176
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "32",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5360,
+     "similarity": 0.6415911778404613
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "48",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5405,
+     "similarity": 0.6341627414747244
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "45",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5402,
+     "similarity": 0.633670940263495
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "48",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5406,
+     "similarity": 0.6243351023011432
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "32-2",
+     "paragraph_no": null,
+     "version_id": 1632,
+     "chunk_id": 5866,
+     "similarity": 0.6055382052934329
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "28",
+     "paragraph_no": "③",
+     "version_id": 1632,
+     "chunk_id": 5857,
+     "similarity": 0.5978799093319294
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "28",
+     "paragraph_no": "②",
+     "version_id": 1632,
+     "chunk_id": 5856,
+     "similarity": 0.5898394249338765
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "32",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5864,
+     "similarity": 0.5837362211879003
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법",
+     "33"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "23-15"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "32"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "45"
+    ]
+   ],
+   "gold_in_dense": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "narrow": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_in_seed"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로자퇴직급여 보장법",
+       "44"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "46"
+      ]
+     ],
+     "added_from": [
+      "33",
+      "32"
+     ],
+     "dropped": 0,
+     "added_non_gold": [
+      [
+       "근로자퇴직급여 보장법",
+       "44"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "46"
+      ]
+     ],
+     "class": "gold_in_seed"
+    }
+   }
+  },
+  {
+   "id": "q055",
+   "question": "해고의 예고 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "110"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "26",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 137,
+     "similarity": 0.701650029715962
+    },
+    {
+     "law_name": "근로기준법 시행령",
+     "article_no": "10",
+     "paragraph_no": "①",
+     "version_id": 1626,
+     "chunk_id": 5430,
+     "similarity": 0.635059996240144
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "①",
+     "version_id": 1624,
+     "chunk_id": 5202,
+     "similarity": 0.6284583295758465
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5203,
+     "similarity": 0.6128758749735739
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "27",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 140,
+     "similarity": 0.6077948446396183
+    },
+    {
+     "law_name": "근로기준법 시행규칙",
+     "article_no": "3",
+     "paragraph_no": null,
+     "version_id": 1627,
+     "chunk_id": 5539,
+     "similarity": 0.6064684860147893
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5206,
+     "similarity": 0.6037084471311386
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "24",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 132,
+     "similarity": 0.603466163412987
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "104",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 353,
+     "similarity": 0.6011781685482835
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5204,
+     "similarity": 0.5935227386382886
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "26"
+    ],
+    [
+     "근로기준법 시행령",
+     "10"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "37"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "37"
+    ],
+    [
+     "근로기준법",
+     "27"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_lost_by_suppression"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     "added_from": [
+      "26"
+     ],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_added"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로기준법",
+       "110"
+      ]
+     ],
+     "added_from": [
+      "26"
+     ],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_added"
+    }
+   }
+  },
+  {
+   "id": "q056",
+   "question": "근로기준법의 폭행의 금지 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로기준법",
+     "107"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [
+    "근로기준법",
+    "근로기준법 시행령",
+    "근로기준법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "근로기준법",
+    "근로기준법 시행규칙",
+    "근로기준법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로기준법",
+     "article_no": "7",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 103,
+     "similarity": 0.628474511413275
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "8",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 104,
+     "similarity": 0.6221520318260217
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-2",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 435,
+     "similarity": 0.5765695276616533
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑤",
+     "version_id": 140,
+     "chunk_id": 440,
+     "similarity": 0.5710358450327289
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "116",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 368,
+     "similarity": 0.5583444833755652
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "③",
+     "version_id": 140,
+     "chunk_id": 438,
+     "similarity": 0.5565856560264454
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "④",
+     "version_id": 140,
+     "chunk_id": 439,
+     "similarity": 0.5469608520935452
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "76-3",
+     "paragraph_no": "⑥",
+     "version_id": 140,
+     "chunk_id": 441,
+     "similarity": 0.5442560805663871
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "33",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 155,
+     "similarity": 0.5398089790799667
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "15",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 114,
+     "similarity": 0.5309494807600341
+    }
+   ],
+   "seed": [
+    [
+     "근로기준법",
+     "7"
+    ],
+    [
+     "근로기준법",
+     "8"
+    ],
+    [
+     "근로기준법",
+     "76-2"
+    ],
+    [
+     "근로기준법",
+     "76-3"
+    ],
+    [
+     "근로기준법",
+     "116"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_lost_by_suppression"
+    },
+    "narrow": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_lost_by_suppression"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로기준법",
+       "107"
+      ],
+      [
+       "근로기준법",
+       "109"
+      ]
+     ],
+     "added_from": [
+      "7",
+      "76-3"
+     ],
+     "dropped": 0,
+     "added_non_gold": [
+      [
+       "근로기준법",
+       "109"
+      ]
+     ],
+     "class": "gold_added"
+    }
+   }
+  },
+  {
+   "id": "q057",
+   "question": "근로자퇴직급여 보장법의 확정급여형퇴직연금제도의 설정 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "근로자퇴직급여 보장법",
+     "48"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [
+    "근로자퇴직급여 보장법",
+    "근로자퇴직급여 보장법 시행령",
+    "근로자퇴직급여 보장법 시행규칙"
+   ],
+   "law_scope_applied": [
+    "근로자퇴직급여 보장법",
+    "근로자퇴직급여 보장법 시행규칙",
+    "근로자퇴직급여 보장법 시행령"
+   ],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "13",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5240,
+     "similarity": 0.7144113864442827
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "32",
+     "paragraph_no": "⑤",
+     "version_id": 1625,
+     "chunk_id": 5363,
+     "similarity": 0.691603263962391
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "6",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5225,
+     "similarity": 0.6869260855361282
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "45",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5402,
+     "similarity": 0.6710538864135933
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "19",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5256,
+     "similarity": 0.658941407768196
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "5",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5224,
+     "similarity": 0.6560616140108632
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "16",
+     "paragraph_no": "①",
+     "version_id": 1625,
+     "chunk_id": 5244,
+     "similarity": 0.6474456594155673
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행령",
+     "article_no": "32",
+     "paragraph_no": "①",
+     "version_id": 1632,
+     "chunk_id": 5864,
+     "similarity": 0.6474032856812233
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "32",
+     "paragraph_no": "②",
+     "version_id": 1625,
+     "chunk_id": 5360,
+     "similarity": 0.6409403941773428
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법 시행규칙",
+     "article_no": "2",
+     "paragraph_no": "①",
+     "version_id": 1633,
+     "chunk_id": 5895,
+     "similarity": 0.6386286451067201
+    }
+   ],
+   "seed": [
+    [
+     "근로자퇴직급여 보장법",
+     "13"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "32"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "6"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "45"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "19"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_lost_by_suppression"
+    },
+    "narrow": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_lost_by_suppression"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [
+      [
+       "근로자퇴직급여 보장법",
+       "48"
+      ],
+      [
+       "근로자퇴직급여 보장법",
+       "46"
+      ]
+     ],
+     "added_from": [
+      "13",
+      "32"
+     ],
+     "dropped": 0,
+     "added_non_gold": [
+      [
+       "근로자퇴직급여 보장법",
+       "46"
+      ]
+     ],
+     "class": "gold_added"
+    }
+   }
+  },
+  {
+   "id": "q058",
+   "question": "주지 의무 규정을 위반하면 어떤 처벌을 받나요?",
+   "as_of": "2026-12-12",
+   "named": null,
+   "must_refuse": false,
+   "gold": [
+    [
+     "최저임금법",
+     "31"
+    ]
+   ],
+   "sanction_trigger": true,
+   "scope": [],
+   "law_scope_applied": [],
+   "status": "ok",
+   "dense": [
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "①",
+     "version_id": 1628,
+     "chunk_id": 5592,
+     "similarity": 0.5690978930230047
+    },
+    {
+     "law_name": "최저임금법 시행령",
+     "article_no": "11",
+     "paragraph_no": "②",
+     "version_id": 1628,
+     "chunk_id": 5593,
+     "similarity": 0.5472027558338229
+    },
+    {
+     "law_name": "최저임금법",
+     "article_no": "11",
+     "paragraph_no": null,
+     "version_id": 1623,
+     "chunk_id": 4949,
+     "similarity": 0.54582555740794
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "45",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5402,
+     "similarity": 0.5134338784577448
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "④",
+     "version_id": 1624,
+     "chunk_id": 5206,
+     "similarity": 0.511025823431265
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "111",
+     "paragraph_no": null,
+     "version_id": 140,
+     "chunk_id": 362,
+     "similarity": 0.5106847590616647
+    },
+    {
+     "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "article_no": "37",
+     "paragraph_no": "②",
+     "version_id": 1624,
+     "chunk_id": 5203,
+     "similarity": 0.5101664370398034
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "33",
+     "paragraph_no": "⑦",
+     "version_id": 140,
+     "chunk_id": 161,
+     "similarity": 0.4967501469255414
+    },
+    {
+     "law_name": "근로자퇴직급여 보장법",
+     "article_no": "43",
+     "paragraph_no": null,
+     "version_id": 1625,
+     "chunk_id": 5400,
+     "similarity": 0.49587881589665295
+    },
+    {
+     "law_name": "근로기준법",
+     "article_no": "107",
+     "paragraph_no": "①",
+     "version_id": 140,
+     "chunk_id": 356,
+     "similarity": 0.491090117822931
+    }
+   ],
+   "seed": [
+    [
+     "최저임금법 시행령",
+     "11"
+    ],
+    [
+     "최저임금법 시행령",
+     "11"
+    ],
+    [
+     "최저임금법",
+     "11"
+    ],
+    [
+     "근로자퇴직급여 보장법",
+     "45"
+    ],
+    [
+     "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+     "37"
+    ]
+   ],
+   "gold_in_dense": [],
+   "variants": {
+    "current": {
+     "suppressed": true,
+     "added": [],
+     "added_from": [],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_lost_by_suppression"
+    },
+    "narrow": {
+     "suppressed": false,
+     "added": [
+      [
+       "최저임금법",
+       "31"
+      ]
+     ],
+     "added_from": [
+      "11"
+     ],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_added"
+    },
+    "none": {
+     "suppressed": false,
+     "added": [
+      [
+       "최저임금법",
+       "31"
+      ]
+     ],
+     "added_from": [
+      "11"
+     ],
+     "dropped": 0,
+     "added_non_gold": [],
+     "class": "gold_added"
+    }
+   }
+  }
+ ]
+}

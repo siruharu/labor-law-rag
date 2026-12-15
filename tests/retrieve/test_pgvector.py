@@ -2,6 +2,7 @@ import dataclasses
 from datetime import UTC, date, datetime
 
 import pytest
+from pydantic import ValidationError
 from sqlalchemy import text
 
 from labor_ai.core.config import Settings
@@ -874,6 +875,146 @@ def test_penalty_seed_of_one_statute_suppresses_the_lookup_for_every_statute(db_
     )
     assert [item.article_no for item in scoped.results if item.origin != "dense"] == ["110"]
     assert scoped.cross_article_suppressed is False
+
+
+def _suppression(db_session, mode: str, **settings: object):
+    retriever = Retriever(
+        db_session, Settings(cross_article_suppression=mode, **settings), _model_version()
+    )
+    return retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 2, cross_article=True)
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    ("mode", "added", "suppressed"),
+    [("current", [], True), ("narrow", ["110"], False), ("none", ["110"], False)],
+)
+def test_penalty_seed_for_other_conduct_suppresses_only_under_the_current_rule(
+    db_session, mode: str, added: list[str], suppressed: bool
+) -> None:
+    # Seeds: conduct article 64 and penalty article 107, which punishes article 36 (not a
+    # seed). Article 110 punishes article 64.
+    _seed_suppression_law(db_session)
+
+    outcome = _suppression(db_session, mode)
+
+    assert [item.article_no for item in outcome.results if item.origin != "dense"] == added
+    assert outcome.cross_article_suppressed is suppressed
+
+
+@pytest.mark.db
+@pytest.mark.parametrize(
+    ("mode", "added", "suppressed"),
+    [("current", [], True), ("narrow", [], True), ("none", ["110"], False)],
+)
+def test_penalty_seed_that_refers_to_another_seed_suppresses_under_the_narrow_rule(
+    db_session, mode: str, added: list[str], suppressed: bool
+) -> None:
+    # Penalty article 107 is a seed and punishes the other seed, article 64: the question
+    # is answered from the seeds. Article 110 also refers to article 64.
+    _seed_sanction_law(
+        db_session,
+        "제재 좁은법",
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("107", "①", "벌칙", "제36조를 위반한 자는 5년 이하의 징역에 처한다.", 0.9),
+            ("107", "②", "벌칙", "제64조를 위반한 자는 벌금에 처한다.", 0.0),
+            ("110", None, "벌칙", "제64조를 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+
+    # The reference sits in paragraph 2, which is not the retrieved chunk: the article is
+    # read as a whole.
+    outcome = _suppression(db_session, mode)
+
+    assert [item.article_no for item in outcome.results if item.origin != "dense"] == added
+    assert outcome.cross_article_suppressed is suppressed
+
+
+@pytest.mark.db
+def test_narrow_rule_ignores_self_reference_and_references_between_penalty_seeds(
+    db_session,
+) -> None:
+    # Both seeds are penalty articles. 107 refers to itself and to 109; neither is a
+    # conduct seed, so nothing suppresses. 115 (joint liability) is never attached.
+    _seed_sanction_law(
+        db_session,
+        "제재 자기참조법",
+        [
+            ("107", None, "벌칙", "제107조 및 제109조의 죄는 가중한다.", 1.0),
+            ("109", None, "벌칙", "제36조를 위반한 자는 징역에 처한다.", 0.9),
+            ("112", None, "벌칙", "제109조의 미수범은 처벌한다.", 0.0),
+            ("115", None, "양벌규정", "제107조의 위반행위를 하면 법인도 벌한다.", 0.0),
+        ],
+    )
+
+    outcome = _suppression(db_session, "narrow")
+
+    assert outcome.cross_article_suppressed is False
+    # As without suppression, a penalty seed is itself followed.
+    assert [item.article_no for item in outcome.results if item.origin != "dense"] == ["112"]
+
+
+@pytest.mark.db
+def test_narrow_rule_does_not_match_article_numbers_across_statutes(db_session) -> None:
+    # The penalty seed of one statute refers to "제64조"; the conduct seed numbered 64
+    # belongs to another statute. That is not a reference to it.
+    _seed_sanction_law(
+        db_session,
+        "제재 갑법",
+        [
+            ("64", None, "최저 연령", "15세 미만인 사람은 근로자로 사용하지 못한다.", 1.0),
+            ("110", None, "벌칙", "제64조를 위반한 자는 2년 이하의 징역에 처한다.", 0.0),
+        ],
+    )
+    _seed_sanction_law(
+        db_session,
+        "제재 을법",
+        [("28", None, "벌칙", "제64조를 위반한 자는 3년 이하의 징역에 처한다.", 0.9)],
+    )
+
+    current = _suppression(db_session, "current")
+    narrow = _suppression(db_session, "narrow")
+
+    assert current.cross_article_suppressed is True and current.cross_article_added == 0
+    assert narrow.cross_article_suppressed is False
+    assert [(item.law_name, item.article_no) for item in narrow.results[2:]] == [
+        ("제재 갑법", "110")
+    ]
+
+
+@pytest.mark.db
+def test_narrow_rule_looks_only_at_the_seeds(db_session) -> None:
+    # With one seed, penalty article 107 is retrieved but is not a seed under any rule.
+    _seed_suppression_law(db_session)
+
+    for mode in ("current", "narrow", "none"):
+        outcome = _suppression(db_session, mode, context_seed_chunks=1)
+        assert outcome.cross_article_suppressed is False
+        assert [item.article_no for item in outcome.results[2:]] == ["110"]
+
+
+@pytest.mark.db
+def test_variants_can_be_computed_from_one_dense_result(db_session) -> None:
+    _seed_suppression_law(db_session)
+    retriever = Retriever(db_session, Settings(), _model_version())
+    dense = retriever.search(SANCTION_QUERY, SANCTION_AS_OF, 2).results
+
+    by_mode = {
+        mode: retriever.sanction_chunks(dense, mode) for mode in ("current", "narrow", "none")
+    }
+
+    assert by_mode["current"] == ([], 0, True)
+    assert [item.article_no for item in by_mode["narrow"][0]] == ["110"]
+    assert by_mode["narrow"][0] == by_mode["none"][0]
+    with pytest.raises(ValueError, match="cross_article_suppression"):
+        retriever.sanction_chunks(dense, "wide")
+
+
+def test_suppression_setting_defaults_to_the_current_rule_and_rejects_other_values() -> None:
+    assert Settings().cross_article_suppression == "current"
+    with pytest.raises(ValidationError):
+        Settings(cross_article_suppression="wide")
 
 
 @pytest.mark.db

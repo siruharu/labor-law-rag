@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -30,6 +31,11 @@ class Settings(BaseSettings):
     # version that refer to the retrieved articles by number. 0 articles turns it off too.
     cross_article_evidence_enabled: bool = True
     cross_article_max_articles: int = Field(default=2, ge=0)
+    # When a context seed is itself a penalty article, whether the penalty articles of the
+    # other seeds are still attached. "current": never. "narrow": not when that penalty
+    # article refers to another seed (the question is answered from the seeds). "none":
+    # always attached; kept for measurement, not meant as a default.
+    cross_article_suppression: Literal["current", "narrow", "none"] = "current"
     audit_retention_days: int = Field(default=90, ge=1)
     # What the retention CLI does with expired answer_audit rows: delete them, or keep the
     # row and blank the question and answer text.

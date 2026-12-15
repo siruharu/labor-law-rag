@@ -81,6 +81,10 @@ class ItemResult:
     request_id: str | None = None
     # From answer_audit, joined on request_id (the API response does not expose it).
     generation_attempts: int | None = None
+    # From answer_audit as well: what the retrieval step recorded (suppression rule and
+    # whether it fired, the context references) and the citations that passed verification.
+    # None when there is no request_id or no audit row.
+    audit: dict[str, Any] | None = None
     detail: Any = None
 
 
@@ -461,6 +465,7 @@ def collect_environment(dataset_path: Path, k: int) -> dict[str, Any]:
             "similarity_threshold": settings.similarity_threshold,
             "cross_article_evidence_enabled": settings.cross_article_evidence_enabled,
             "cross_article_max_articles": settings.cross_article_max_articles,
+            "cross_article_suppression": settings.cross_article_suppression,
             "embedder_model_version": model_version_from_settings(
                 settings, settings.tokenizer_revision
             ),
@@ -616,6 +621,8 @@ def repeat_summary(attempts: list[list[ItemResult]]) -> dict[str, Any]:
                     "refusal_correct": result.refusal_correct,
                     "expected_phrase_hits": result.expected_phrase_hits,
                     "cited": result.cited,
+                    "retrieved": result.retrieved,
+                    "audit": result.audit,
                     "generation_attempts": result.generation_attempts,
                     "latency_seconds": result.latency_seconds,
                     "answer": result.answer,
@@ -659,6 +666,78 @@ def audit_attempts_lookup() -> Callable[[list[str]], dict[str, int | None]]:
                 )
             ).all()
         return {request_id: attempts for request_id, attempts in rows}
+
+    return lookup
+
+
+def _reference(entry: dict[str, Any]) -> dict[str, Any]:
+    keys = ("law_name", "article_no", "paragraph_no", "version_id", "chunk_id")
+    return {key: entry.get(key) for key in keys}
+
+
+def audit_details(
+    retrieval_params: dict[str, Any],
+    retrieved_refs: list[dict[str, Any]],
+    citations_resolved: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """The part of one answer_audit row that a run keeps next to an attempt."""
+    return {
+        # Absent on rows written before the setting existed: the rule was "current".
+        "cross_article_suppression": retrieval_params.get("cross_article_suppression"),
+        "cross_article_triggered": retrieval_params.get("cross_article_triggered"),
+        "cross_article_suppressed": retrieval_params.get("cross_article_suppressed"),
+        "cross_article_added": retrieval_params.get("cross_article_added"),
+        "cross_article_dropped_count": retrieval_params.get("cross_article_dropped_count"),
+        "retrieved_refs": [
+            {
+                **_reference(entry),
+                "similarity": entry.get("similarity"),
+                "origin": entry.get("retrieval_origin", "dense"),
+                "cross_article_from": entry.get("cross_article_from"),
+            }
+            for entry in retrieved_refs
+        ],
+        "citations_resolved": [
+            {"label": entry.get("label"), **_reference(entry)} for entry in citations_resolved
+        ],
+    }
+
+
+def attach_audit_details(
+    results: list[ItemResult],
+    lookup: Callable[[list[str]], dict[str, dict[str, Any]]],
+) -> None:
+    """Copy the retrieval record and resolved citations of each audited result onto it."""
+    request_ids = [result.request_id for result in results if result.request_id]
+    details = lookup(request_ids) if request_ids else {}
+    for result in results:
+        if result.request_id:
+            result.audit = details.get(result.request_id)
+
+
+def audit_details_lookup() -> Callable[[list[str]], dict[str, dict[str, Any]]]:
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import Session
+
+    from labor_ai.core.config import Settings
+    from labor_ai.db.models import AnswerAudit
+
+    engine = create_engine(Settings().database_url)
+
+    def lookup(request_ids: list[str]) -> dict[str, dict[str, Any]]:
+        with Session(engine) as session:
+            rows = session.execute(
+                select(
+                    AnswerAudit.request_id,
+                    AnswerAudit.retrieval_params,
+                    AnswerAudit.retrieved_refs,
+                    AnswerAudit.citations_resolved,
+                ).where(AnswerAudit.request_id.in_(request_ids))
+            ).all()
+        return {
+            request_id: audit_details(params, refs, citations)
+            for request_id, params, refs, citations in rows
+        }
 
     return lookup
 
@@ -731,6 +810,10 @@ def main(argv: list[str] | None = None) -> int:
     attach_generation_attempts(
         [result for item_attempts in attempts for result in item_attempts],
         audit_attempts_lookup(),
+    )
+    attach_audit_details(
+        [result for item_attempts in attempts for result in item_attempts],
+        audit_details_lookup(),
     )
     results = [item_attempts[0] for item_attempts in attempts]
     report = build_report(items, results, environment, args.k, started_at, attempts)

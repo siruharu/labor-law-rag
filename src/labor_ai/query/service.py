@@ -399,6 +399,7 @@ class QueryService:
                 "cross_article_added": getattr(retrieval, "cross_article_added", 0),
                 "cross_article_dropped_count": getattr(retrieval, "cross_article_dropped", 0),
                 "cross_article_suppressed": getattr(retrieval, "cross_article_suppressed", False),
+                "cross_article_suppression": self.settings.cross_article_suppression,
                 **(audit_params or {}),
             },
             retrieved_refs=refs,

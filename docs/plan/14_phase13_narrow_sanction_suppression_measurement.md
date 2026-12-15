@@ -1,7 +1,8 @@
 ---
 phase: 13
 owner: claude
-status: ready_for_implementation
+status: final_pass_user_decision_complete
+decision: current 유지·narrow 적용 실패로 미적용; seed별 규칙은 다음 Phase의 네 번째 변형으로 측정 후 별도 승인
 estimated: 1~2일
 entry_criteria:
   - Phase 12가 최종 합격되었고, 사용자가 2026-12-15에 다음 Phase에서 좁은 규칙을 측정한 뒤 적용하기로 결정했다.
@@ -35,6 +36,8 @@ learning_notes:
 ---
 
 # Phase 13 — 좁은 제재 조문 억제 규칙 측정 후 적용
+
+> 최종 결정 (2026-12-15): `current`를 유지하고 `narrow`는 적용 실패로 미적용한다. seed별 규칙은 다음 Phase에서 네 번째 변형으로 같은 방법·같은 적용 기준으로 측정하며, 기본값 변경은 측정 뒤 별도 승인한다. HNSW 통제 실험 스크립트 보존, q055 외부 원문 대조, run 스키마 표기 개선은 후속 과제로 이월한다.
 
 ## 1. 범위와 근거
 
