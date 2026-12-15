@@ -530,3 +530,34 @@ Phase 9·10 은 전체 질문셋을 3번 따로 실행했고, 이 계획은 한 
 
 - 변형 정의, 억제 flag 의 뜻 (따라갈 seed 가 하나도 남지 않았을 때만 true), 생성 측정을 `current`·`per_seed` 두 변형으로 하는 것, 적용 기준을 그대로 두는 것에 동의한다.
 - 억제 flag 는 "일부 seed 만 건너뛴 경우" 를 구분하지 못한다. audit 필드를 늘리지 않는다면 검색 비교 원자료에 건너뛴 seed 를 기록하는 것으로 충분하다.
+
+## Phase 15 계획 사전 검토 (Claude, 2026-12-15)
+
+대상: `docs/plan/16_phase15_per_seed_apply_decision.md`. 원자료와 코드를 확인한 결과다.
+
+### 1. touches 에 판정 스크립트와 표본 dataset 경로가 없다
+
+- exit_criteria 는 "판정 코드가 먼저 커밋" 되어야 한다고 하지만 touches 에 판정 스크립트 경로가 없다. `eval/phase15_judge.py` 추가가 필요하다 (run 파일과 stage0 파일을 읽어 §5 기준을 문항별로 판정하고 JSON 으로 남긴다).
+- 표본 8문항은 `eval/dataset.jsonl` 에 없는 stage0 생성 질문이다 (id 예: `근로기준법/10/named`). `eval/run.py` 는 JSON Lines dataset 만 읽으므로 표본용 dataset 파일이 필요하다. 표본 선정 스크립트가 `eval/runs/phase15_non_gold_sample.jsonl` 을 함께 쓰도록 하고, touches 에 `eval/runs/phase15_*.jsonl` 을 추가해 달라. gold 는 stage0 의 gold (그 조문을 가리키는 벌칙 조문), `expected_phrases` 는 빈 목록, `must_refuse` 는 false 로 둔다.
+- 모집단은 계획의 필터대로 계산하면 20문항이다 (`eval/runs/phase14_stage0_generated.json`).
+
+### 2. §5 기준 3·4 는 "근거가 같은데 생성만 다른 경우" 를 정하지 않았다
+
+- 생성은 temperature 0.7 이다. 두 규칙의 근거(retrieved)가 완전히 같은 문항에서도 5회 반복의 인용 결과는 달라질 수 있다. 이 차이는 억제 규칙이 만들 수 없다. 계획은 q046 에 대해서만 이 원칙을 적용했다.
+- 권고: 기준 3·4 의 생성층 비교는 **두 규칙의 근거가 한 attempt 라도 다른 문항** 에만 엄격하게 적용한다. 모든 attempt 에서 근거가 같은 문항의 차이는 q046 과 같이 생성 변동으로 따로 보고하고 판정에서 센다/세지 않는다를 측정 전에 정한다. 내 의견은 "세지 않되 숨기지 않는다" 이다.
+- 이 정의가 없으면 근거가 같은 보호 문항에서 우연한 1회 차이로 실패 판정이 날 수 있고, 반대로 측정 후에 "변동이라 제외" 라고 하면 기준을 결과에 맞춘 것이 된다.
+
+### 3. 용어를 판정 가능한 형태로 고정해야 한다
+
+- "비정답 제재 조문 인용": 해석된 인용(citations_resolved) 중 조문 제목이 `is_sanction_title` 에 해당하고 그 문항의 gold 가 아닌 것. attempt 별로 조문 단위 중복을 제거해 센 뒤 5회를 합한 수를 문항별로 비교한다 (권고).
+- 기준 5 "정답 제재 조문에 도달": (가) 모든 attempt 의 근거에 gold 제재 조문이 들어 있고, (나) q056~q058 각각 `per_seed` 의 gold 인용 attempt 수가 `current` 보다 많다 (권고). "회복 판정을 유지" 만으로는 통과·실패를 가를 수 없다.
+- 기준 3 "citation/state 회귀": 근거에 gold 가 아닌 제재 조문이 `current` 보다 새로 붙지 않고 (검색층, 결정적), 근거가 다른 문항에 한해 gold 인용 attempt 수·거절 수가 `current` 보다 나쁘지 않다 (권고).
+
+### 4. 기준 2 의 `none` 후보는 clean revision 에서 다시 만든다
+
+- 11문항과 표본 8문항의 `none` 상한 전 후보는 `eval/sanction_stage0.py` 를 clean revision 에서 다시 돌려 `eval/runs/phase15_stage0_*.json` 으로 남기고, 생성 run 의 붙은 조문과 대조한다. 같은 실행으로 dense 가 Phase 14 원자료와 같은지도 확인한다. 다르면 표본 선정의 근거(Phase 14 파일)가 흔들리므로 "불충분" 으로 본다.
+
+### 5. 그 밖
+
+- 적용을 같은 Phase 에서 하고 측정 커밋과 적용 커밋을 나누는 것, q055 분리, `none` 유지에 동의한다.
+- 적용 커밋 뒤의 확인은 `make check` 와 기본값 테스트로 충분하다고 본다. 적용 뒤 생성 재측정은 `per_seed` run 과 설정이 같으므로 중복이다.

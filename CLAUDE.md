@@ -11,7 +11,7 @@ Labor AI 는 **국가법령정보센터 데이터를 기반으로 한국 고용�
 
 ## 2. 현재 단계
 
-- 단계: **Phase 14 구현 리뷰 완료·사용자 결정 대기 (2026-12-15)**. Phase 12는 최종 합격·사용자 결정 완료되었고, Phase 13은 적용 실패로 `current`를 유지하며 `narrow`를 미적용한다. Phase 14의 `per_seed` 구현·측정은 조건부 합격했으나, 34→54 후보 증가·q055 생성 미회복·q046 통제 문항 1회 거절 때문에 기본값은 `current`로 유지한다. `per_seed` 기본값 변경은 별도 사용자 승인과 clean revision 검증 후에만 가능하다. HNSW 통제 실험 스크립트 보존·q055 외부 원문 대조·run 스키마 표기 개선은 후속 과제로 이월한다. 상태 정본은 `docs/plan/00_phases.md`.
+- 단계: **Phase 15 사용자 승인·구현 대기 (2026-12-15)**. Phase 12는 최종 합격·사용자 결정 완료되었고, Phase 13은 적용 실패로 `current`를 유지하며 `narrow`를 미적용한다. Phase 14의 `per_seed` 구현·측정은 조건부 합격했고, 34→54 비정답 제재 조문 증가·q055 생성 미회복·q046 통제 문항 편차를 clean revision에서 재측정한다. 측정 지원 변경을 먼저 커밋한 뒤 고정 11문항 5회와 증가분 표본 8문항 5회를 실행한다. 두 측정 기준을 모두 통과하면 같은 Phase에서 `per_seed`를 기본값으로 바꾸고 `narrow`를 제거하며, 실패하면 `current`를 유지한다. `none`은 기준선으로 남긴다. q055 생성 미회복은 질문 문구·생성 후속 과제로 분리한다. 상태 정본은 `docs/plan/00_phases.md`.
 - **Phase 11 재리뷰에서 audit 억제 원인 기록과 경계 테스트 보강을 확인했다.** `cross_article_suppressed`는 audit 전용으로 수용하고, 롤백 행/HNSW 관찰은 테스트 전용 DB·vacuum/reindex 후속 과제로 이관한다. Phase 10의 q054 비정답 후보 감소를 확인했으며, 공개 저장소 정비는 제외했다.
 - 작업 흐름: Research → Analysis → Plan → Review → Approval → Implementation → Test → Evaluation → Learning.
 

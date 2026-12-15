@@ -679,8 +679,19 @@ def audit_details(
     retrieval_params: dict[str, Any],
     retrieved_refs: list[dict[str, Any]],
     citations_resolved: list[dict[str, Any]],
+    titles: dict[tuple[int, str], str | None] | None = None,
 ) -> dict[str, Any]:
-    """The part of one answer_audit row that a run keeps next to an attempt."""
+    """The part of one answer_audit row that a run keeps next to an attempt.
+
+    titles: article title by (version_id, article_no). With it every reference carries the
+    title of its article, so a penalty article can be told apart from the run file alone.
+    """
+
+    def title(entry: dict[str, Any]) -> dict[str, Any]:
+        if titles is None:
+            return {}
+        return {"title": titles.get((entry.get("version_id"), entry.get("article_no")))}
+
     return {
         # Absent on rows written before the setting existed: the rule was "current".
         "cross_article_suppression": retrieval_params.get("cross_article_suppression"),
@@ -691,6 +702,7 @@ def audit_details(
         "retrieved_refs": [
             {
                 **_reference(entry),
+                **title(entry),
                 "similarity": entry.get("similarity"),
                 "origin": entry.get("retrieval_origin", "dense"),
                 "cross_article_from": entry.get("cross_article_from"),
@@ -698,7 +710,8 @@ def audit_details(
             for entry in retrieved_refs
         ],
         "citations_resolved": [
-            {"label": entry.get("label"), **_reference(entry)} for entry in citations_resolved
+            {"label": entry.get("label"), **_reference(entry), **title(entry)}
+            for entry in citations_resolved
         ],
     }
 
@@ -720,7 +733,7 @@ def audit_details_lookup() -> Callable[[list[str]], dict[str, dict[str, Any]]]:
     from sqlalchemy.orm import Session
 
     from labor_ai.core.config import Settings
-    from labor_ai.db.models import AnswerAudit
+    from labor_ai.db.models import AnswerAudit, Provision
 
     engine = create_engine(Settings().database_url)
 
@@ -734,8 +747,23 @@ def audit_details_lookup() -> Callable[[list[str]], dict[str, dict[str, Any]]]:
                     AnswerAudit.citations_resolved,
                 ).where(AnswerAudit.request_id.in_(request_ids))
             ).all()
+            version_ids = {
+                entry.get("version_id")
+                for _, _, refs, citations in rows
+                for entry in [*refs, *citations]
+                if entry.get("version_id") is not None
+            }
+            titles: dict[tuple[int, str], str | None] = {}
+            if version_ids:
+                for version_id, article_no, title in session.execute(
+                    select(Provision.version_id, Provision.article_no, Provision.title).where(
+                        Provision.version_id.in_(version_ids)
+                    )
+                ):
+                    key = (version_id, article_no)
+                    titles[key] = titles.get(key) or title
         return {
-            request_id: audit_details(params, refs, citations)
+            request_id: audit_details(params, refs, citations, titles)
             for request_id, params, refs, citations in rows
         }
 
@@ -788,11 +816,20 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="comma-separated item ids to run instead of the whole dataset",
     )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="output file instead of <out-dir>/<timestamp>.json; an existing file is kept",
+    )
     args = parser.parse_args(argv)
     if not 1 <= args.k <= 50:
         parser.error("--k must be between 1 and 50")
     if args.repeats < 1:
         parser.error("--repeats must be at least 1")
+    if args.out is not None and args.out.exists():
+        print(f"error: {args.out} already exists", file=sys.stderr)
+        return 2
 
     try:
         items = load_dataset(args.dataset)
@@ -818,8 +855,8 @@ def main(argv: list[str] | None = None) -> int:
     results = [item_attempts[0] for item_attempts in attempts]
     report = build_report(items, results, environment, args.k, started_at, attempts)
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = args.out_dir / f"{started_at.strftime('%Y%m%dT%H%M%SZ')}.json"
+    out_path = args.out or args.out_dir / f"{started_at.strftime('%Y%m%dT%H%M%SZ')}.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["metrics"], ensure_ascii=False, indent=2))
     print(f"saved: {out_path}")
