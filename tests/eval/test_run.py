@@ -335,6 +335,29 @@ def test_audit_details_are_kept_per_attempt() -> None:
     assert report["items"][0]["audit"] == recorded
 
 
+def test_audit_details_carry_article_titles_when_given() -> None:
+    ref = {"law_name": "근로기준법", "article_no": "110", "version_id": 1, "chunk_id": 9}
+
+    details = run.audit_details(
+        {},
+        [ref, {**ref, "article_no": "26", "chunk_id": 3}],
+        [{**ref, "label": 1}],
+        {(1, "110"): "벌칙"},
+    )
+
+    assert [entry["title"] for entry in details["retrieved_refs"]] == ["벌칙", None]
+    assert details["citations_resolved"][0]["title"] == "벌칙"
+
+
+def test_main_keeps_an_existing_output_file(tmp_path: Path, capsys) -> None:
+    existing = tmp_path / "run.json"
+    existing.write_text("{}", "utf-8")
+
+    assert run.main(["--dataset", str(tmp_path / "none.jsonl"), "--out", str(existing)]) == 2
+    assert "already exists" in capsys.readouterr().err
+    assert existing.read_text("utf-8") == "{}"
+
+
 def test_audit_details_of_a_row_written_before_the_setting_have_no_rule_name() -> None:
     details = run.audit_details({"cross_article_suppressed": True}, [], [])
 
