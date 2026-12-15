@@ -5,8 +5,8 @@ Usage:
     python eval/sanction_stage0.py --dataset eval/dataset.jsonl --out docs/evaluation/<name>.json
 
 No answer is generated: every question is embedded (one call to the embedding model) and
-searched once, and the three suppression rules ("current", "narrow", "none") are applied to
-that one dense result. The rules therefore see exactly the same seeds.
+searched once, and the suppression rules ("current", "narrow", "none", "per_seed") are
+applied to that one dense result. The rules therefore see exactly the same seeds.
 
 Without --dataset the questions are built from the index: for every article that a penalty
 article of the same statute refers to by number, "<statute>의 <title> 규정을 위반하면 어떤
@@ -30,7 +30,9 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-MODES = ("current", "narrow", "none")
+MODES = ("current", "narrow", "none", "per_seed")
+# Far above any real number of candidates: shows what "none" would attach without the cap.
+UNCAPPED = 1000
 GENERATED_AS_OF = date(2026, 12, 12)
 EMBED_BATCH = 16
 
@@ -132,14 +134,20 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
             for record in records
             if record["variants"][mode]["added"] != record["variants"]["current"]["added"]
         ]
-        for mode in ("narrow", "none")
+        for mode in MODES
+        if mode != "current"
     }
-    summary["narrow_added_not_subset_of_none"] = [
-        record["id"]
-        for record in records
-        if not {tuple(ref) for ref in record["variants"]["narrow"]["added"]}
-        <= {tuple(ref) for ref in record["variants"]["none"]["added"]}
-    ]
+    # A rule may only leave candidates out. What it attaches is compared with the candidates
+    # of "none" before the cap: skipping a seed can let in an article that the cap cut.
+    summary["added_outside_none_candidates"] = {
+        mode: [
+            record["id"]
+            for record in records
+            if not {tuple(ref) for ref in record["variants"][mode]["added"]}
+            <= {tuple(ref) for ref in record["none_candidates"]}
+        ]
+        for mode in MODES
+    }
     return summary
 
 
@@ -226,6 +234,11 @@ def measure(dataset: Path | None, k: int) -> dict[str, Any]:
     records: list[dict[str, Any]] = []
     with Session(engine) as session:
         retriever = Retriever(session, settings, model_version)
+        uncapped = Retriever(
+            session,
+            settings.model_copy(update={"cross_article_max_articles": UNCAPPED}),
+            model_version,
+        )
         for question, vector in zip(questions, vectors, strict=True):
             # The same decisions QueryService.run makes before retrieval.
             scope = search_scope(question["question"])
@@ -244,6 +257,14 @@ def measure(dataset: Path | None, k: int) -> dict[str, Any]:
             unsuppressed = [
                 (item.law_name, item.article_no) for item in (by_mode["none"] or ([],))[0]
             ]
+            none_candidates = (
+                [
+                    (item.law_name, item.article_no)
+                    for item in uncapped.sanction_chunks(dense, "none")[0]
+                ]
+                if triggered and dense
+                else []
+            )
             variants: dict[str, Any] = {}
             for mode in MODES:
                 chunks, dropped, suppressed = by_mode[mode] or ([], 0, False)
@@ -280,6 +301,7 @@ def measure(dataset: Path | None, k: int) -> dict[str, Any]:
                     "gold_in_dense": sorted(
                         gold & {(item.law_name, item.article_no) for item in dense}
                     ),
+                    "none_candidates": none_candidates,
                     "variants": variants,
                 }
             )

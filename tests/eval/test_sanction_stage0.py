@@ -71,19 +71,24 @@ def test_summarize_counts_per_rule_and_lists_what_differs() -> None:
         {
             "id": "a",
             "named": True,
+            "none_candidates": both,
             "variants": {
                 "current": _variant(stage0.GOLD_LOST, True, []),
                 "narrow": _variant(stage0.GOLD_ADDED, False, both),
                 "none": _variant(stage0.GOLD_ADDED, False, both),
+                "per_seed": _variant(stage0.GOLD_ADDED, False, [("갑법", "107")]),
             },
         },
         {
             "id": "b",
             "named": False,
+            # 118 was cut by the cap without suppression: still a candidate of "none".
+            "none_candidates": [("갑법", "116"), ("갑법", "118")],
             "variants": {
                 "current": _variant(stage0.SUPPRESSED_NO_LOSS, True, []),
                 "narrow": _variant(stage0.SUPPRESSED_NO_LOSS, True, []),
                 "none": _variant(stage0.NO_GOLD, False, [("갑법", "116")]),
+                "per_seed": _variant(stage0.NO_GOLD, False, [("갑법", "118"), ("갑법", "9")]),
             },
         },
     ]
@@ -98,8 +103,18 @@ def test_summarize_counts_per_rule_and_lists_what_differs() -> None:
     assert summary["all"]["narrow"]["suppressed"] == 1
     assert summary["all"]["none"]["questions_with_added_non_gold"] == 2
     assert summary["all"]["none"]["added_non_gold_total"] == 2
-    assert summary["differs_from_current"] == {"narrow": ["a"], "none": ["a", "b"]}
-    assert summary["narrow_added_not_subset_of_none"] == []
+    assert summary["differs_from_current"] == {
+        "narrow": ["a"],
+        "none": ["a", "b"],
+        "per_seed": ["a", "b"],
+    }
+    # Article 118 is a candidate of "none"; article 9 is not, which a rule must never add.
+    assert summary["added_outside_none_candidates"] == {
+        "current": [],
+        "narrow": [],
+        "none": [],
+        "per_seed": ["b"],
+    }
 
 
 def test_existing_output_is_not_overwritten(tmp_path: Path, capsys) -> None:
